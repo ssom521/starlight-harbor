@@ -873,15 +873,32 @@ function freshState(){
 }
 let state=freshState();
 let preview=null,mistake=-1,levelNotice='';
-function saveGame(){
- try{
-  window.localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
-  $('.save-warning').hidden=true;
- }catch{$('.save-warning').hidden=false}
+const reflectionDrafts=new Map(),logKey=STORAGE_KEY+':log';
+const saveWarning=$('.save-warning'),storageError=saveWarning.textContent;
+const conflictMessage='다른 탭에 더 최근 기록이 있어요. 이 탭에서는 저장되지 않으니 작성 중인 글을 복사한 뒤 새로고침해 주세요.';
+let lastSaved=null,saving=0;
+function warnSave(message){
+ saveWarning.textContent=message;saveWarning.hidden=false;
+ return false;
 }
-function readSaved(key,limit){
+async function saveGame(){
+ const data=JSON.stringify(state);
+ // 이전 탭의 오래된 기록이 새 진도나 이미 확정된 선택을 덮어쓰지 않게 합니다.
+ function commit(){
+  if(localStorage.getItem(STORAGE_KEY)!==lastSaved)return warnSave(conflictMessage);
+  if(lastSaved!==data)localStorage.setItem(STORAGE_KEY,data);
+  lastSaved=data;saveWarning.hidden=true;
+  return true;
+ }
+ saving++;
+ try{
+  return navigator.locks?await navigator.locks.request(STORAGE_KEY,commit):commit();
+ }catch{return warnSave(storageError)}
+ finally{saving--}
+}
+function readSaved(raw,limit){
  let saved;
- try{saved=JSON.parse(window.localStorage.getItem(key))}catch{return null}
+ try{saved=JSON.parse(raw)}catch{return null}
  if(!saved||!Number.isInteger(saved.job)||!jobs[saved.job]||
     !Array.isArray(saved.scores)||saved.scores.length!==jobs.length||
     !saved.scores.every(n=>Number.isInteger(n)&&n>=0&&n<=limit))return null;
@@ -933,11 +950,12 @@ function readSaved(key,limit){
  return next;
 }
 function restore(){
- const current=readSaved(STORAGE_KEY,12);
- if(current){state=current;return true}
- const old=readSaved(LEGACY_KEY,3);
- if(old){state=old;saveGame();return true}
- return false
+ try{
+  lastSaved=localStorage.getItem(STORAGE_KEY);
+  const saved=readSaved(lastSaved,12)||readSaved(localStorage.getItem(LEGACY_KEY),3);
+  if(!saved)return false;
+  state=saved;return true;
+ }catch{return false}
 }
 
 const guide=$('#guide'),help=$('.help-open');
@@ -1088,6 +1106,7 @@ function renderAchievements(){
   if(item){const option=make('option',item.title+' · 공통');option.value='shared:'+id;options.push(option)}
  });
  select.replaceChildren(...options);select.value=state.equippedTitle;
+ write('.achievement-status',select.value?'장착 중 · '+select.selectedOptions[0].textContent:'');
 }
 const achievementsDialog=$('#achievements');
 $('.achievements-open').onclick=()=>{renderAchievements();achievementsDialog.showModal()};
@@ -1096,7 +1115,7 @@ achievementsDialog.addEventListener('close',()=>$('.achievements-open').focus({p
 $('.title-select').onchange=()=>{
  const value=$('.title-select').value;
  state.equippedTitle=value;saveGame();updateGame();
- $('.achievement-status').textContent=value?'칭호를 장착했어요.':'칭호를 해제했어요.';
+ if(!value)write('.achievement-status','칭호를 해제했어요.');
 };
 const storyDialog=$('#story-dialog');
 let storySession=null;
@@ -1291,7 +1310,10 @@ $('.now').onclick=()=>chooseTime(false);
 $('.later').onclick=()=>chooseTime(true);
 $('.log').ontoggle=()=>{
  const isOpen=$('.log').open;write('.log-toggle',isOpen?'접기':'열기');
- if(isOpen!==state.log){state.log=isOpen;saveGame()}
+ if(isOpen===state.log)return;
+ state.log=isOpen;
+ // 기록창 열림 여부는 이 탭에서만 기억합니다.
+ try{sessionStorage.setItem(logKey,String(isOpen))}catch{}
 };
 function server(i){
  const s=document.createElementNS(svgNS,'svg');s.setAttribute('width','32');s.setAttribute('height','32');s.setAttribute('viewBox','0 0 28 28');s.setAttribute('shape-rendering','crispEdges');s.setAttribute('aria-hidden','true');
@@ -1366,7 +1388,9 @@ function renderLog(j,n){
  const certSet=$('.cert-set');
  certSet.disabled=state.targetCerts[j]===jobs[j].cert;
  certSet.textContent=certSet.disabled?'목표 자격증으로 설정됨':'이 자격증을 목표로 설정';
- $('#growth-reflection').value=state.reflections[j];
+ const field=$('#growth-reflection'),text=reflectionDrafts.get(j)??state.reflections[j];
+ if(field.value!==text)field.value=text;
+ write('.reflection-status','');
  $('.competency-report').replaceChildren(competencyReport(j,n));
  $('.chapter-list').replaceChildren(records(j,n,false));
  $('.log').open=state.log;write('.log-toggle',state.log?'접기':'열기');
@@ -1375,10 +1399,21 @@ $('.cert-set').onclick=()=>{
  const j=state.job;state.targetCerts[j]=jobs[j].cert;
  syncAchievements(true);saveGame();renderLog(j,state.scores[j]);renderAchievements();
 };
-$('.reflection-save').onclick=()=>{
- const j=state.job;state.reflections[j]=$('#growth-reflection').value.trim().slice(0,300);
- syncAchievements(true);saveGame();renderLog(j,state.scores[j]);renderAchievements();
- $('.reflection-status').textContent=state.reflections[j]?'성장 기록을 저장했어요.':'빈 기록을 저장했어요.';
+$('#growth-reflection').oninput=event=>{
+ const text=event.target.value;
+ if(text===state.reflections[state.job])reflectionDrafts.delete(state.job);
+ else reflectionDrafts.set(state.job,text);
+ write('.reflection-status','');
+};
+$('.reflection-save').onclick=async()=>{
+ const j=state.job,text=$('#growth-reflection').value;
+ state.reflections[j]=text.trim().slice(0,300);
+ syncAchievements(true);
+ const saved=await saveGame();
+ if(saved&&reflectionDrafts.get(j)===text)reflectionDrafts.delete(j);
+ if(j!==state.job||$('#growth-reflection').value!==text)return;
+ renderLog(j,state.scores[j]);renderAchievements();
+ write('.reflection-status',saved?(state.reflections[j]?'성장 기록을 저장했어요.':'빈 기록을 저장했어요.'):'성장 기록을 저장하지 못했어요. 입력한 글을 복사해 두세요.');
 };
 const portfolio=$('#portfolio');
 function openPortfolio(){
@@ -1450,19 +1485,8 @@ function wrapCanvasText(ctx,text,x,y,width,lineHeight,font,color){
  return y;
 }
 async function drawPortfolioCard(){
- const width=1200,work=document.createElement('canvas');
- work.width=width;work.height=7000;
- const ctx=work.getContext('2d');
- if(!ctx)throw new Error('이 브라우저에서는 포트폴리오 이미지를 만들 수 없어요.');
- const j=state.job,job=jobs[j],padding=72,ink='#192d4c',blue='#255aa6',mild='#455b76';
- ctx.fillStyle='#fffcf5';ctx.fillRect(0,0,width,work.height);
- ctx.strokeStyle='#c9d4e4';ctx.lineWidth=4;ctx.strokeRect(24,24,width-48,work.height-48);
- ctx.fillStyle='#ffcd57';ctx.fillRect(width-114,50,12,36);ctx.fillRect(width-126,62,36,12);
- ctx.font='800 44px "Pretendard Variable", Pretendard, sans-serif';ctx.fillStyle=ink;
- ctx.fillText('별빛 항구 전직 일지',padding,106);
- let y=wrapCanvasText(ctx,state.nickname.trim()||'별명 미설정',padding,151,width-padding*2,34,'600 23px "Pretendard Variable", Pretendard, sans-serif',mild);
- ctx.fillStyle='#d9e5f4';ctx.fillRect(padding,y+4,width-padding*2,2);
- const scene=document.createElement('canvas');scene.width=180;scene.height=112;
+ const j=state.job,scene=document.createElement('canvas');
+ scene.width=180;scene.height=112;
  drawWorld(scene,4,false,12,5);
  const sprite=document.createElementNS(svgNS,'svg');
  sprite.setAttribute('xmlns',svgNS);sprite.setAttribute('viewBox','0 0 180 112');
@@ -1470,6 +1494,25 @@ async function drawPortfolioCard(){
  const group=document.createElementNS(svgNS,'g');group.id='harbor-pixels';sprite.append(group);
  draw(j,4,look,group);
  const character=await loadImageFromSvg(sprite);
+ // 같은 글꼴과 줄바꿈 규칙으로 전체 높이를 먼저 계산한 뒤 실제 크기로 그립니다.
+ const work=document.createElement('canvas');
+ work.width=1200;work.height=1;
+ work.height=paintPortfolio(work,j,scene,character);
+ paintPortfolio(work,j,scene,character);
+ return work;
+}
+function paintPortfolio(work,j,scene,character){
+ const width=work.width;
+ const ctx=work.getContext('2d');
+ if(!ctx)throw new Error('이 브라우저에서는 포트폴리오 이미지를 만들 수 없어요.');
+ const job=jobs[j],padding=72,ink='#192d4c',blue='#255aa6',mild='#455b76';
+ ctx.fillStyle='#fffcf5';ctx.fillRect(0,0,width,work.height);
+ ctx.strokeStyle='#c9d4e4';ctx.lineWidth=4;ctx.strokeRect(24,24,width-48,work.height-48);
+ ctx.fillStyle='#ffcd57';ctx.fillRect(width-114,50,12,36);ctx.fillRect(width-126,62,36,12);
+ ctx.font='800 44px "Pretendard Variable", Pretendard, sans-serif';ctx.fillStyle=ink;
+ ctx.fillText('별빛 항구 전직 일지',padding,106);
+ let y=wrapCanvasText(ctx,state.nickname.trim()||'별명 미설정',padding,151,width-padding*2,34,'600 23px "Pretendard Variable", Pretendard, sans-serif',mild);
+ ctx.fillStyle='#d9e5f4';ctx.fillRect(padding,y+4,width-padding*2,2);
  const imageY=y+24,imageWidth=430,imageHeight=Math.round(imageWidth*112/180);
  ctx.fillStyle='#2d5085';ctx.fillRect(padding,imageY,imageWidth,imageHeight);
  ctx.imageSmoothingEnabled=false;ctx.drawImage(scene,padding,imageY,imageWidth,imageHeight);
@@ -1535,12 +1578,7 @@ async function drawPortfolioCard(){
  }
  y=wrapCanvasText(ctx,'게임 속 활동과 선택을 바탕으로 작성된 성장 리포트입니다.',
   padding,y+8,width-padding*2,28,'500 16px "Pretendard Variable", Pretendard, sans-serif',mild);
- const result=document.createElement('canvas');result.width=width;result.height=Math.ceil(y+padding);
- const output=result.getContext('2d');
- if(!output)throw new Error('이미지 저장용 캔버스를 준비하지 못했어요.');
- output.drawImage(work,0,0,width,result.height,0,0,width,result.height);
- output.strokeStyle='#c9d4e4';output.lineWidth=4;output.strokeRect(24,24,width-48,result.height-48);
- return result;
+ return Math.ceil(y+padding);
 }
 async function savePortfolioImage(){
  const button=$('.portfolio-save'),status=$('.portfolio-status');
@@ -1614,7 +1652,7 @@ function updateGame(){
   btn.querySelector('small').textContent=jobs[i].job+' · Lv. '+levelOf(state.scores[i])+(state.scores[i]===12?' MAX':'');
  });
  $('.sheet').classList.toggle('maxed',rank);
- drawWorld($('.scenery'),scene,false,peeking?0:n,peeking?5:realLevel);
+ drawWorld($('.scenery'),scene,false,peeking?0:n,lvl);
  draw(j,lvl-1,look);
  $('.view').dataset.scene=job.role+' · '+towns[scene]+(peeking?' 미리보기':'');
  describeHero();
@@ -1681,7 +1719,28 @@ function updateGame(){
 const hasProgress=restore();
 if(savedLook&&Object.keys(baseLook).some(key=>savedLook[key]!==baseLook[key]))state.customized=true;
 syncAchievements(false);
-if(hasProgress)saveGame();
+if(hasProgress&&lastSaved!==JSON.stringify(state))saveGame();
+try{
+ const open=sessionStorage.getItem(logKey);
+ if(open!==null)state.log=open==='true';
+}catch{}
+window.addEventListener('storage',event=>{
+ if(event.key!==STORAGE_KEY&&event.key!==null)return;
+ let raw;
+ try{raw=localStorage.getItem(STORAGE_KEY)}catch{warnSave(storageError);return}
+ if(raw===lastSaved)return;
+ const next=readSaved(raw,12);
+ // 편집 중이거나 저장되지 않은 내용이 있으면 화면을 그대로 두고 충돌을 알립니다.
+ const idleStory=storySession&&!storySession.replay&&storySession.choice===null;
+ if(!next||saving||reflectionDrafts.size||!saveWarning.hidden||($('dialog[open]')&&!idleStory)){
+  warnSave(conflictMessage);return;
+ }
+ if(idleStory&&!next.pendingStory)storyDialog.close();
+ next.log=state.log;state=next;lastSaved=raw;
+ preview=null;mistake=-1;levelNotice='';
+ syncAchievements(false);updateGame();
+ if(state.pendingStory)openStorySession(state.pendingStory.job,state.pendingStory.index);
+});
 updateGame();
 if(state.pendingStory)openStorySession(state.pendingStory.job,state.pendingStory.index);
 if(!hasProgress&&!savedLook)openWardrobe(true);

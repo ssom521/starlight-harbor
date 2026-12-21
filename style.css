@@ -248,7 +248,7 @@ body{margin:0;background:#fffdf8}
 #harbor-game .stop.locked:not([aria-pressed=true]) canvas{filter:saturate(.5)}
 #harbor-game .stop:hover{border-color:#79a2cf}
 #harbor-game .milestone{background:#eaf1ff;border-radius:9px;padding:9px 12px;margin-top:10px;color:#234c7a;font-size:15px}
-#harbor-game .save-warning{color:#863d13;padding:10px 15px}
+#harbor-game .save-warning{position:sticky;bottom:0;z-index:2;margin:0;color:#863d13;background:#ffedcf;padding:10px 15px}
 #harbor-game .report{border-top:1px solid #d8d9d9}
 #harbor-game .report summary{padding:9px 0;line-height:1.45;min-height:44px;font-size:15px}
 #harbor-game .report summary b{margin-left:auto;color:var(--blue,#285ea2)}
@@ -426,7 +426,7 @@ body:has(#atelier[open]){overflow:hidden}
 #harbor-game .competency-row{display:grid;grid-template-columns:minmax(105px,155px) minmax(70px,1fr) 42px;align-items:center;gap:8px;margin:9px 0}
 #harbor-game .competency-label{font-weight:700}
 #harbor-game .competency-track{height:14px;overflow:hidden;border:1px solid #c3cedc;border-radius:5px;background:#eef0f2}
-#harbor-game .competency-fill{height:100%;width:0;background:repeating-linear-gradient(90deg,#3269bf 0 calc(10% - 2px),#84a9df calc(10% - 2px) 10%);transition:width .45s ease}
+#harbor-game .competency-fill{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#3269bf 0 calc(10% - 2px),#84a9df calc(10% - 2px) 10%);transform-origin:left}
 #harbor-game .competency-value{text-align:right;font-weight:750;color:#204e95}
 #harbor-game .competency-note{margin:10px 0 0!important;font-size:14px!important}
 #harbor-game .story-result-entry{margin:6px 0;color:#315694}
@@ -462,8 +462,8 @@ body:has(#atelier[open]){overflow:hidden}
 #harbor-game .achievement-badge svg{width:24px;height:24px}
 #harbor-game .achievement-card strong{display:block}
 #harbor-game .achievement-card p{margin:2px 0 0;color:#455b76;font-size:14px;line-height:1.45}
-#harbor-game .title-equipment{display:grid;gap:5px;margin-top:16px;font-weight:750;color:#234678}
-#harbor-game .title-select{min-height:44px;padding:7px;border:1px solid #b8c6da;border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+#harbor-game .title-equipment{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;margin-top:16px;font-weight:750;color:#234678}
+#harbor-game .title-select{min-width:0;width:100%;min-height:44px;padding:7px;border:1px solid #b8c6da;border-radius:8px;background:#fff;color:var(--ink);font:inherit;text-overflow:ellipsis}
 #harbor-game .achievement-status{min-height:1.5em;margin:6px 0 0;color:#315694}
 #harbor-game .achievement-toast{position:fixed;z-index:100;left:50%;bottom:18px;transform:translateX(-50%);max-width:calc(100vw - 28px);margin:0;padding:11px 16px;border:1px solid #8eacd4;border-radius:9px;background:#fff7df;color:#193e70;box-shadow:0 5px 20px #142b4940;font-weight:750;text-align:center;pointer-events:none}
 #harbor-game .portfolio-status{min-height:1.5em;margin:4px 16px;color:#315694}
@@ -485,6 +485,7 @@ body:has(#atelier[open]){overflow:hidden}
  #harbor-game .portfolio-bar h2{flex:1 1 100%}
  #harbor-game .portfolio-save{margin-left:auto}
 }
-@media(prefers-reduced-motion:reduce){
- #harbor-game .competency-fill{transition:none}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes harbor-competency{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ #harbor-game .competency-fill{animation:harbor-competency .45s ease}
 }
