@@ -1,31 +1,17 @@
 (()=>{
-const STORAGE_KEY='starlight-harbor:v1';
-const host=document.getElementById('starport-equipment-plus'), q=s=>host.querySelector(s), show=(id,str)=>{q('#kit-'+id).textContent=str};
+const el=document.getElementById('harbor-game'), $=s=>el.querySelector(s);
+const write=(selector,v)=>{$(selector).textContent=v};
+function resources(host){
+ const q=s=>host.querySelector(s);
 const jobs=[
- {item:'⌨️ 키보드',job:'소프트웨어 개발자',role:'코드 마법사',skills:['프로그래밍','문제 해결'],cert:'정보처리기능사',colors:['#2061a8','#79b7ed'],hat:0,
-  quest:'항구의 시계를 고쳐라',goal:'배가 출발하기까지 남은 시간을 계산하고, 자정을 넘기는 경우도 확인하기.',
-  works:[['출항 시간 계산기','계산 함수','출발 시각과 현재 시각을 분으로 바꿔 남은 시간을 구했다.'],['자정 테스트','테스트 기록','밤 11시 50분에서 다음 날 0시 10분까지 계산하니 음수가 나오는 걸 발견했다.'],['항구 시계 수리','출항 시간 계산기','배가 다음 날 출발할 때는 하루를 더해 계산했다. 밤 11시 50분부터 다음 날 0시 10분까지 20분으로 표시됐다.']]},
- {item:'🎧 헤드셋',job:'게이머 / 게임 테스터',role:'게임 헌터',skills:['집중력','순발력'],cert:'ISTQB CTFL',colors:['#a8342e','#f17d56'],hat:1,
-  quest:'등대의 신호를 잡아라',goal:'신호가 켜지면 버튼을 누르는 게임을 다섯 번 해 보고 반응 시간을 비교하기.',
-  works:[['게임 규칙 정리','플레이 노트','신호가 켜지기 전에 버튼을 누르면 실패한다는 규칙을 적었다.'],['반응 시간 측정','기록표','첫 세 판의 반응 시간을 적고 신호를 놓친 순간을 표시했다.'],['빛의 신호 테스트','플레이 기록표','다섯 판의 반응 시간을 비교했다. 마지막 판에서는 버튼보다 신호에 시선을 두었더니 실수가 줄었다.']]},
- {item:'🎨 그래픽 태블릿',job:'웹 디자이너 / UI·UX 디자이너',role:'픽셀 아티스트',skills:['디자인','창의력'],cert:'GTQ 1급',colors:['#ae4534','#ff9764'],hat:2,
-  quest:'항구의 안내판을 다시 그려라',goal:'축제 안내 화면을 두 가지로 그린 뒤 친구가 날짜를 더 빨리 찾는 쪽을 골라 보기.',
-  works:[['정보 배치 정하기','안내판 초안','행사 제목과 날짜가 먼저 보이도록 종이에 배치해 봤다.'],['분위기 바꾸기','색상 시안','같은 안내판을 낮과 노을 두 가지 분위기로 그렸다.'],['축제 안내판 완성','수정 전후 시안','날짜가 눈에 띄지 않는다는 의견을 듣고 달력 모양 안에 날짜를 넣었다. 친구가 바로 날짜를 찾았다.']]},
- {item:'🖥️ 듀얼 모니터',job:'프론트엔드 개발자',role:'인터페이스 마법사',skills:['UI 구현','웹 개발'],cert:'정보처리기능사',colors:['#295aab','#81b5f7'],hat:0,
-  quest:'꺼진 등대를 밝혀라',goal:'내 캐릭터 카드를 웹에 배포하고 휴대폰에서도 잘 보이는지 확인하기.',
-  works:[['캐릭터 카드 만들기','카드 화면','작은 화면에서는 캐릭터와 능력치가 위아래로 놓이도록 만들었다.'],['직업 선택 기능 만들기','장비 선택 메뉴','장비를 바꾸면 직업과 능력치가 동시에 바뀌도록 연결했다.'],['나의 첫 웹 포트폴리오','별빛 항구 전직 일지','직업 카드를 웹에 배포하고 휴대폰으로 확인했다. 작은 화면에서는 능력치가 두 줄로 보이게 고쳤다.']]},
- {item:'🛡️ 방패',job:'정보보안 전문가',role:'사이버 가디언',skills:['보안','취약점 분석'],cert:'정보보안기사',colors:['#344761','#9db3c8'],hat:3,
-  quest:'항구의 명부를 지켜라',goal:'가상의 축제 안내문에서 공개하기 곤란한 개인정보를 찾고 안전한 예시로 고쳐 보기.',
-  works:[['정보 분류하기','공개 범위 표','행사 시간과 장소는 공개하고, 참가자의 연락처는 비공개로 분류했다.'],['안내문 살펴보기','점검 노트','예시 안내문에 가상 참가자의 전화번호가 그대로 들어간 부분을 표시했다.'],['명부 보호 완료','공개 전 점검표','참가자 명단을 인원수로 바꾸고 연락처를 지웠다. 다음 공지에도 쓸 수 있게 점검표를 만들었다.']]},
- {item:'🔍 돋보기',job:'데이터 분석가',role:'데이터 탐험가',skills:['데이터 분석','통찰력'],cert:'ADsP',colors:['#794527','#e19b4a'],hat:4,
-  quest:'가장 붐비는 부두를 찾아라',goal:'부두별 방문객 수를 나타낸 예시 표를 보고 안내 인력이 필요한 시간대를 골라 보기.',
-  works:[['표 정리하기','방문객 수 표','시간대별로 방문객 수를 합산하고 빈칸을 확인했다.'],['시간대 비교하기','막대그래프','점심 무렵에는 동쪽 부두, 저녁에는 서쪽 부두에 사람이 몰리는 걸 발견했다.'],['부두의 혼잡 시간 찾기','그래프와 제안','저녁에 서쪽 부두의 방문객이 가장 많았다. 그 시간에는 안내 인력을 서쪽으로 옮기자고 제안했다.']]},
- {item:'🤖 AI 코어',job:'AI 개발자',role:'AI 소환사',skills:['인공지능','자동화'],cert:'AICE Basic',colors:['#8b3549','#f17e85'],hat:5,
-  quest:'안내 로봇을 깨워라',goal:'가상의 관광 문의 다섯 개를 주제별로 분류하고 AI가 고른 주제와 비교하기.',
-  works:[['문의 유형 나누기','분류 기준표','관광객의 문의를 교통, 식당, 행사 세 종류로 분류했다.'],['질문 형식 정하기','입력 예시','여러 문의를 한 번에 분류할 수 있도록 질문과 답변 형식을 정리했다.'],['항구 안내 로봇','분류 비교표','다섯 개 중 네 개가 내가 고른 주제와 일치했다. 주제가 두 개인 문의는 직접 확인하도록 표시했다.']]},
- {item:'🌐 네트워크 수정구',job:'클라우드 엔지니어',role:'클라우드 아키텍트',skills:['서버','인프라'],cert:'AWS Cloud Practitioner',colors:['#275e94','#92ceff'],hat:6,
-  quest:'항구의 관제탑을 연결하라',goal:'코드가 자동으로 배포되는 과정을 그림으로 정리하고 배포 결과를 확인하기.',
-  works:[['웹페이지가 열리는 과정','요청 흐름도','브라우저가 웹페이지를 요청하고 서버에서 파일을 받는 과정을 그렸다.'],['배포 과정 정리','배포 구성도','저장소에서 자동 빌드를 거쳐 사이트가 공개되는 과정을 화살표로 연결했다.'],['첫 자동배포 기록','배포 전후 화면','안내 문구를 수정하고 GitHub Actions 실행 결과를 확인했다. 배포된 페이지에 새 문구가 표시됐다.']]}
+ {item:'⌨️ 키보드',job:'소프트웨어 개발자',role:'코드 마법사',skills:['프로그래밍','문제 해결'],cert:'정보처리기능사',colors:['#2061a8','#79b7ed'],hat:0},
+ {item:'🎧 헤드셋',job:'게이머 / 게임 테스터',role:'게임 헌터',skills:['집중력','순발력'],cert:'ISTQB CTFL',colors:['#a8342e','#f17d56'],hat:1},
+ {item:'🎨 그래픽 태블릿',job:'웹 디자이너 / UI·UX 디자이너',role:'픽셀 아티스트',skills:['디자인','창의력'],cert:'GTQ 1급',colors:['#ae4534','#ff9764'],hat:2},
+ {item:'🖥️ 듀얼 모니터',job:'프론트엔드 개발자',role:'인터페이스 마법사',skills:['UI 구현','웹 개발'],cert:'정보처리기능사',colors:['#295aab','#81b5f7'],hat:0},
+ {item:'🛡️ 방패',job:'정보보안 전문가',role:'사이버 가디언',skills:['보안','취약점 분석'],cert:'정보보안기사',colors:['#344761','#9db3c8'],hat:3},
+ {item:'🔍 돋보기',job:'데이터 분석가',role:'데이터 탐험가',skills:['데이터 분석','통찰력'],cert:'ADsP',colors:['#794527','#e19b4a'],hat:4},
+ {item:'🤖 AI 코어',job:'AI 개발자',role:'AI 소환사',skills:['인공지능','자동화'],cert:'AICE Basic',colors:['#8b3549','#f17e85'],hat:5},
+ {item:'🌐 네트워크 수정구',job:'클라우드 엔지니어',role:'클라우드 아키텍트',skills:['서버','인프라'],cert:'AWS Cloud Practitioner',colors:['#275e94','#92ceff'],hat:6}
 ];
 const hats=[
  ['.........kkkk','........kllpk','.......kllppk','......kllppppk','......klpypppk','.....klpyyypppk','....klllpyppppk','....kyyyyyyyyyyk','..kklllllllllpppkk','..kpppppppppppppppk','...kkkkkkkkkkkkkkk'],
@@ -137,7 +123,7 @@ function addArt(el,i){
  }
 }
 function draw(i,upgraded){
- const group=q('#kit-pixels'),job=jobs[i],palette={k:'#162641',b:'#603936',h:'#a35142',s:'#ffcd98',r:'#ee8a70',y:'#ffcd57',o:'#c77b40',w:'#fff6de',d:'#97b3d4',p:job.colors[0],l:job.colors[1]};
+ const group=q('.view > g[id$="-pixels"]'),job=jobs[i],palette={k:'#162641',b:'#603936',h:'#a35142',s:'#ffcd98',r:'#ee8a70',y:'#ffcd57',o:'#c77b40',w:'#fff6de',d:'#97b3d4',p:job.colors[0],l:job.colors[1]};
  group.replaceChildren();
  function stamp(rows,x,y,scale=1){
   const paths={};
@@ -161,105 +147,205 @@ function draw(i,upgraded){
  if(i===7||i===6)stamp(['.w','wyw','.w'],16,9,.88);
  if(upgraded)stamp(['y...y...y','wy.ywy.yw','yyywwwyyy','.yyyyyyy.'],6,2,.95);
 }
-const picker=q('#kit-job'),gear=q('#kit-gear'),buttons=[...host.querySelectorAll('.skills button')];
-const list=q('#kit-choices'),label=j=>j.item.slice(j.item.indexOf(' ')+1);
-const choices=jobs.map((j,i)=>{
- picker.add(new Option(j.job,String(i)));
- const button=document.createElement('button'),icon=document.createElementNS(svgNS,'svg');
- button.type='button';icon.setAttribute('aria-hidden','true');icon.setAttribute('viewBox','0 0 24 24');
- icon.setAttribute('class','gearicon');icon.setAttribute('shape-rendering','crispEdges');
- addArt(icon,i);button.append(icon,label(j));
- button.setAttribute('aria-label',label(j)+' · '+j.job);
- button.addEventListener('click',()=>{choose(i);setOpen(false,true)});
- list.append(button);
- return button;
-});
-let index=7,done=jobs.map(()=>false),opened=-1,future=false;
-function choose(n){
- if(n===index)return;
- index=n;opened=-1;update();save();
+
+ return {jobs,addArt,draw,svgNS};
 }
-function setOpen(open,returnToButton=false){
- list.hidden=!open;gear.setAttribute('aria-expanded',String(open));
- if(open)choices[index].focus({preventScroll:true});
- else if(returnToButton)gear.focus({preventScroll:true});
-}
-gear.addEventListener('click',()=>setOpen(list.hidden));
-gear.addEventListener('keydown',e=>{
- if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();setOpen(true)}
-});
-list.addEventListener('keydown',e=>{
- const n=choices.indexOf(e.target);
- if(n<0)return;
- const next={ArrowRight:n+1,ArrowLeft:n-1,ArrowDown:n+2,ArrowUp:n-2,Home:0,End:7};
- if(e.key==='Escape'){e.preventDefault();setOpen(false,true)}
- else if(Object.hasOwn(next,e.key)){e.preventDefault();choices[(next[e.key]+choices.length)%choices.length].focus({preventScroll:true})}
-});
-function closeOutside(e){if(!list.hidden&&!list.contains(e.target)&&!gear.contains(e.target))setOpen(false)}
-document.addEventListener('pointerdown',closeOutside);
-document.addEventListener('focusin',closeOutside);
-host.addEventListener('keydown',e=>{if(e.key==='Escape'&&!list.hidden)setOpen(false,true)});
-function update(){
- const job=jobs[index],won=done[index],up=won||future,active=opened>=0,slot=active?opened:2,work=job.works[slot];
- picker.selectedIndex=index;
- q('.cert').classList.toggle('extended',job.cert.length>16);
- addArt(q('#kit-icon'),index);show('gear-name',label(job));
- gear.setAttribute('aria-label','장비 선택 · '+label(job));
- choices.forEach((el,n)=>el.setAttribute('aria-pressed',String(index===n)));
- q('.journal').classList.toggle('done',up);q('.journal').classList.toggle('future',future);
- q('.view').setAttribute('aria-label',job.role+' · '+job.item+(up?' · 등대 점등':' · 등대 언덕'));
- show('time-label',future?'현재의 나':'미래의 나');
- show('lv',up?'Lv. 2':'Lv. 1');show('role',job.role);show('exp-label',future?'미래의 나 · 목표 경험치':'경험치');
- show('xp',future?'누적 120 XP':won?'20 / 100 XP':'80 / 100 XP');
- q('.bar i').style.width=future?'100%':won?'20%':'80%';show('cert',job.cert);show('status',future?'취득 목표':'준비 중');
- show('slabel',future?'능력치 · 목표 퀘스트 수':'능력치 · 완료한 퀘스트 수');
- buttons.forEach((b,n)=>{
-  const count=n===1&&up?2:1;b.textContent=job.skills[n];
-  const num=document.createElement('b');num.textContent=count;b.append(num);
-  b.setAttribute('aria-pressed',String(opened===n));b.setAttribute('aria-label',job.skills[n]+' '+count+'건, 활동 보기');
- });
- show('tag',active?'포트폴리오  /  '+job.skills[opened]:won?'퀘스트 완료  ·  등대 점등!':future?'전직 목표  03  /  03':'성장 퀘스트  03  /  03');
- show('reward',active?'완료  ·  40 XP':won?'레벨 업  ·  +40 XP':'+40 XP  ·  '+job.skills[1]+' +1');
- show('title',active||won?work[0]:job.quest);
- show('goal',active||won?'결과물  ·  '+work[1]:job.goal);
- show('label',active||won?'성장 기록':'예시 기록');show('note',work[2]);
- show('action',active?'일지로 돌아가기':future?'현재의 나로 돌아가기':won?'완료 전으로':'예시로 퀘스트 완료');
- draw(index,up);
-}
-function save(){
- try{
-  window.localStorage.setItem(STORAGE_KEY,JSON.stringify({index,done,opened,future}));
- }catch(error){
-  console.warn('LocalStorage에 저장하지 못했습니다. 현재 화면 상태는 유지됩니다.',error);
- }
+const {jobs,addArt,draw,svgNS}=resources(el);
+const missions=[
+ [
+  ['항구의 시계를 고쳐라','지금은 밤 11시 50분, 출항은 내일 0시 10분이에요. 출항까지 몇 분 남았을까요?',['10분','20분','40분'],1,'자정까지 10분, 자정부터 출항까지 몇 분일까요?','자정을 기준으로 두 구간을 더해 20분을 구했어요.'],
+  ['멈춘 전광판을 켜라','전광판이 5분마다 갱신돼요. 12시 55분 다음에 표시할 시각을 고르세요.',['12시 60분','1시 05분','1시 정각'],2,'60분이 되면 시각이 한 시간 넘어가요.','60분이 될 때 시각을 바꾸도록 고쳤어요.'],
+  ['출항 알림을 맞춰라','출항 15분 전에 등대를 켜야 해요. 새벽 1시 출항이라면 몇 시에 켤까요?',['0시 45분','0시 55분','1시 15분'],0,'새벽 1시에서 15분을 거꾸로 세어 보세요.','출항 시각에서 15분을 빼 알림을 예약했어요.']
+ ],
+ [
+  ['등대 신호를 시험하라','신호가 켜진 뒤에만 점수를 줘야 해요. 어떤 기록이 오류일까요?',['켜지기 전에 눌러서 득점','켜진 직후 눌러서 득점','아무것도 안 눌러서 0점'],0,'불이 꺼져 있을 때는 점수가 오르면 안 돼요.','신호가 켜지기 전에 점수가 오르는 오류를 발견했어요.'],
+  ['가장 빠른 기록을 찾아라','신호가 켜진 뒤 버튼을 누르기까지 걸린 시간이에요. 가장 빠른 기록은요?',['0.8초','0.5초','0.2초'],2,'기다린 시간이 짧을수록 빨라요.','세 기록을 비교해 가장 빠른 반응 시간을 찾았어요.'],
+  ['고친 게임을 다시 시험하라','너무 일찍 눌러도 점수가 오르던 문제를 고쳤어요. 무엇을 다시 해 볼까요?',['배경 음악 바꾸기','신호 전에 눌러 점수 확인하기','캐릭터 옷 바꾸기'],1,'처음 오류가 났던 행동을 반복해 보세요.','같은 조건에서 오류가 사라졌는지 확인했어요.']
+ ],
+ [
+  ['축제 안내판을 고쳐라','사람들이 축제 날짜를 자꾸 물어봐요. 제목 바로 아래에 어떤 정보를 크게 넣을까요?',['주최자 이름','축제 날짜','지난해 사진'],1,'사람들이 가장 많이 묻는 정보를 먼저 보여 주세요.','축제 날짜를 제목 아래에 크게 배치했어요.'],
+  ['안개 속 글자를 살려라','흰색 안내판에서 가장 또렷하게 읽힐 글자색을 고르세요.',['짙은 남색','밝은 회색','연한 노란색'],0,'흰 바탕과 밝기 차이가 큰 색을 고르세요.','배경과 밝기 차이가 큰 남색으로 글자를 바꿨어요.'],
+  ['길을 잃은 손님을 안내하라','화면을 누르면 등대 지도가 열려요. 어떤 버튼 이름이 가장 분명할까요?',['확인','여기','등대 지도 열기'],2,'버튼을 누르면 열리는 곳을 이름에 담아 보세요.','“등대 지도 열기”로 버튼의 목적을 분명히 했어요.']
+ ],
+ [
+  ['모바일 안내판을 고쳐라','휴대폰에서 캐릭터와 능력치가 겹쳐요. 작은 화면에서는 어떻게 배치할까요?',['글씨를 더 작게 줄이기','위아래로 나누기','능력치를 가리기'],1,'두 정보를 모두 편하게 읽을 수 있는 배치를 찾아보세요.','좁은 화면에서 캐릭터와 능력치를 위아래로 배치했어요.'],
+  ['장비와 화면을 연결하라','돋보기를 장착했는데 화면에 이전 직업이 남았어요. 무엇을 함께 바꿔야 할까요?',['배경 음악','페이지 주소','직업명과 능력치'],2,'돋보기를 들면 데이터 탐험가가 돼요.','장비를 바꾸면 새 직업과 능력치가 함께 표시되게 했어요.'],
+  ['꺼진 등대를 밝혀라','배포한 항구 지도가 휴대폰에서 보이는지 확인하려면 어디를 열까요?',['휴대폰에서 배포 주소 열기','PC에서 코드만 읽기','폴더 이름 확인하기'],0,'실제 방문자와 같은 기기로 같은 주소를 열어 보세요.','배포된 화면을 휴대폰에서 확인하는 방법을 골랐어요.']
+ ],
+ [
+  ['항구의 명부를 지켜라','축제 공지에서 공개하기 전에 가려야 하는 정보는 무엇일까요?',['행사 날짜','행사장 위치','참가자 전화번호'],2,'개인에게 직접 연락할 수 있는 정보를 찾아보세요.','공지에서 참가자 개인 연락처를 찾아 가렸어요.'],
+  ['통계판을 만들어라','항구 방문객 규모만 알리려고 해요. 어떤 정보만 있으면 될까요?',['방문객 수','집 주소','실명 목록'],0,'규모를 설명하는 데 이름은 필요하지 않아요.','개인 명단을 공개하지 않고 합계만 표시했어요.'],
+  ['안전하게 공지하라','한 번 가렸던 연락처가 새 공지에 다시 들어갔어요. 다음부터는 어떻게 할까요?',['그대로 올리기','공개 전마다 개인정보 확인하기','제목만 고치기'],1,'올릴 파일마다 내용이 달라져요.','공개 직전에 개인정보가 남아 있는지 확인하도록 정했어요.']
+ ],
+ [
+  ['가장 붐비는 부두를 찾아라','동쪽은 45명, 서쪽은 70명, 남쪽은 30명이 기다려요. 안내원을 어디에 보낼까요?',['동쪽','서쪽','남쪽'],1,'세 곳 중 대기 인원이 가장 많은 곳을 찾아보세요.','70명이 기다리는 서쪽 부두로 안내원을 보냈어요.'],
+  ['대기 인원 변화를 읽어라','서쪽 부두에서 70명이 기다리다가 25명이 배를 탔어요. 몇 명이 남았을까요?',['45명','55명','95명'],0,'기다리던 인원에서 탑승한 인원을 빼 보세요.','탑승한 인원을 빼고 남은 대기 인원을 구했어요.'],
+  ['야간 근무를 배치하라','시간별 방문객은 6시에 30명, 7시에 25명, 8시에 60명이에요. 언제 인력을 늘릴까요?',['6시','7시','8시'],2,'방문객이 가장 많은 시간에 맞춰요.','방문객이 60명으로 늘어나는 8시에 인력을 추가했어요.']
+ ],
+ [
+  ['안내 로봇을 깨워라','“마지막 배는 몇 시에 떠나요?” 이 질문을 로봇의 어느 메뉴로 보낼까요?',['교통','식당','축제'],0,'배의 운항 시간에 관한 질문이에요.','배 출항 시각을 묻는 질문을 교통으로 분류했어요.'],
+  ['로봇의 실수를 찾아라','로봇이 질문마다 메뉴를 골랐어요. 잘못 연결된 짝을 찾으세요.',['막차 시간 → 교통','점심 메뉴 → 식당','불꽃놀이 일정 → 식당'],2,'불꽃놀이 일정은 행사 정보에 해당해요.','축제 일정을 식당으로 분류한 오류를 찾았어요.'],
+  ['두 가지 부탁을 처리하라','“부두에 어떻게 가고 근처에서 뭘 먹을까요?” 로봇이 놓치는 질문이 없게 하려면요?',['교통만 안내하기','교통과 식당으로 나눠 안내하기','식당만 안내하기'],1,'길 찾기와 식사 장소를 모두 물어봤어요.','두 가지 요청을 분리해 각각 알맞은 메뉴로 보냈어요.']
+ ],
+ [
+  ['등대 서버를 연결하라','배 80척에 동시에 신호를 보낼 수 있는 서버를 고르세요.',['최대 40척','최대 100척','최대 60척'],1,'80척이 한꺼번에 연결돼요. 최대 용량이 80척 이상이어야 해요.','최대 100척을 지원하는 서버에 배 80척을 연결했어요. 20척이 더 와도 괜찮아요.'],
+  ['가장 빠른 통신망을 찾아라','등대에서 배까지 신호가 닿는 시간이에요. 가장 빠른 통신망을 고르세요.',['3초','5초','1초'],2,'전달 시간이 짧을수록 빨라요.','1초 만에 신호가 도착했어요. 등대 위에 신호등이 켜졌어요.'],
+  ['꺼진 등대를 밝혀라','주 서버가 멈췄어요. 어떻게 해야 배에 신호를 다시 보낼 수 있을까요?',['예비 서버로 전환하기','모든 서버 끄기','화면 밝기만 높이기'],0,'주 서버 대신 신호를 보낼 수 있는 장치를 찾아보세요.','예비 서버로 전환해 배 80척에 신호를 다시 보냈어요.']
+ ]
+];
+const gameDefaults=()=>({job:7,scores:Array(8).fill(0),future:false,success:false,log:false});
+let state=gameDefaults(),mistake=-1;
+const points=[0,30,60,100],art=$('.vista'),choiceBox=$('.answers'),change=$('.career'),bag=$('#harbor-jobs');
+const STORAGE_KEY='starlight-harbor:v2';
+function saveGame(){
+ try{window.localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch{}
 }
 function restore(){
- let stored;
  try{
-  stored=window.localStorage.getItem(STORAGE_KEY);
- }catch(error){
-  console.warn('LocalStorage를 읽지 못했습니다. 기본 상태로 시작합니다.',error);
-  update();
-  return;
- }
- if(stored!==null){
-  try{
-   const st=JSON.parse(stored);
-   if(st&&Number.isInteger(st.index)&&jobs[st.index]&&Array.isArray(st.done)&&st.done.length===jobs.length&&
-      [-1,0,1].includes(st.opened)&&typeof st.future==='boolean'){
-    index=st.index;done=st.done.map(x=>x===true);opened=st.opened;future=st.future;
-   }else{
-    console.warn('LocalStorage 데이터 형식이 올바르지 않아 기본 상태로 시작합니다.');
-   }
-  }catch(error){
-   console.warn('LocalStorage 데이터를 해석하지 못해 기본 상태로 시작합니다.',error);
-  }
- }
- update();
+  const saved=JSON.parse(window.localStorage.getItem(STORAGE_KEY));
+  if(!saved || !Number.isInteger(saved.job) || !jobs[saved.job] ||
+    !Array.isArray(saved.scores) || saved.scores.length!==jobs.length ||
+    !saved.scores.every(n=>Number.isInteger(n)&&n>=0&&n<=3))return;
+  state={job:saved.job,scores:[...saved.scores],future:saved.future===true,
+    success:saved.success===true && saved.scores[saved.job]>0,log:saved.log===true};
+ }catch{}
 }
-picker.addEventListener('change',()=>choose(picker.selectedIndex));
-q('#kit-time').addEventListener('click',()=>{future=!future;opened=-1;update();save()});
-buttons.forEach((b,n)=>b.addEventListener('click',()=>{opened=opened===n?-1:n;update();save()}));
-q('#kit-action').addEventListener('click',()=>{if(opened>=0)opened=-1;else if(future)future=false;else done[index]=!done[index];update();save()});
+const guide=$('#guide'),help=$('.help-open');
+help.addEventListener('click',()=>{
+ if(!guide.open){guide.showModal();guide.scrollTop=0}
+});
+guide.addEventListener('close',()=>help.focus({preventScroll:true}));
+guide.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){e.preventDefault();guide.close()}
+});
+guide.addEventListener('click',e=>{
+ if(e.target!==guide)return;
+ const rect=guide.getBoundingClientRect();
+ if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)guide.close();
+});
+function gearLabel(j){return j.item.slice(j.item.indexOf(' ')+1)}
+function icon(n){
+ const svg=document.createElementNS(svgNS,'svg');
+ svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('class','icon24');svg.setAttribute('shape-rendering','crispEdges');svg.setAttribute('aria-hidden','true');addArt(svg,n);return svg;
+}
+function make(tag,t){const e=document.createElement(tag);if(t!=null)e.textContent=t;return e}
+function toggleBag(isOpen,back=false){
+ bag.hidden=!isOpen;change.setAttribute('aria-expanded',String(isOpen));
+ if(isOpen)bag.querySelectorAll('.equipment button')[state.job].focus({preventScroll:true});
+ else if(back)change.focus({preventScroll:true});
+}
+const gearButtons=jobs.map((j,n)=>{
+ const b=make('button'),names=make('div');b.type='button';names.append(make('strong',gearLabel(j)),make('small',j.job));
+ b.append(icon(n),names);$('.equipment').append(b);
+ b.onclick=()=>{state.job=n;state.success=false;state.future=false;state.log=false;mistake=-1;toggleBag(false,true);updateGame();saveGame()};
+ return b;
+});
+change.onclick=()=>toggleBag(bag.hidden);
+$('.dismiss').onclick=()=>toggleBag(false,true);
+el.addEventListener('keydown',e=>{
+ if(bag.hidden)return;
+ if(e.key==='Escape'){toggleBag(false,true);return}
+ const i=gearButtons.indexOf(e.target);
+ if(i===-1)return;
+ const step=getComputedStyle($('.equipment')).gridTemplateColumns.split(' ').length;
+ const at={ArrowRight:i+1,ArrowLeft:i-1,ArrowUp:i-step,ArrowDown:i+step,Home:0,End:7};
+ if(Object.hasOwn(at,e.key)){e.preventDefault();gearButtons[(at[e.key]+8)%8].focus()}
+});
+for(const key of ['focusin','pointerdown'])document.addEventListener(key,e=>{
+ if(!bag.hidden&&!bag.contains(e.target)&&!change.contains(e.target))toggleBag(false);
+});
+function chooseTime(future){state.future=future;mistake=-1;updateGame();saveGame()}
+$('.now').onclick=()=>chooseTime(false);
+$('.later').onclick=()=>chooseTime(true);
+$('.log').ontoggle=()=>{
+ const isOpen=$('.log').open;write('.log-toggle',isOpen?'접기':'열기');
+ if(isOpen!==state.log){state.log=isOpen;saveGame()}
+};
+function server(i){
+ const s=document.createElementNS(svgNS,'svg');s.setAttribute('width','32');s.setAttribute('height','32');s.setAttribute('viewBox','0 0 28 28');s.setAttribute('shape-rendering','crispEdges');s.setAttribute('aria-hidden','true');
+ function rect(x,y,w,h,color){const r=document.createElementNS(svgNS,'rect');for(const [k,v] of Object.entries({x,y,width:w,height:h,fill:color}))r.setAttribute(k,v);s.append(r)}
+ const v=[1,3,2][i];
+ rect(3,24,22,2,'#95abc8');
+ for(let k=0;k<v;k++){
+  const y=16-k*7;rect(3,y,22,9,'#153353');rect(5,y+2,18,5,'#72a7df');rect(5,y+2,18,1,'#c8eaff');rect(7,y+4,8,2,'#215294');rect(19,y+3,3,3,'#ffd155');
+ }
+ return s;
+}
+function renderLog(j,n,steps){
+ $('.gear-info').replaceChildren(icon(j),'장착 장비 · '+gearLabel(jobs[j]));
+ write('.cert-info','목표 자격증 · '+jobs[j].cert);
+ const ol=$('.log ol');ol.replaceChildren();
+ steps.forEach((m,k)=>{
+  const li=make('li');li.append(make('strong',m[0]+' · '+(k<n?'완료':k===n?'진행 중':'예정')));
+  if(k<n)li.append(make('div',m[5]));
+  ol.append(li);
+ });
+ $('.log').open=state.log;write('.log-toggle',state.log?'접기':'열기');
+}
+function showHint(m){
+ [...choiceBox.children].forEach((btn,i)=>btn.classList.toggle('wrong',i===mistake));
+ write('.resultline',mistake<0?'':'힌트 · '+m[4]);
+}
+function answer(i,m){
+ const j=state.job;
+ if(state.future||state.success||state.scores[j]>=3||missions[j][state.scores[j]]!==m)return;
+ if(i!==m[3]){mistake=i;showHint(m);return}
+ state.scores[j]++;state.success=true;mistake=-1;updateGame();saveGame();$('.advance').focus({preventScroll:true});
+}
+$('.advance').onclick=()=>{
+ if(state.future){chooseTime(false);($('.answers button')||$('.now')).focus({preventScroll:true});return}
+ if(state.scores[state.job]===3){
+  if(state.scores.every(v=>v===3)){$('.log').open=true;$('.log summary').focus();return}
+  toggleBag(true);gearButtons.find((_,i)=>state.scores[i]<3)?.focus();return;
+ }
+ state.success=false;mistake=-1;updateGame();saveGame();$('.answers button').focus({preventScroll:true});
+};
+function updateGame(){
+ const j=state.job,n=state.scores[j],job=jobs[j],steps=missions[j],isPreview=state.future,won=n===3,post=state.success||won;
+ const stage=post?n-1:n,m=steps[stage],gain=[30,30,40][stage],ability=job.skills[stage===0?0:1],target=isPreview?3:n;
+ const xp=points[target];
+ write('.jobname',job.job);addArt($('.career svg'),j);change.setAttribute('aria-label','직업과 장비 변경 · '+job.job);
+ gearButtons.forEach((b,i)=>{b.setAttribute('aria-pressed',String(j===i));b.querySelector('small').textContent=jobs[i].job+(state.scores[i]===3?' · 완료':'')});
+ art.classList.toggle('charged',n>=1);art.classList.toggle('linked',n>=2);art.classList.toggle('beacon',won);
+ art.querySelector('.view').setAttribute('aria-label',job.role+' · '+(isPreview?'미래 모습 · ':'')+['꺼진 등대','마을 점등','등대 신호 연결','등대 점등'][n]);
+ write('.map-pin span',isPreview?'미래 미리보기':'등대 언덕');draw(j,won||isPreview);
+ $('.now').setAttribute('aria-pressed',String(!isPreview));$('.later').setAttribute('aria-pressed',String(isPreview));
+ write('.hero-name h2',job.role);write('.lvl',target===3?'Lv. 2':'Lv. 1');write('.exp-label',isPreview?'목표 경험치':'누적 경험치');write('.value',xp+' / 100 XP');
+ $('.exp-track').setAttribute('aria-valuenow',xp);$('.exp-track div').style.width=xp+'%';$('.exp-track div').style.setProperty('--part',xp?100/xp:1);
+ $('.stats').replaceChildren(...job.skills.map((s,i)=>{const slot=make('span',s);slot.append(make('b',i?Math.max(0,target-1):Math.min(1,target)));return slot}));
+ choiceBox.replaceChildren();write('.resultline','');$('.victory').hidden=!isPreview&&!post;
+ if(isPreview){
+  write('.chapter span','미래의 나 · 미리보기');write('.gain','현재 기록 유지');
+  write('.question',job.job+'의 하루');write('.story',futureStories[j]);write('.earned','목표 자격증 · '+job.cert);write('.advance span','현재로 돌아가기');
+ }else if(post){
+  write('.chapter span',won?'퀘스트 3개 완료':'퀘스트 '+n+' 완료');write('.gain','+'+gain+' XP · '+ability+' +1');
+  write('.question',won?'등대가 켜졌어요!':n===1?'항구에 불이 들어왔어요!':'등대에 신호가 닿았어요!');
+  write('.story',m[5]);write('.earned',won?'Lv. 2 달성 · '+state.scores.filter(t=>t===3).length+'개 직업 완료':n+'개 완료 · '+(3-n)+'개 남음');
+  write('.advance span',won?state.scores.every(x=>x===3)?'성장 기록 보기':'다른 직업 고르기':'다음 퀘스트');
+ }else{
+  write('.chapter span','등대 밝히기 '+(n+1)+' / 3');write('.gain','+'+gain+' XP · '+ability+' +1');
+  write('.question',m[0]);write('.story',m[1]);
+  choiceBox.classList.toggle('long',m[2].some(a=>a.length>7));
+  m[2].forEach((text,i)=>{
+   const b=make('button');b.type='button';b.className='option';const mark=j===7&&n===0?server(i):make('span','ABC'[i]);
+   mark.setAttribute('aria-hidden','true');b.append(mark,make('span',text));b.onclick=()=>answer(i,m);choiceBox.append(b);
+  });
+  showHint(m);
+ }
+ $('.task').setAttribute('aria-label',$('.question').textContent);
+ write('.mobile-notice',isPreview?'미래 모습 미리보기':post?$('.question').textContent+' '+$('.gain').textContent:m[0]+' '+m[1]);
+ renderLog(j,n,steps);
+}
+const futureStories=[
+ '배가 출항할 때까지 남은 시간을 계산하고, 자정에도 정확히 작동하도록 프로그램을 만들어요.',
+ '게임을 여러 방식으로 플레이하고, 오류가 발생한 순간을 기록해 개발자에게 전달해요.',
+ '항구를 처음 찾은 사람도 날짜와 위치를 쉽게 찾도록 안내 화면을 디자인해요.',
+ '방문객이 스마트폰으로 지도를 열고 원하는 부두를 찾을 수 있도록 웹 화면을 만들어요.',
+ '축제 안내에 개인정보가 노출되지 않도록 확인하고 안전한 공개 방법을 정해요.',
+ '부두별 방문객 수를 비교해 사람들이 몰리는 시간에 안내원을 배치하도록 제안해요.',
+ '관광객의 질문을 분류하고 알맞은 안내를 찾아주는 로봇을 만들어요.',
+ '배가 몰리는 밤에도 등대 신호가 끊기지 않게 서버를 관리하고 예비 통신망을 준비해요.'
+];
 restore();
+updateGame();
 })();
