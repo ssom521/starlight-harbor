@@ -1,31 +1,17 @@
 (()=>{
-const STORAGE_KEY='starlight-harbor:v1';
-const host=document.getElementById('starport-equipment-plus'), q=s=>host.querySelector(s), show=(id,str)=>{q('#kit-'+id).textContent=str};
+const el=document.getElementById('harbor-game'), $=s=>el.querySelector(s);
+const write=(selector,v)=>{$(selector).textContent=v};
+function resources(host){
+ const q=s=>host.querySelector(s);
 const jobs=[
- {item:'⌨️ 키보드',job:'소프트웨어 개발자',role:'코드 마법사',skills:['프로그래밍','문제 해결'],cert:'정보처리기능사',colors:['#2061a8','#79b7ed'],hat:0,
-  quest:'항구의 시계를 고쳐라',goal:'배가 출발하기까지 남은 시간을 계산하고, 자정을 넘기는 경우도 확인하기.',
-  works:[['출항 시간 계산기','계산 함수','출발 시각과 현재 시각을 분으로 바꿔 남은 시간을 구했다.'],['자정 테스트','테스트 기록','밤 11시 50분에서 다음 날 0시 10분까지 계산하니 음수가 나오는 걸 발견했다.'],['항구 시계 수리','출항 시간 계산기','배가 다음 날 출발할 때는 하루를 더해 계산했다. 밤 11시 50분부터 다음 날 0시 10분까지 20분으로 표시됐다.']]},
- {item:'🎧 헤드셋',job:'게이머 / 게임 테스터',role:'게임 헌터',skills:['집중력','순발력'],cert:'ISTQB CTFL',colors:['#a8342e','#f17d56'],hat:1,
-  quest:'등대의 신호를 잡아라',goal:'신호가 켜지면 버튼을 누르는 게임을 다섯 번 해 보고 반응 시간을 비교하기.',
-  works:[['게임 규칙 정리','플레이 노트','신호가 켜지기 전에 버튼을 누르면 실패한다는 규칙을 적었다.'],['반응 시간 측정','기록표','첫 세 판의 반응 시간을 적고 신호를 놓친 순간을 표시했다.'],['빛의 신호 테스트','플레이 기록표','다섯 판의 반응 시간을 비교했다. 마지막 판에서는 버튼보다 신호에 시선을 두었더니 실수가 줄었다.']]},
- {item:'🎨 그래픽 태블릿',job:'웹 디자이너 / UI·UX 디자이너',role:'픽셀 아티스트',skills:['디자인','창의력'],cert:'GTQ 1급',colors:['#ae4534','#ff9764'],hat:2,
-  quest:'항구의 안내판을 다시 그려라',goal:'축제 안내 화면을 두 가지로 그린 뒤 친구가 날짜를 더 빨리 찾는 쪽을 골라 보기.',
-  works:[['정보 배치 정하기','안내판 초안','행사 제목과 날짜가 먼저 보이도록 종이에 배치해 봤다.'],['분위기 바꾸기','색상 시안','같은 안내판을 낮과 노을 두 가지 분위기로 그렸다.'],['축제 안내판 완성','수정 전후 시안','날짜가 눈에 띄지 않는다는 의견을 듣고 달력 모양 안에 날짜를 넣었다. 친구가 바로 날짜를 찾았다.']]},
- {item:'🖥️ 듀얼 모니터',job:'프론트엔드 개발자',role:'인터페이스 마법사',skills:['UI 구현','웹 개발'],cert:'정보처리기능사',colors:['#295aab','#81b5f7'],hat:0,
-  quest:'꺼진 등대를 밝혀라',goal:'내 캐릭터 카드를 웹에 배포하고 휴대폰에서도 잘 보이는지 확인하기.',
-  works:[['캐릭터 카드 만들기','카드 화면','작은 화면에서는 캐릭터와 능력치가 위아래로 놓이도록 만들었다.'],['직업 선택 기능 만들기','장비 선택 메뉴','장비를 바꾸면 직업과 능력치가 동시에 바뀌도록 연결했다.'],['나의 첫 웹 포트폴리오','별빛 항구 전직 일지','직업 카드를 웹에 배포하고 휴대폰으로 확인했다. 작은 화면에서는 능력치가 두 줄로 보이게 고쳤다.']]},
- {item:'🛡️ 방패',job:'정보보안 전문가',role:'사이버 가디언',skills:['보안','취약점 분석'],cert:'정보보안기사',colors:['#344761','#9db3c8'],hat:3,
-  quest:'항구의 명부를 지켜라',goal:'가상의 축제 안내문에서 공개하기 곤란한 개인정보를 찾고 안전한 예시로 고쳐 보기.',
-  works:[['정보 분류하기','공개 범위 표','행사 시간과 장소는 공개하고, 참가자의 연락처는 비공개로 분류했다.'],['안내문 살펴보기','점검 노트','예시 안내문에 가상 참가자의 전화번호가 그대로 들어간 부분을 표시했다.'],['명부 보호 완료','공개 전 점검표','참가자 명단을 인원수로 바꾸고 연락처를 지웠다. 다음 공지에도 쓸 수 있게 점검표를 만들었다.']]},
- {item:'🔍 돋보기',job:'데이터 분석가',role:'데이터 탐험가',skills:['데이터 분석','통찰력'],cert:'ADsP',colors:['#794527','#e19b4a'],hat:4,
-  quest:'가장 붐비는 부두를 찾아라',goal:'부두별 방문객 수를 나타낸 예시 표를 보고 안내 인력이 필요한 시간대를 골라 보기.',
-  works:[['표 정리하기','방문객 수 표','시간대별로 방문객 수를 합산하고 빈칸을 확인했다.'],['시간대 비교하기','막대그래프','점심 무렵에는 동쪽 부두, 저녁에는 서쪽 부두에 사람이 몰리는 걸 발견했다.'],['부두의 혼잡 시간 찾기','그래프와 제안','저녁에 서쪽 부두의 방문객이 가장 많았다. 그 시간에는 안내 인력을 서쪽으로 옮기자고 제안했다.']]},
- {item:'🤖 AI 코어',job:'AI 개발자',role:'AI 소환사',skills:['인공지능','자동화'],cert:'AICE Basic',colors:['#8b3549','#f17e85'],hat:5,
-  quest:'안내 로봇을 깨워라',goal:'가상의 관광 문의 다섯 개를 주제별로 분류하고 AI가 고른 주제와 비교하기.',
-  works:[['문의 유형 나누기','분류 기준표','관광객의 문의를 교통, 식당, 행사 세 종류로 분류했다.'],['질문 형식 정하기','입력 예시','여러 문의를 한 번에 분류할 수 있도록 질문과 답변 형식을 정리했다.'],['항구 안내 로봇','분류 비교표','다섯 개 중 네 개가 내가 고른 주제와 일치했다. 주제가 두 개인 문의는 직접 확인하도록 표시했다.']]},
- {item:'🌐 네트워크 수정구',job:'클라우드 엔지니어',role:'클라우드 아키텍트',skills:['서버','인프라'],cert:'AWS Cloud Practitioner',colors:['#275e94','#92ceff'],hat:6,
-  quest:'항구의 관제탑을 연결하라',goal:'코드가 자동으로 배포되는 과정을 그림으로 정리하고 배포 결과를 확인하기.',
-  works:[['웹페이지가 열리는 과정','요청 흐름도','브라우저가 웹페이지를 요청하고 서버에서 파일을 받는 과정을 그렸다.'],['배포 과정 정리','배포 구성도','저장소에서 자동 빌드를 거쳐 사이트가 공개되는 과정을 화살표로 연결했다.'],['첫 자동배포 기록','배포 전후 화면','안내 문구를 수정하고 GitHub Actions 실행 결과를 확인했다. 배포된 페이지에 새 문구가 표시됐다.']]}
+ {item:'⌨️ 키보드',job:'소프트웨어 개발자',role:'코드 마법사',skills:['프로그래밍','문제 해결'],cert:'정보처리기능사',colors:['#2061a8','#79b7ed'],hat:0},
+ {item:'🎧 헤드셋',job:'게이머 / 게임 테스터',role:'게임 헌터',skills:['집중력','순발력'],cert:'ISTQB CTFL',colors:['#a8342e','#f17d56'],hat:1},
+ {item:'🎨 그래픽 태블릿',job:'웹 디자이너 / UI·UX 디자이너',role:'픽셀 아티스트',skills:['디자인','창의력'],cert:'GTQ 1급',colors:['#ae4534','#ff9764'],hat:2},
+ {item:'🖥️ 듀얼 모니터',job:'프론트엔드 개발자',role:'인터페이스 마법사',skills:['UI 구현','웹 개발'],cert:'정보처리기능사',colors:['#295aab','#81b5f7'],hat:0},
+ {item:'🛡️ 방패',job:'정보보안 전문가',role:'사이버 가디언',skills:['보안','취약점 분석'],cert:'정보보안기사',colors:['#344761','#9db3c8'],hat:3},
+ {item:'🔍 돋보기',job:'데이터 분석가',role:'데이터 탐험가',skills:['데이터 분석','통찰력'],cert:'ADsP',colors:['#794527','#e19b4a'],hat:4},
+ {item:'🤖 AI 코어',job:'AI 개발자',role:'AI 소환사',skills:['인공지능','자동화'],cert:'AICE Basic',colors:['#8b3549','#f17e85'],hat:5},
+ {item:'🌐 네트워크 수정구',job:'클라우드 엔지니어',role:'클라우드 아키텍트',skills:['서버','인프라'],cert:'AWS Cloud Practitioner',colors:['#275e94','#92ceff'],hat:6}
 ];
 const hats=[
  ['.........kkkk','........kllpk','.......kllppk','......kllppppk','......klpypppk','.....klpyyypppk','....klllpyppppk','....kyyyyyyyyyyk','..kklllllllllpppkk','..kpppppppppppppppk','...kkkkkkkkkkkkkkk'],
@@ -37,6 +23,76 @@ const hats=[
  ['.........kk','........kwwk','.......kllllk','.....kkllwwllkk','....kllwwwwwwllk','...klwwlllwwwwwlk','...kwwllppplllwwk','...kpllpplllppppk','...kkllllllllllkk','..kkppplyyypppppkk','..kkkkkkkkkkkkkkkk']
 ];
 const body=['....kbbbhhhhssssk','....kbbhhsssssssk','....kbbhssksssksk','....kbbhssksssksk','....kbbhssrrssssk','.....kbbhssssssk','....kllppkkkkkk','...klppplyyyyypk','...kppppkwwyyppkk','..klpppplkwpppkssk','..kpppppplkppkkssk','..kpppksskyyykkk','..klppksskwpppk','..kppppkkwwppppk','.klpppppppppppppk','.kkkkkkkkkkkkkkk','.....kbbbk.kbbbk','....kkkkkk.kkkkkk'];
+// 옷장과 게임에서 동일한 픽셀 그림을 사용합니다. 얼굴은 11행, 옷은 17행부터 시작합니다.
+const outfits=[
+ body.slice(6),
+ [
+  '....kNNNNkkkkkk',
+  '...kNNWWNNWWNNNk',
+  '...kWWNNWNNNWWNkk',
+  '...kWwwWNCCNWWkssk',
+  '...kNNNNWCCWWkkssk',
+  '...kWwwWkCWCNWkk',
+  '....kksskNNNNNk',
+  '.....ksskWWWWWk',
+  '.....kNNNNyNNNk',
+  '.....kNNNk.kNNk',
+  '.....kUUUk.kUUk',
+  '....kkkkkk.kkkkk'
+ ],
+ [
+  '....kkkkkkkkkkk',
+  '..kkTYYTCCCCCCck',
+  '.kUUkTTTcCCCTTkkk',
+  '.kTTkYTTTUcUTTkssk',
+  '.kTYkTTTUUTTTkkssk',
+  '.kUUkUkkUTooyok',
+  '.kTTkUsskooYYok',
+  '.kTTkksskyTTTTk',
+  '..kkkTTkTTTTkTTk',
+  '....kkkNNkkkkkkk',
+  '.....kUUUk.kUUUk',
+  '....kkkkkk.kkkkkk'
+ ],
+ [
+  '...kkkkkkkkkkkk',
+  '..kWWWWDkCCCCCck',
+  '.kWDDDdDkWDDyWDkk',
+  '.kDdDddkWDWyWDkssk',
+  '..kkkkkDWDyyykkssk',
+  '..kWDdkDDdWyDDkk',
+  '...kDDsskkkkkkk',
+  '...kkksskyoyyyk',
+  '..kWDkkDDkCCkDkk',
+  '..kkddkddkCckddk',
+  '....kkWDDkkkWDDk',
+  '....kkkkkk.kkkkkk'
+ ]
+];
+const beret=[
+ '.........kkk','.........kck','......kkkkkkkk',
+ '....kkRRRRRRRck','...kRRRCCCCCCCck','..kRCCCCCCCCCCCck',
+ '..kCCCCCCCCyCCCck','..kcCCCCCcywycCck','...kcccccccyccck',
+ '....kkkkkkkkkkkk'
+];
+const catEars=[
+ '...kk.........kk','...kNk.......kNk','...kCRk.....kRCk',
+ '...kCRRkkkkkRRCk','...kNNNNNNNNNNNk','....kkk.....kkk'
+];
+const hairstyles=[
+ ['', '', '', '', '.......kkkkkkkk','......kbhhhbbbbk','.....khhhbbbbbbbk','....khhbbbbbbbbbk','....khbbbhbbbbbbk','....kbbhbbhbbbbbk','....kbbhssbhssbhk'],
+ ['', '', '', '', '.......kkkkkkk','.....kkhhhhhbbkk','....khhhhhhhbbbbk','...khhbhhhhhhhhbbk','...khhhhhbbbbbbbbk','...khhbbbbbbbbbbbk','...khbbbhsssssssbk'],
+ ['', '', '', '', '.......kkkkkkk','.....kkbbbhhhhkk','....kbbhhhhhhbbbk','....kbhhhhbhhbbbk','....kbhhhbbbhhhbk','....kbhhbbbbbbbhk','....kbbbbbssbbssk'],
+ ['', '', '', '', '.......kkkkkkk','......khhhbhhhk','.....khhhbbbhhhk','....khhhbbbhhhbbk','....khhbbbhhhbbbk','....khbbbhhhbbbbk','....kbbbhsbhsbbsk']
+];
+const sideHair=[
+ [],
+ [['....kkk','...khbbk','...khbbk','...khbbk','...kbbbk','...kbbbhk','..khbbbhk','..kbbbkk','...kkk'],0,10],
+ [['..kkkk','.khhhbk','kbhhhbkky','khbbbbbky','khbbbkky','kbbbk','kbbbk','kbbhk','kbbbhk','.kbbbk','..kkk'],-2,7],
+ [['..kkk','.khhbky','khbbbky','khbbbk','kbbbk','kbbhk','khbbbk','.kbbk','..kk'],-1,10]
+];
+const hairColors=[['밤색','#603936','#a35142'],['흑갈색','#292639','#494457'],['꿀빛','#c1772f','#ffce65'],['주홍색','#a5352c','#ee6845'],['은빛','#829abb','#d9ecff']];
+const skinColors=[['아이보리','#ffe2c7','#f7a78e'],['복숭아빛','#ffcd98','#ee8a70'],['꿀빛','#eaa56c','#ca6254'],['구릿빛','#bd754c','#974132'],['짙은 갈색','#84472e','#c87259']];
 const svgNS='http://www.w3.org/2000/svg';
 const paint={k:'#132943',n:'#25476f',b:'#3864a4',s:'#508de2',a:'#77c7ff',i:'#c3edff',w:'#fffdf1',z:'#aac0d6',d:'#617e9e',h:'#794129',c:'#c76628',o:'#f39239',y:'#ffc64c',l:'#fff294',r:'#c1412f',u:'#ff7650'};
 // Shared 24-pixel item designs for the character and equipment menu.
@@ -136,9 +192,19 @@ function addArt(el,i){
   path.setAttribute('fill',paint[color]);path.setAttribute('d',d);el.append(path);
  }
 }
-function draw(i,upgraded){
- const group=q('#kit-pixels'),job=jobs[i],palette={k:'#162641',b:'#603936',h:'#a35142',s:'#ffcd98',r:'#ee8a70',y:'#ffcd57',o:'#c77b40',w:'#fff6de',d:'#97b3d4',p:job.colors[0],l:job.colors[1]};
+function draw(i,stage,look,group=q('#harbor-pixels'),part=''){
+ const job=jobs[i],hair=hairColors[look.hair],skin=skinColors[look.skin];
+ const palette={k:'#162641',b:hair[1],h:hair[2],s:skin[1],r:skin[2],y:'#ffcd57',o:'#c77b40',w:'#fff6de',d:'#97b3d4',p:job.colors[0],l:job.colors[1],
+  N:'#285b9a',W:'#fffdfa',D:'#6787b0',C:'#da4935',R:'#ff8464',c:'#9d322a',T:'#df8f39',Y:'#ffc864',U:'#734331'};
  group.replaceChildren();
+ if(!part){
+  if(group.id==='fitted'){
+   // 발은 갑판에 고정하고, 긴 장비와 날개도 미리보기 안에 맞춥니다.
+   const scale=stage===4?1.88:2.12;
+   const center=stage===4?11:stage>=2?12:[16,10,14,16,13,15,16,15][i];
+   group.setAttribute('transform','translate('+(50-center*scale)+' '+(85-29*scale)+') scale('+scale+')');
+  }else group.setAttribute('transform','translate(32 31) scale(2.05)');
+ }
  function stamp(rows,x,y,scale=1){
   const paths={};
   rows.forEach((row,j)=>[...row].forEach((v,k)=>{if(palette[v])paths[v]=(paths[v]||'')+'M'+k+' '+j+'h1v1h-1z'}));
@@ -147,8 +213,47 @@ function draw(i,upgraded){
    px.setAttribute('transform','translate('+x+' '+y+') scale('+scale+')');px.setAttribute('fill',palette[c]);px.setAttribute('d',d);group.append(px);
   }
  }
- if(upgraded)stamp(['w','yww','yyww','yyllww','.yyllww','..yylww','..wyylww','..wwyyllw','...wyyllww','....yyllww','.....yyllw'],-3,12);
- stamp([...hats[job.hat],...body],0,0);
+ function hairSides(){
+  if(!look.cut)return;
+  const [rows,x,y]=sideHair[look.cut];
+  stamp(rows,x,y);
+  if(look.cut===3)stamp(rows.map(row=>[...row.padEnd(7,'.')].reverse().join('')),15,y);
+  if(look.cut===1)stamp(['bk','bk','bk','bk','bk','bk','bk','bk','k'],16,10);
+ }
+ function head(){
+  stamp(hairstyles[look.cut],0,0);
+  stamp(body.slice(0,6),0,11);
+  if(look.cut===1)stamp(['khbbk','khbbk','khbbk','kbbbk','kbbbk','kbbbk','.kkk'],3,11);
+ }
+ function hat(){
+  if(look.hat===0&&job.hat!==1)stamp(hats[job.hat],0,0);
+  if(look.hat===1)stamp(beret,0,0);
+  if(look.hat===2)stamp(catEars,0,2);
+ }
+ function suit(){
+  palette.b='#603936';
+  stamp(outfits[look.suit],0,17);
+ }
+ if(part){
+  if(part==='suit')suit();
+  if(part==='cut'){hairSides();head()}
+  if(part==='hat'){
+   if(look.hat===3)stamp(['...NNNNNNN','..NN.....NN','.NN......NNN','NN......NN.NN','NN.....NN..NN','NN....NN...NN','NN...NN....NN','NN..NN.....NN','NN.NN......NN','.NNN......NN','..NN.....NN','...NNNNNNN'],4,1);
+   else if(look.hat===0&&job.hat===1)addArt(group,i);
+   else hat();
+  }
+  return;
+ }
+ if(stage>=1){
+  const wing=stage<3?['w','yww','yyww','yyllww','.yyllww','..yylww','..wyylww','..wwyyllw','...wyyllww','....yyllww','.....yyllw']:stage===3?
+   ['ww','ywww','oywwww','.yywwwww','...yywwwww','..wwwyywwwww','...oywwwyyww','...wwyywwwyww','....wwwwyywww','.....ywwwwyyy','.......wwwwyww','.........wwwww']:
+   ['y','wyw','owyww','oywwwwy','..oywwwwyy','...oywwwwwyy','yy..ooywwwwwy','oyww..oywwwwwyy','..ywwwwwwwyywwyy','...oywwwwwyywwwyy','.....oywwwwwywwyy','...ywwwwywwwywwyyy','....oywwwwwwwywwyy','......oyyywwwywwyy','.....ywwwwwwwwyyy','......oyyywwwwyy','........owwwwyy','........oyywwyy','..........owyy'];
+  const dx=stage<3?-3:stage===3?-8:-13,dy=stage<3?12:stage===3?10:4;
+  stamp(wing,dx,dy);
+  if(stage===4)stamp(wing.map(row=>[...row.padEnd(18,'.')].reverse().join('')),15,dy);
+ }
+ if(stage>=2)stamp(['.........yyyyyy','......yyyooyyy','...yyyyooyyy','..oyyyooyyyy','oyyyyyyo....','..yyoo.......'], -7,16);
+ hairSides();head();if(i!==1)hat();suit();
  if(i===0||i===3){
   stamp(['..y','.ywy','yywyy','.yyy','..b','..b','..b','..b','..b','..b','..b','..b','..b','..b','..b','..b','..b','..b'],16,11);
   stamp(['.y','ywy','.y'],21,9,.7);
@@ -157,109 +262,774 @@ function draw(i,upgraded){
  const item=document.createElementNS(svgNS,'g');
  item.setAttribute('class',i===1?'headset':'gearart');
  item.setAttribute('transform','translate('+x+' '+y+') scale('+scale+')');addArt(item,i);group.append(item);
+ if(i===1)hat();
  if(i===5)stamp(['kss','ksk'],17,20,.8);
  if(i===7||i===6)stamp(['.w','wyw','.w'],16,9,.88);
- if(upgraded)stamp(['y...y...y','wy.ywy.yw','yyywwwyyy','.yyyyyyy.'],6,2,.95);
-}
-const picker=q('#kit-job'),gear=q('#kit-gear'),buttons=[...host.querySelectorAll('.skills button')];
-const list=q('#kit-choices'),label=j=>j.item.slice(j.item.indexOf(' ')+1);
-const choices=jobs.map((j,i)=>{
- picker.add(new Option(j.job,String(i)));
- const button=document.createElement('button'),icon=document.createElementNS(svgNS,'svg');
- button.type='button';icon.setAttribute('aria-hidden','true');icon.setAttribute('viewBox','0 0 24 24');
- icon.setAttribute('class','gearicon');icon.setAttribute('shape-rendering','crispEdges');
- addArt(icon,i);button.append(icon,label(j));
- button.setAttribute('aria-label',label(j)+' · '+j.job);
- button.addEventListener('click',()=>{choose(i);setOpen(false,true)});
- list.append(button);
- return button;
-});
-let index=7,done=jobs.map(()=>false),opened=-1,future=false;
-function choose(n){
- if(n===index)return;
- index=n;opened=-1;update();save();
-}
-function setOpen(open,returnToButton=false){
- list.hidden=!open;gear.setAttribute('aria-expanded',String(open));
- if(open)choices[index].focus({preventScroll:true});
- else if(returnToButton)gear.focus({preventScroll:true});
-}
-gear.addEventListener('click',()=>setOpen(list.hidden));
-gear.addEventListener('keydown',e=>{
- if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();setOpen(true)}
-});
-list.addEventListener('keydown',e=>{
- const n=choices.indexOf(e.target);
- if(n<0)return;
- const next={ArrowRight:n+1,ArrowLeft:n-1,ArrowDown:n+2,ArrowUp:n-2,Home:0,End:7};
- if(e.key==='Escape'){e.preventDefault();setOpen(false,true)}
- else if(Object.hasOwn(next,e.key)){e.preventDefault();choices[(next[e.key]+choices.length)%choices.length].focus({preventScroll:true})}
-});
-function closeOutside(e){if(!list.hidden&&!list.contains(e.target)&&!gear.contains(e.target))setOpen(false)}
-document.addEventListener('pointerdown',closeOutside);
-document.addEventListener('focusin',closeOutside);
-host.addEventListener('keydown',e=>{if(e.key==='Escape'&&!list.hidden)setOpen(false,true)});
-function update(){
- const job=jobs[index],won=done[index],up=won||future,active=opened>=0,slot=active?opened:2,work=job.works[slot];
- picker.selectedIndex=index;
- q('.cert').classList.toggle('extended',job.cert.length>16);
- addArt(q('#kit-icon'),index);show('gear-name',label(job));
- gear.setAttribute('aria-label','장비 선택 · '+label(job));
- choices.forEach((el,n)=>el.setAttribute('aria-pressed',String(index===n)));
- q('.journal').classList.toggle('done',up);q('.journal').classList.toggle('future',future);
- q('.view').setAttribute('aria-label',job.role+' · '+job.item+(up?' · 등대 점등':' · 등대 언덕'));
- show('time-label',future?'현재의 나':'미래의 나');
- show('lv',up?'Lv. 2':'Lv. 1');show('role',job.role);show('exp-label',future?'미래의 나 · 목표 경험치':'경험치');
- show('xp',future?'누적 120 XP':won?'20 / 100 XP':'80 / 100 XP');
- q('.bar i').style.width=future?'100%':won?'20%':'80%';show('cert',job.cert);show('status',future?'취득 목표':'준비 중');
- show('slabel',future?'능력치 · 목표 퀘스트 수':'능력치 · 완료한 퀘스트 수');
- buttons.forEach((b,n)=>{
-  const count=n===1&&up?2:1;b.textContent=job.skills[n];
-  const num=document.createElement('b');num.textContent=count;b.append(num);
-  b.setAttribute('aria-pressed',String(opened===n));b.setAttribute('aria-label',job.skills[n]+' '+count+'건, 활동 보기');
- });
- show('tag',active?'포트폴리오  /  '+job.skills[opened]:won?'퀘스트 완료  ·  등대 점등!':future?'전직 목표  03  /  03':'성장 퀘스트  03  /  03');
- show('reward',active?'완료  ·  40 XP':won?'레벨 업  ·  +40 XP':'+40 XP  ·  '+job.skills[1]+' +1');
- show('title',active||won?work[0]:job.quest);
- show('goal',active||won?'결과물  ·  '+work[1]:job.goal);
- show('label',active||won?'성장 기록':'예시 기록');show('note',work[2]);
- show('action',active?'일지로 돌아가기':future?'현재의 나로 돌아가기':won?'완료 전으로':'예시로 퀘스트 완료');
- draw(index,up);
-}
-function save(){
- try{
-  window.localStorage.setItem(STORAGE_KEY,JSON.stringify({index,done,opened,future}));
- }catch(error){
-  console.warn('LocalStorage에 저장하지 못했습니다. 현재 화면 상태는 유지됩니다.',error);
+ if(stage>=1&&stage<4)stamp(['y...y...y','wy.ywy.yw','yyywwwyyy','.yyyyyyy.'],6,2,.95);
+ if(stage===3)stamp(['..w..','.wyw.','wylyw','.wyw.','..w..'],8,-4);
+ if(stage===4){
+  stamp(['......w......','.....wyw.....','w....yyy....w','yy..ywywy..yy','wywyylwlyywyw','.yyoyywyyooy.','.wyyllyyllyw.','.oypywywypyo.','..oyyyyyyyo..'],4,-6);
+  stamp(['y','wy', 'oyy','oww','yyy','oyy','oyy','yy','yy'],3,17);
+  stamp(['yyyyyyyy','oyoyoyoy'],5,24);
+  stamp(['..w..','.wyw.','wylyw','.wyw.','..w..'],24.7,3,.8);
  }
 }
-function restore(){
- let stored;
- try{
-  stored=window.localStorage.getItem(STORAGE_KEY);
- }catch(error){
-  console.warn('LocalStorage를 읽지 못했습니다. 기본 상태로 시작합니다.',error);
-  update();
+
+ return {jobs,addArt,draw,svgNS,hairColors,skinColors};
+}
+const {jobs,addArt,draw,svgNS,hairColors,skinColors}=resources(el);
+
+function drawWorld(canvas,stage,thumb=false,step=0){
+ const ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
+ ctx.clearRect(0,0,W,H);
+ const dark='#102445',navy='#233f6b',blue='#3974b6',sky='#92c6f3',milk='#fff2cc',gold='#ffbe50',red='#e15c49',light='#fff5a7',copper='#bc663a',cream='#fffbea';
+ let seed=625+stage;
+ function rand(n){seed=(seed*16807)%2147483647;return Math.floor(seed/2147483647*n)}
+ function r(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+ function line(x,y,X,Y,c,b=1){
+  const d=Math.max(1,Math.abs(X-x),Math.abs(Y-y));
+  for(let i=0;i<=d;i++)r(x+(X-x)*i/d,y+(Y-y)*i/d,b,b,c);
+ }
+ function disc(x,y,d,c){
+  for(let t=-d;t<=d;t++){const v=Math.round(Math.sqrt(d*d-t*t));r(x-v,y+t,1+v*2,1,c)}
+ }
+ function glint(x,y,d,c){
+  r(x-d+1,y,2*d-1,1,c);r(x,y-d,1,2*d+1,c);
+  if(d>2){r(x-1,y-1,3,3,c);r(x,y,1,1,cream)}
+ }
+ function mist(x,y,w,c){
+  r(x,y,w,2,c);r(x+w*.2,y-3,w*.66,4,c);r(x+w*.35,y-5,w*.29,3,c);r(x-6,y+3,w*.4,1,c);
+ }
+ function bell(x,y){
+  r(x-1,y-3,3,6,dark);r(x-4,y-1,9,3,dark);r(x-3,y-2,7,2,red);r(x-5,y+1,11,6,dark);
+  r(x-3,y+2,7,4,stage||step>=3?light:sky);r(x+1,y+2,1,4,navy);r(x-6,y+6,13,2,dark);
+  for(let a=0;a<16;a++){
+   const n=4+Math.floor(a/6);r(x-n,y+8+a,n*2+1,1,dark);
+   r(x-n+1,y+8+a,n*2-1,1,a%7<3?red:milk);r(x+2,y+8+a,n-2,1,'#1c3b6044');
+  }
+  r(x-1,y+19,3,5,navy);r(x-8,y+24,17,2,dark)
+ }
+ function ship(x,y){
+  r(x-1,y-16,2,17,dark);r(x+1,y-16,6,3,red);
+  for(let t=0;t<11;t++){
+   r(x-3-Math.floor(t*.62),y-13+t,1+Math.floor(t*.62),1,cream);
+   r(x+1,y-12+t,1+Math.floor(t*.8),1,t<9?milk:gold)
+  }
+  r(x-12,y-2,25,3,dark);r(x-10,y+1,20,2,navy);r(x-8,y+3,16,2,dark);
+  r(x-10,y-1,21,1,copper);r(x-8,y+5,12,1,sky);
+ }
+ function observatory(x,y){
+  disc(x,y,11,dark);disc(x,y,9,sky);disc(x-2,y-1,7,'#e6edf2');
+  for(let t=0;t<10;t++)r(x+2+Math.floor(t*.35),y-9+t,3,1,blue);
+  r(x-10,y,21,11,dark);r(x-8,y+1,17,9,'#d6dee0');r(x-12,y-1,25,3,navy);r(x-11,y,22,1,gold);
+  for(let i=-6;i<=6;i+=4){r(x+i,y+4,3,5,navy);r(x+i+1,y+5,1,3,light)}
+  line(x-2,y-6,x+10,y-15,dark,6);line(x,y-6,x+10,y-13,blue,3);line(x+6,y-15,x+11,y-9,dark,3);line(x+7,y-15,x+12,y-9,gold,2);
+ }
+ function engine(x,y){
+  r(x-10,y-7,19,10,dark);r(x-9,y-5,16,6,'#3664a4');r(x-11,y+2,23,2,dark);
+  r(x-10,y-12,10,8,dark);r(x-11,y-13,12,2,red);r(x-8,y-10,6,4,milk);r(x-6,y-10,1,4,copper);
+  r(x+4,y-11,3,5,dark);r(x+3,y-12,5,2,navy);r(x-2,y-6,9,1,gold);
+  r(x+8,y-3,3,3,gold);r(x-10,y,19,1,red);
+  for(const p of [-6,1,7]){disc(x+p,y+4,3,dark);disc(x+p,y+4,1,gold)}
+ }
+ function spark(x,y,d,c){
+  for(let i=0;i<14;i++){
+   const a=i*6.283/14;
+   for(let n=3;n<d;n++){if(n===d-3||n===5)continue;
+    const k=(i%2?.77:1)*n;
+    r(x+Math.cos(a)*k,y+Math.sin(a)*k+k*k*.013,1,1,n<7?light:c)
+   }
+  }
+  glint(x,y,2,cream)
+ }
+ if(thumb){
+  if(stage===0)bell(18,4);
+  if(stage===1){ship(18,22);r(4,28,20,1,blue);r(25,27,9,2,sky);r(10,30,19,1,sky)}
+  if(stage===2){engine(18,19);r(3,27,32,2,navy);disc(22,4,2,'#789fd0');disc(17,2,2,sky)}
+  if(stage===3)observatory(17,18);
+  if(stage===4){for(let n=0;n<12;n++){
+   const u=n<7?11-n:4;r(19-u,11+n,1+u*2,1,dark);r(20-u,11+n,u*2-1,1,n<10?gold:copper)
+  }
+  for(const x of [8,19,30]){disc(x,7,3,dark);disc(x,7,2,light);r(x-1,9,3,3,gold)}
+  r(10,22,19,4,dark);r(11,23,17,2,gold);r(17,13,5,5,blue);r(18,13,3,2,sky);glint(4,17,2,copper);glint(34,17,2,copper)}
   return;
  }
- if(stored!==null){
-  try{
-   const st=JSON.parse(stored);
-   if(st&&Number.isInteger(st.index)&&jobs[st.index]&&Array.isArray(st.done)&&st.done.length===jobs.length&&
-      [-1,0,1].includes(st.opened)&&typeof st.future==='boolean'){
-    index=st.index;done=st.done.map(x=>x===true);opened=st.opened;future=st.future;
-   }else{
-    console.warn('LocalStorage 데이터 형식이 올바르지 않아 기본 상태로 시작합니다.');
+ const grad=(y,h,colors)=>{
+  const g=ctx.createLinearGradient(0,y,0,y+h);
+  colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));r(0,y,W,h,g)
+ };
+ grad(0,76,[
+  ['#27497c','#658fc4','#ffc391'],['#476890','#aac2d4','#ffdbaf'],['#3160a6','#75abdf','#ffd09c'],
+  ['#081934','#153568','#427ab5'],['#071936','#153573','#df7b5b']
+ ][stage]);
+ for(let i=0;i<95;i++)r(rand(180),rand(65),1,1,['#ffeabe','#fff5dd99','#9abbee'][rand(3)]);
+ for(const [x,y,d] of [[27,29,2],[82,18,2],[104,39,2],[16,9,2],[162,12,3],[70,6,2],[8,51,2]])glint(x,y,d,light);
+ if(stage===2||stage===1){
+  disc(124,26,13,stage===2?'#ffe196':'#ffe7cc');mist(89,33,39,'#fff1d0aa');
+  for(let i=0;i<5;i++)mist(rand(180),13+rand(32),18+rand(21),'#fff2d899');
+ }else{
+  for(let y=-7;y<=7;y++)for(let x=-7;x<=7;x++)if(x*x+y*y<54&&(x-4)**2+(y+3)**2>44)r(142+x,14+y,1,1,milk);
+ }
+ for(let x=0;x<180;x+=3){
+  let v=Math.floor(15+Math.sin(x*.08)*5+Math.cos(x*.14)*4+rand(4));
+  r(x,75-v,3,v,stage===1?'#8a9eb6':'#406397');
+  v=6+Math.round(Math.sin(x*.09)*4+Math.sin(x*.25)*2+rand(4));
+  r(x,75-v,3,v,stage===1?'#6884a0':'#213e70')
+ }
+ grad(74,39,stage===1?['#819fb8','#375878']:stage===4?['#3a6697','#0b2548']:['#538ac3','#1a3966']);
+ for(let k=0;k<85;k++)r(rand(180),75+rand(38),2+rand(7),1,['#ffdc9b88','#8bcfff88','#17396e80'][rand(3)]);
+ if(stage===0||stage===4){
+  for(let x=0;x<180;x+=9){
+   const h=5+rand(12),w=7+rand(5),z=75-h;
+   r(x,z,w,h,rand(2)?'#1b365c':'#294f7d');
+   for(let b=0;b<4;b++)r(x+b,z-b,w-2*b,1,navy);
+   for(let a=x+2;a<x+w-1;a+=4)for(let y=z+1;y<74;y+=4){
+    r(a,y,2,2,(stage||step>=1)&&rand(4)>0?[light,gold,'#ff9869'][rand(3)]:sky)
    }
-  }catch(error){
-   console.warn('LocalStorage 데이터를 해석하지 못해 기본 상태로 시작합니다.',error);
+   if(stage===4)for(let t=0;t<7;t++)r(x+rand(5),77+rand(16),1+rand(4),1,'#ffc568a0')
+  }
+  if(stage===0&&step>=2)glint(134,27,2,light);
+  if(stage===0&&step>=3){
+   for(let i=-67;i<=43;i++){
+    const rad=Math.floor(Math.abs(i)*.16);
+    r(134+i,40-rad,1,rad*2+1,'#ffe57175')
+   }
+  }
+  if(stage===4){
+   for(let i=-67;i<=43;i++){
+    const rad=Math.floor(Math.abs(i)*.165);
+    r(134+i,40-rad,1,rad*2+1,'#ffe57159')
+   }
+   spark(98,24,18,gold);spark(159,28,13,'#ff8e65');spark(15,21,12,sky);
+   for(let i=0;i<15;i++){const x=rand(180),y=rand(52);r(x,y,2,3,'#ff9561');r(x,y,2,1,light)}
+   ship(108,83);ship(160,89)
+  }
+  ctx.save();ctx.translate(134,33);ctx.scale(1.45,1.45);bell(0,0);ctx.restore();
+  if(stage===4){glint(133,38,3,cream);r(125,70,24,3,dark);for(let i=0;i<10;i++)r(130+rand(10),76+rand(26),2+rand(4),1,gold)}
+ }else if(stage===1){
+  for(let k=0;k<3;k++)mist(20+rand(140),42+k*7,85,'#fff7e9a1');
+  ctx.save();ctx.translate(126,74);ctx.scale(2.65,2.65);ship(0,0);ctx.restore();
+  r(144,72,2,6,navy);r(108,72,2,6,navy);
+  for(let t=0;t<3;t++){r(84+t*31,88,5,16,dark);r(84+t*31,86,5,3,gold)}
+  r(77,94,103,3,copper);r(77,97,103,2,navy);
+  mist(60,79,76,'#d7e0e888');mist(124,86,64,'#fff1db77');
+ }else if(stage===2){
+  for(let k=0;k<14;k++)mist(rand(180)-20,57+rand(21),24+rand(48),'#fff2dcbb');
+  for(let x=0;x<=170;x+=18){r(x,82,4,30,navy);line(x,84,x+18,100,navy,2);line(x+18,84,x,100,navy,2)}
+  r(0,80,180,3,dark);r(0,82,180,1,gold);r(69,49,36,26,navy);r(70,45,36,4,red);
+  for(let n=0;n<4;n++){r(72+n*8,53,6,10,milk);r(75+n*8,53,1,10,copper);disc(74+n*9,75,4,dark)}
+  r(68,67,41,2,red);
+  for(let i=0;i<4;i++)disc(146-10*i,24-i*5,4+i,'#fff3e1aa');
+  ctx.save();ctx.translate(130,62);ctx.scale(2.5,2.5);engine(0,0);ctx.restore();
+  for(let k=0;k<7;k++)mist(rand(190)-25,95+rand(17),45,'#a5cbe9ca')
+ }else{
+  const stars=[[79,27],[96,14],[108,24],[124,9],[151,13],[167,25]];
+  stars.forEach(([x,y],k)=>{if(k)line(...stars[k-1],x,y,'#8ecbff');glint(x,y,3,light)});
+  r(88,88,92,24,dark);r(96,82,86,7,navy);r(101,78,78,6,blue);
+  ctx.save();ctx.translate(128,59);ctx.scale(2.1,2.1);observatory(0,0);ctx.restore();
+  for(let b=0;b<5;b++)mist(73+rand(130),94+rand(18),32,'#648abc99')
+ }
+ for(let k=0;k<4;k++){
+  const x=k*28,y=84+3*k;
+  r(x,y,29,30,dark);r(x,y,29,3,gold);r(x,y+3,29,4,'#9b5d3c');r(x,y+4,16,1,copper);
+  r(x+8,y+13,14,5,navy);r(x,y+8,9,3,navy);r(x+23,y+19,9,4,navy);
+ }
+ r(31,90,45,3,'#112544');r(38,89,30,2,navy);
+ if(stage===4){
+  for(const [x,y,d] of [[12,74,3],[75,66,2],[81,89,2],[28,38,2],[67,24,2],[43,17,2],[11,55,2],[91,45,3]])glint(x,y,d,light);
+  for(let i=0;i<16;i++){const x=2+rand(100),y=rand(19)+91;r(x,y,2,1,[gold,milk,red,sky][rand(4)])}
+ }
+}
+// 지역 → 직업 → 문제. 각 문제는 제목, 질문, 보기, 정답 번호(0부터), 힌트, 해설 순서입니다.
+const entries=[
+ [
+  [
+   ["항구의 시계를 고쳐라","지금은 밤 11시 50분, 출항은 내일 0시 10분이에요. 출항까지 몇 분 남았을까요?",["10분","20분","40분"],1,"자정까지 10분, 자정부터 출항까지 몇 분일까요?","자정을 기준으로 두 구간을 더해 20분을 구했어요."],
+   ["멈춘 전광판을 켜라","전광판이 5분마다 갱신돼요. 12시 55분 다음에 표시할 시각을 고르세요.",["12시 60분","1시 05분","1시 정각"],2,"60분이 되면 시각이 한 시간 넘어가요.","60분이 될 때 시각을 바꾸도록 고쳤어요."],
+   ["출항 알림을 맞춰라","출항 15분 전에 등대를 켜야 해요. 새벽 1시 출항이라면 몇 시에 켤까요?",["0시 45분","0시 55분","1시 15분"],0,"새벽 1시에서 15분을 거꾸로 세어 보세요.","출항 시각에서 15분을 빼 알림을 예약했어요."]
+  ],
+  [
+   ["등대 신호를 시험하라","신호가 켜진 뒤에만 점수를 줘야 해요. 어떤 기록이 오류일까요?",["켜지기 전에 눌러서 득점","켜진 직후 눌러서 득점","아무것도 안 눌러서 0점"],0,"불이 꺼져 있을 때는 점수가 오르면 안 돼요.","신호가 켜지기 전에 점수가 오르는 오류를 발견했어요."],
+   ["가장 빠른 기록을 찾아라","신호가 켜진 뒤 버튼을 누르기까지 걸린 시간이에요. 가장 빠른 기록은요?",["0.8초","0.5초","0.2초"],2,"기다린 시간이 짧을수록 빨라요.","세 기록을 비교해 가장 빠른 반응 시간을 찾았어요."],
+   ["고친 게임을 다시 시험하라","너무 일찍 눌러도 점수가 오르던 문제를 고쳤어요. 무엇을 다시 해 볼까요?",["배경 음악 바꾸기","신호 전에 눌러 점수 확인하기","캐릭터 옷 바꾸기"],1,"처음 오류가 났던 행동을 반복해 보세요.","같은 조건에서 오류가 사라졌는지 확인했어요."]
+  ],
+  [
+   ["축제 안내판을 고쳐라","사람들이 축제 날짜를 자꾸 물어봐요. 제목 바로 아래에 어떤 정보를 크게 넣을까요?",["주최자 이름","축제 날짜","지난해 사진"],1,"사람들이 가장 많이 묻는 정보를 먼저 보여 주세요.","축제 날짜를 제목 아래에 크게 배치했어요."],
+   ["안개 속 글자를 살려라","흰색 안내판에서 가장 또렷하게 읽힐 글자색을 고르세요.",["짙은 남색","밝은 회색","연한 노란색"],0,"흰 바탕과 밝기 차이가 큰 색을 고르세요.","배경과 밝기 차이가 큰 남색으로 글자를 바꿨어요."],
+   ["길을 잃은 손님을 안내하라","화면을 누르면 등대 지도가 열려요. 어떤 버튼 이름이 가장 분명할까요?",["확인","여기","등대 지도 열기"],2,"버튼을 누르면 열리는 곳을 이름에 담아 보세요.","“등대 지도 열기”로 버튼의 목적을 분명히 했어요."]
+  ],
+  [
+   ["모바일 안내판을 고쳐라","휴대폰에서 캐릭터와 능력치가 겹쳐요. 작은 화면에서는 어떻게 배치할까요?",["글씨를 더 작게 줄이기","위아래로 나누기","능력치를 가리기"],1,"두 정보를 모두 편하게 읽을 수 있는 배치를 찾아보세요.","좁은 화면에서 캐릭터와 능력치를 위아래로 배치했어요."],
+   ["장비와 화면을 연결하라","돋보기를 장착했는데 화면에 이전 직업이 남았어요. 무엇을 함께 바꿔야 할까요?",["배경 음악","페이지 주소","직업명과 능력치"],2,"돋보기를 들면 데이터 탐험가가 돼요.","장비를 바꾸면 새 직업과 능력치가 함께 표시되게 했어요."],
+   ["꺼진 등대를 밝혀라","배포한 항구 지도가 휴대폰에서 보이는지 확인하려면 어디를 열까요?",["휴대폰에서 배포 주소 열기","PC에서 코드만 읽기","폴더 이름 확인하기"],0,"실제 방문자와 같은 기기로 같은 주소를 열어 보세요.","배포된 화면을 휴대폰에서 확인하는 방법을 골랐어요."]
+  ],
+  [
+   ["항구의 명부를 지켜라","축제 공지에서 공개하기 전에 가려야 하는 정보는 무엇일까요?",["행사 날짜","행사장 위치","참가자 전화번호"],2,"개인에게 직접 연락할 수 있는 정보를 찾아보세요.","공지에서 참가자 개인 연락처를 찾아 가렸어요."],
+   ["통계판을 만들어라","항구 방문객 규모만 알리려고 해요. 어떤 정보만 있으면 될까요?",["방문객 수","집 주소","실명 목록"],0,"규모를 설명하는 데 이름은 필요하지 않아요.","개인 명단을 공개하지 않고 합계만 표시했어요."],
+   ["안전하게 공지하라","한 번 가렸던 연락처가 새 공지에 다시 들어갔어요. 다음부터는 어떻게 할까요?",["그대로 올리기","공개 전마다 개인정보 확인하기","제목만 고치기"],1,"올릴 파일마다 내용이 달라져요.","공개 직전에 개인정보가 남아 있는지 확인하도록 정했어요."]
+  ],
+  [
+   ["가장 붐비는 부두를 찾아라","동쪽은 45명, 서쪽은 70명, 남쪽은 30명이 기다려요. 안내원을 어디에 보낼까요?",["동쪽","서쪽","남쪽"],1,"세 곳 중 대기 인원이 가장 많은 곳을 찾아보세요.","70명이 기다리는 서쪽 부두로 안내원을 보냈어요."],
+   ["대기 인원 변화를 읽어라","서쪽 부두에서 70명이 기다리다가 25명이 배를 탔어요. 몇 명이 남았을까요?",["45명","55명","95명"],0,"기다리던 인원에서 탑승한 인원을 빼 보세요.","탑승한 인원을 빼고 남은 대기 인원을 구했어요."],
+   ["야간 근무를 배치하라","시간별 방문객은 6시에 30명, 7시에 25명, 8시에 60명이에요. 언제 인력을 늘릴까요?",["6시","7시","8시"],2,"방문객이 가장 많은 시간에 맞춰요.","방문객이 60명으로 늘어나는 8시에 인력을 추가했어요."]
+  ],
+  [
+   ["안내 로봇을 깨워라","“마지막 배는 몇 시에 떠나요?” 이 질문을 로봇의 어느 메뉴로 보낼까요?",["교통","식당","축제"],0,"배의 운항 시간에 관한 질문이에요.","배 출항 시각을 묻는 질문을 교통으로 분류했어요."],
+   ["로봇의 실수를 찾아라","로봇이 질문마다 메뉴를 골랐어요. 잘못 연결된 짝을 찾으세요.",["막차 시간 → 교통","점심 메뉴 → 식당","불꽃놀이 일정 → 식당"],2,"불꽃놀이 일정은 행사 정보에 해당해요.","축제 일정을 식당으로 분류한 오류를 찾았어요."],
+   ["두 가지 부탁을 처리하라","“부두에 어떻게 가고 근처에서 뭘 먹을까요?” 로봇이 놓치는 질문이 없게 하려면요?",["교통만 안내하기","교통과 식당으로 나눠 안내하기","식당만 안내하기"],1,"길 찾기와 식사 장소를 모두 물어봤어요.","두 가지 요청을 분리해 각각 알맞은 메뉴로 보냈어요."]
+  ],
+  [
+   ["등대 서버를 연결하라","배 80척에 동시에 신호를 보낼 수 있는 서버를 고르세요.",["최대 40척","최대 100척","최대 60척"],1,"80척이 한꺼번에 연결돼요. 최대 용량이 80척 이상이어야 해요.","최대 100척을 지원하는 서버에 배 80척을 연결했어요. 20척이 더 와도 괜찮아요."],
+   ["가장 빠른 통신망을 찾아라","등대에서 배까지 신호가 닿는 시간이에요. 가장 빠른 통신망을 고르세요.",["3초","5초","1초"],2,"전달 시간이 짧을수록 빨라요.","1초 만에 신호가 도착했어요. 등대 위에 신호등이 켜졌어요."],
+   ["꺼진 등대를 밝혀라","주 서버가 멈췄어요. 어떻게 해야 배에 신호를 다시 보낼 수 있을까요?",["예비 서버로 전환하기","모든 서버 끄기","화면 밝기만 높이기"],0,"주 서버 대신 신호를 보낼 수 있는 장치를 찾아보세요.","예비 서버로 전환해 배 80척에 신호를 다시 보냈어요."]
+  ]
+ ],
+ [
+  [
+   ["안개 속 항로 계산","항로 탐색기는 수심 4m 이상인 길 중 가장 짧은 길을 골라요. 어느 길일까요?",["수심 5m, 거리 3km","수심 3m, 거리 2km","수심 6m, 거리 4km"],0,"수심 조건을 통과한 길끼리 거리를 비교해 봐요.","얕은 길을 제외하고 가장 짧은 3km 항로를 찾았어요!"],
+   ["승객 대기열 정리","승객 25명을 한 번에 8명씩 안내하는 프로그램은 최소 몇 번 실행해야 할까요?",["3번","5번","4번"],2,"세 번 안내하면 몇 명이 남는지 계산해 봐요.","세 번에 24명을 안내하고 마지막 한 명까지 네 번이면 충분해요!"],
+   ["역으로 가는 문","열차역 문은 배가 도착하고 승객이 모두 내렸을 때 열려요. 어떤 조건을 써야 할까요?",["배 도착 또는 하선 완료","배 도착 그리고 하선 완료","배 도착 그리고 하선 시작"],1,"두 가지 일이 모두 끝나야 한다는 점에 주목해 봐요.","두 조건을 모두 확인하도록 만들어 승객들이 안전하게 역으로 출발했어요!"]
+  ],
+  [
+   ["항로 표시 오류","안개가 70% 이상이면 항로 표시가 켜져야 해요. 경계에서 오류를 찾으려면?",["50%, 60%, 80%","69%, 70%, 71%","70%, 80%, 90%"],1,"기능이 켜지는 순간의 바로 전과 후를 살펴봐요.","70% 전후를 시험해 항로 표시가 정확히 켜지는지 확인했어요!"],
+   ["사라지는 발판","승객이 부두 발판에서 자꾸 빠져요. 개발자가 같은 오류를 확인하려면 어떤 기록이 좋을까요?",["두 번째 발판에서 점프한 뒤 오른쪽으로 이동","부두에서 점프하면 가끔 발판을 통과함","어제 저녁 부두에서 발판 오류가 두 번 발생함"],0,"같은 일이 다시 일어나도록 행동 순서를 알려 줘야 해요.","정확한 위치와 행동 순서를 기록해 개발자가 오류를 재현할 수 있게 됐어요!"],
+   ["마지막 승객 확인","마지막 승객이 내리기 전에 역 문이 열리는 오류를 고쳤어요. 무엇을 다시 시험할까요?",["모두 내린 뒤 역 문을 여러 번 지나가기","승객 수를 바꿔 배의 이동 속도 비교하기","한 명이 남았을 때와 모두 내렸을 때 문 확인하기"],2,"문이 열리면 안 되는 순간과 열려야 하는 순간을 비교해 봐요.","마지막 승객이 내린 뒤에만 문이 열려 구름 열차역으로 갈 수 있어요!"]
+  ],
+  [
+   ["흐릿한 항로 지도","안개 지도에서 안전한 길과 막힌 길을 흑백으로도 구분하게 하려면?",["두 색을 더 진하게 칠하기","두 길의 색상을 주황과 파랑으로 바꾸기","길마다 색과 함께 화살표와 금지 표시 넣기"],2,"색을 모두 지워도 어느 길인지 알 수 있을까요?","기호를 함께 사용해 색을 구분하지 않아도 안전한 길을 찾을 수 있어요!"],
+   ["낯선 부두 안내판","처음 온 승객이 짐 찾는 곳을 바로 알아보게 하려면 어떤 표지가 좋을까요?",["커다란 가방 그림과 부두 번호","가방 그림과 ‘짐 찾는 곳 →’","‘수하물 인수 시설’이라는 글과 화살표"],1,"무엇을 하는 곳인지와 어느 쪽으로 갈지를 함께 알려 주세요.","익숙한 그림과 쉬운 글, 방향 표시 덕분에 승객들이 짐을 찾았어요!"],
+   ["갈림길의 이정표","배에서 내린 승객들이 첫 갈림길에서 역으로 가는 방향을 자꾸 틀려요. 표지를 어디에 둘까요?",["갈림길에 들어서기 직전","갈림길을 지나 역이 보이는 곳","배에 오르기 전 매표소 입구"],0,"승객이 방향을 결정하는 순간이 언제인지 생각해 봐요.","길을 고르기 전에 방향을 확인할 수 있어 모두 구름 열차역에 도착했어요!"]
+  ],
+  [
+   ["잘려 버린 항로","휴대폰에서 항로 지도의 오른쪽이 잘려요. 화면보다 큰 지도만 줄이려면 어떤 설정이 좋을까요?",["지도 최대 너비를 화면 안쪽 너비로 제한하기","지도 너비를 항상 900픽셀로 고정하기","지도 바깥으로 넘친 부분을 숨기기"],0,"지도 전체가 작은 화면 안에 들어와야 해요.","화면 폭에 맞게 지도가 줄어들어 선장이 항로 끝까지 확인했어요!"],
+   ["겹쳐진 승선권","작은 화면에서 가로로 놓인 승선권 세 장이 겹쳐요. 글자 크기를 유지하려면?",["승선권 사이 여백을 모두 없애기","좁은 화면에서는 한 줄에 한 장씩 배치하기","승선권 너비만 줄이고 글자는 그대로 두기"],1,"가로 공간이 부족하면 세로 공간을 활용해 봐요.","승선권을 세로로 배치해 승객들이 자기 표를 편하게 읽을 수 있어요!"],
+   ["입항 알림 갱신","배의 도착 소식이 웹에 전달됐어요. 새로고침 없이 역 안내 버튼을 열려면?",["페이지를 처음 열 때만 도착 여부 확인하기","도착 예정 시각이 되면 무조건 버튼 켜기","도착 소식을 받는 즉시 버튼을 활성화하기"],2,"실제로 배가 도착했다는 소식을 활용해 봐요.","도착 소식에 맞춰 버튼이 열려 승객들이 곧바로 역 안내를 볼 수 있어요!"]
+  ],
+  [
+   ["항로 수정 권한","선장은 항로를 바꾸고 승객은 보기만 해야 해요. 어떤 권한이 알맞을까요?",["선장과 승객 모두 열람과 수정 허용","선장만 열람과 수정 허용, 승객은 접근 금지","선장은 열람과 수정 허용, 승객은 열람만 허용"],2,"각자 맡은 일에 필요한 권한만 있으면 돼요.","선장만 항로를 수정할 수 있고 승객도 안전하게 길을 확인할 수 있어요!"],
+   ["승객 명단 보호","부두 전광판에 탑승 순서를 안내하려고 해요. 개인정보를 가장 적게 보여 주는 방법은?",["승선권 대기 번호와 탑승 순서만 표시","승객 이름과 전화번호 뒷자리 표시","승객 이름과 생년월일 일부 표시"],0,"승객이 자기 차례를 확인하는 데 꼭 필요한 정보만 생각해 봐요.","대기 번호만으로 순서를 안내해 승객의 개인정보를 보호했어요!"],
+   ["임시 출입증 회수","입항 지원팀은 작업이 끝날 때까지만 역 연결문을 열 수 있어야 해요. 어떻게 할까요?",["출입 기록만 남기고 기존 권한 유지하기","작업이 끝나면 임시 출입 권한을 만료시키기","모든 지원팀의 출입 권한을 다음 달에 회수하기"],1,"권한이 필요한 기간은 언제까지인지 확인해 봐요.","작업이 끝난 뒤 임시 권한을 회수해 역으로 가는 문을 안전하게 관리했어요!"]
+  ],
+  [
+   ["안개 관측소의 기록","세 항로의 최근 운항 10회 중 지연 횟수가 동쪽 3회, 서쪽 1회, 북쪽 2회예요. 지연율이 가장 낮은 곳은?",["동쪽 항로","서쪽 항로","북쪽 항로"],1,"모두 운항 횟수가 같으니 지연된 횟수만 비교해 봐요.","서쪽 항로의 지연율이 10%로 가장 낮아 선장에게 추천했어요!"],
+   ["부두 인력 배치","안내원 한 명당 승객이 가장 많은 부두에 지원을 보내야 해요. 어느 부두일까요?",["승객 60명, 안내원 3명","승객 80명, 안내원 4명","승객 50명, 안내원 2명"],2,"각 부두의 승객 수를 안내원 수로 나눠 봐요.","세 번째 부두는 안내원 한 명당 25명을 맡고 있어 지원이 가장 필요해요!"],
+   ["사라진 승객 기록","승객 90명이 내렸는데 역 입구 기록은 92건이에요. 같은 승선권이 두 번씩 찍힌 사례가 2건이라면?",["중복된 기록을 한 건씩 빼고 90명으로 집계","입구 기록을 그대로 사용해 92명으로 집계","중복된 승선권의 기록을 모두 빼고 88명으로 집계"],0,"한 사람이 두 번 찍혔다면 기록 하나만 남겨야 해요.","중복 두 건을 정리하니 승객 90명이 모두 역에 도착한 걸 확인했어요!"]
+  ],
+  [
+   ["안개 속 부표 찾기","맑은 날 사진으로 배운 AI가 안개 속 부표를 놓쳐요. 어떤 학습 자료를 추가할까요?",["맑은 날 부표 사진을 더 많이 추가","안개 낀 바다의 배경 사진만 추가","안개 속 부표의 위치를 표시한 사진 추가"],2,"AI가 어려워하는 환경과 찾아야 할 대상을 함께 보여 주세요.","안개 속 부표의 위치를 알려 주는 자료로 항로 탐색을 다시 연습할 수 있어요!"],
+   ["짐 분류 로봇","로봇이 가방을 상자로 자주 착각해요. 학습 자료를 살펴보니 가방 사진에 상자라고 적혀 있어요. 먼저 할 일은?",["현재 자료로 학습 횟수 늘리기","잘못 붙은 이름을 고친 뒤 다시 학습하기","가방 사진의 크기를 늘려 다시 학습하기"],1,"로봇이 어떤 이름을 정답으로 배웠는지 생각해 봐요.","사진에 맞게 이름을 고쳐 로봇이 가방과 상자를 제대로 배울 수 있게 됐어요!"],
+   ["열차역 안내 로봇","안내 AI가 처음 듣는 승객의 질문에도 잘 답하는지 확인하려면 무엇으로 시험할까요?",["학습에 쓰지 않은 새 질문과 정답","학습할 때 가장 많이 본 질문과 정답","직전에 틀려서 다시 학습한 질문과 정답"],0,"외운 답만 잘하는지 알아보려면 낯선 문제가 필요해요.","처음 보는 질문으로 시험해 안내 로봇이 새 승객도 도울 수 있는지 확인했어요!"]
+  ],
+  [
+   ["항로 지도 요청 나누기","항로 지도 요청 100건을 성능이 같은 동쪽과 서쪽 서버에 고르게 나누려면?",["동쪽 60건, 서쪽 40건","동쪽 50건, 서쪽 50건","동쪽 30건, 서쪽 70건"],1,"두 서버가 맡는 요청 수의 차이를 비교해 봐요.","두 서버가 50건씩 나눠 맡아 한쪽에 요청이 몰리지 않고 항로 지도를 보냈어요!"],
+   ["몰려드는 승객","입항 시간에만 승선권 조회가 열 배로 늘어 서버가 느려져요. 한산할 때 비용도 줄이려면?",["조회가 몰리면 서버를 늘리고 한산해지면 줄이기","가장 바쁜 시간에 맞춰 서버 수를 항상 유지하기","한산한 시간에 맞춰 서버 수를 항상 유지하기"],0,"사람이 몰릴 때와 한산할 때 필요한 서버 수가 달라요.","접속량에 맞춰 서버 수를 조절해 바쁜 시간에도 승선권을 빠르게 확인했어요!"],
+   ["구름 열차역 자동배포","역 방향을 고친 안내 페이지가 자동으로 공개돼야 해요. 올바른 작업 순서는?",["새 페이지 공개 → 코드 저장 → 오류 검사","오류 검사 → 새 페이지 공개 → 수정 코드 저장","수정 코드 저장 → 오류 검사 통과 → 새 페이지 공개"],2,"수정한 내용을 먼저 저장하고 공개 전에 문제가 없는지 확인해 봐요.","검사를 통과한 새 안내 페이지가 자동으로 공개돼 구름 열차역으로 가는 길이 열렸어요!"]
+  ]
+ ],
+ [
+  [
+   ["막차 시간을 계산하라","구름 열차는 18시 40분부터 15분 간격으로 세 번 떠나요. 시간표의 마지막 칸은요?",["18시 55분","19시 10분","19시 25분"],1,"첫 열차를 이미 한 번으로 세고 남은 간격을 더해 보세요.","첫차 시각에 15분을 두 번 더해 막차를 19시 10분으로 표시했어요."],
+   ["두 번 찍힌 표를 걸러라","탑승 기록에 표 번호가 A, B, B, C 순으로 찍혔어요. 표 한 장당 한 명이면 몇 명이 탔나요?",["4명","2명","3명"],2,"이미 나온 번호는 다시 세지 마세요.","두 번 찍힌 B를 한 번만 세어 승객 3명을 확인했어요."],
+   ["출발 조건을 완성하라","문이 세 개 모두 닫히고 기관사가 승인해야 출발해요. 어떤 기록에서 출발 신호를 켤까요?",["3개 닫힘 · 승인","2개 닫힘 · 승인","3개 닫힘 · 승인 대기"],0,"두 조건이 동시에 맞는 줄을 찾으세요.","문 세 개가 모두 닫히고 승인도 끝나 별빛 천문대로 출발했어요."]
+  ],
+  [
+   ["매표기 한도를 시험하라","열차 게임에서 표는 한 번에 최대 4장까지 사요. 허용 범위 안팎의 경계를 시험할 두 수량은요?",["3장과 4장","5장과 6장","4장과 5장"],2,"살 수 있는 마지막 수량과 처음 거절되는 수량을 짝지으세요.","4장은 발권되고 5장은 거절돼 한도가 정확히 작동했어요."],
+   ["유령 승객을 찾아라","게임에서 요정이 타면 한 명씩 늘고 내리면 한 명씩 줄어요. 2명에서 시작한 기록 중 오류는요?",["타고 내림 → 3명","두 명 탑승 → 4명","내리고 탑승 → 2명"],0,"정반대 행동을 한 번씩 하면 처음 인원으로 돌아와요.","요정이 탔다 내렸는데도 한 명이 더 남는 오류를 잡았어요."],
+   ["출발 보상을 검증하라","게임에서 출발 보상은 열차 한 대당 별 5개예요. 같은 열차의 출발 버튼을 두 번 누른 결과는요?",["별 10개 추가","별 5개 추가","별 0개 추가"],1,"버튼을 누른 횟수와 출발한 열차 수를 구분해 보세요.","한 대당 한 번만 별 5개를 받고 천문대로 떠났어요."]
+  ],
+  [
+   ["행선지를 구별하라","같은 시각에 두 열차가 떠나요. 손님이 천문대행 승강장을 한눈에 찾게 할 표시는요?",["별빛 천문대행 · 2번 승강장","19시 10분 · 2번 승강장","별빛 천문대행 · 19시 10분"],0,"목적지와 타는 곳이 한 줄에 있어야 해요.","행선지 옆에 승강장 번호를 붙여 손님이 바로 길을 찾았어요."],
+   ["색 없이 좌석을 알려라","빈자리와 찬 자리를 색으로만 구분했어요. 흑백 화면에서도 두 상태가 분명한 디자인은요?",["두 색 모두 더 진하게","각 칸에 ‘빈자리’와 ‘사용 중’ 표시","모든 좌석 번호를 크게"],1,"색이 사라져도 좌석 상태를 읽을 수 있어야 해요.","좌석마다 상태를 글자로 적어 흑백 화면에서도 빈자리를 찾게 했어요."],
+   ["출발 알림을 완성하라","출발을 한 번 누른 기관사가 처리 중인지 몰라 또 눌러요. 처리하는 동안 버튼에 쓸 말은요?",["출발 준비 완료","출발하기","출발 신호 전송 중"],2,"이미 시작한 작업이 아직 끝나지 않았다고 알려 주세요.","전송 중이라는 안내 덕분에 기관사가 다시 누르지 않고 출발 신호를 기다렸어요."]
+  ],
+  [
+   ["표 계산기를 연결하라","표 수량을 마우스나 키보드로 입력할 때마다 합계를 즉시 갱신해요. 어떤 순간에 계산할까요?",["수량 칸을 클릭할 때","수량 값이 바뀔 때","수량 칸에서 나갈 때"],1,"입력 방법에 관계없이 숫자가 달라지는 순간을 생각하세요.","값이 바뀔 때마다 계산해 키보드로 입력해도 바로 총액이 보여요."],
+   ["키보드로 탑승하라","탭 키로 ‘탑승 확인’에 도착했어요. 별도 코드를 짜지 않아도 엔터와 스페이스로 작동하는 요소는요?",["<button>","<div>","<span>"],0,"브라우저가 기본으로 누르는 동작을 제공하는 요소를 찾아보세요.","기본 버튼을 사용해 마우스 없이도 탑승을 확인할 수 있어요."],
+   ["출발 전광판을 맞춰라","‘출발 요청’ 버튼을 눌렀어요. 서버가 거절할 수도 있다면 언제 전광판에 ‘출발 완료’를 띄울까요?",["버튼을 누른 순간","요청을 보낸 직후","서버가 출발 성공을 알린 뒤"],2,"신청을 보낸 시점과 결과를 받은 시점은 달라요.","성공 응답을 받은 뒤에만 표시해 천문대행 열차의 실제 상태와 화면이 일치해요."]
+  ],
+  [
+   ["매표 항목을 줄여라","이름 없이 종이표를 현장에서 팔아요. 목적지와 매수로만 요금을 정할 때 필요한 항목은요?",["목적지와 매수","목적지와 이름","매수와 전화번호"],0,"요금 계산에 쓰는 두 값만 남겨 보세요.","목적지와 매수만 받아 개인 정보를 묻지 않고 표를 발급했어요."],
+   ["표 검사 권한을 정하라","승무원은 승차권이 유효한지만 확인해요. 필요한 일만 허용하는 권한은 무엇일까요?",["승차권 조회와 취소","구매자 연락처 조회","승차권 유효 여부 조회"],2,"표를 검사할 때 취소나 연락처 확인도 필요한지 생각해 보세요.","유효 여부만 볼 수 있게 해 승무원이 필요한 정보만 확인했어요."],
+   ["공용 단말기를 넘겨라","탑승이 끝나고 교대해요. 다음 직원이 내 계정으로 기록을 열 수 없도록 단말기에서 할 일은요?",["승객 목록 창만 닫기","내 계정에서 로그아웃하기","출발 시간표로 이동하기"],1,"페이지를 옮겨도 로그인 상태는 남을 수 있어요.","로그아웃으로 내 접속을 끝내고 다음 직원에게 단말기를 넘겨 열차가 출발했어요."]
+  ],
+  [
+   ["팔 수 있는 표를 세어라","천문대행 열차는 60석이에요. 판매한 46장 중 6장이 취소됐다면 다시 팔 수 있는 빈자리는요?",["14석","8석","20석"],2,"취소된 표만큼 빈자리가 늘어나요.","처음 남은 14석에 취소된 6석을 더해 20석을 다시 열었어요."],
+   ["탑승률을 비교하라","탑승 인원은 예약자 기준으로 1호차 15/20명, 2호차 9/10명, 3호차 24/30명이에요. 탑승률 1위는요?",["1호차","2호차","3호차"],1,"각 칸의 탑승 인원을 예약 인원으로 나누어 보세요.","2호차는 10명 중 9명이 타서 탑승률이 90%로 가장 높아요."],
+   ["도착 시각을 예측하라","최근 세 번의 운행 시간은 18분, 20분, 25분이에요. 평균만큼 걸리면 19시 10분 출발 열차의 도착은요?",["19시 31분","19시 30분","19시 35분"],0,"운행 시간 세 개를 더해 3으로 나눈 뒤 출발 시각에 더하세요.","평균 21분을 출발 시각에 더해 천문대 도착 예정 시각을 19시 31분으로 알렸어요."]
+  ],
+  [
+   ["매표 로봇을 가르쳐라","매표 AI가 ‘표를 취소하고 싶어요’를 구매로 알아들었어요. 같은 뜻을 담은 학습 예시는요?",["두 장 더 살래요 → 구매","표를 돌려주고 돈을 받을래요 → 환불","다음 열차로 바꿀래요 → 변경"],1,"산 표를 돌려주고 돈을 돌려받는 상황을 생각해 보세요.","표를 돌려주고 돈을 받는 표현을 환불로 가르쳐 비슷한 요청도 구별하게 했어요."],
+   ["흐린 승차권을 읽어라","AI가 확신도 90% 이상일 때만 좌석을 자동 안내해요. 승차권을 읽은 결과 중 바로 안내할 것은요?",["2호차 8번 · 89%","3호차 6번 · 80%","1호차 5번 · 90%"],2,"‘이상’은 기준 숫자와 같은 값도 포함해요.","확신도가 기준에 딱 맞는 1호차 5번만 자동으로 안내했어요."],
+   ["출발 방송을 검수하라","확정 운행표는 ‘19시 10분, 2번 승강장, 천문대행’이에요. AI가 만든 방송 중 그대로 읽어도 될 것은요?",["2번에서 19시 10분 천문대행 출발","2번에서 19시 10분 항구행 출발","3번에서 19시 10분 천문대행 출발"],0,"방송의 시각과 장소, 목적지를 운행표와 하나씩 대조하세요.","운행표의 세 항목과 일치하는 방송을 내보내고 별빛 천문대로 출발했어요."]
+  ],
+  [
+   ["예매 서버를 준비하라","표 판매가 열리면 1분에 150건이 몰려요. 서버 한 대가 분당 60건을 처리할 때 필요한 최소 대수는요?",["2대","3대","4대"],1,"두 대의 처리량으로 150건을 모두 감당할 수 있는지 확인하세요.","두 대로는 120건까지만 처리해 세 대를 준비했어요."],
+   ["멈춘 개찰구를 찾아라","개찰구는 1분마다 연결 신호를 보내요. 지금은 9시 05분이에요. 3분 이상 신호가 없는 곳은요?",["1번 · 9시 04분","2번 · 9시 03분","3번 · 9시 01분"],2,"현재 시각에서 마지막 신호 시각을 빼 보세요.","4분 동안 신호가 없던 3번 개찰구를 점검하고 승객을 다른 쪽으로 안내했어요."],
+   ["출발 알림을 확인하라","출발 알림을 보낸 뒤 1·3호차만 수신을 확인했어요. 세 칸 중 확인이 없는 곳에만 다시 보낸다면요?",["2호차","1호차와 3호차","세 칸 모두"],0,"각 칸에서 알림을 받았다고 보낸 기록을 대조해 보세요.","확인 기록이 없던 2호차에만 다시 보내 모든 칸에 출발 소식이 닿았어요."]
+  ]
+ ],
+ [
+  [
+   ["망원경의 방향을 맞춰라","망원경이 355°에서 각도가 커지는 쪽으로 18° 돌아요. 360°를 0°로 표시하면 몇 도일까요?",["23°","17°","13°"],2,"360°에 닿기까지 돌아간 각도를 먼저 빼 보세요.","먼저 5°를 돌아 0°에 닿고 13°를 더 돌아 첫 별을 찾았어요."],
+   ["별자리의 매듭을 풀어라","별 두 개를 어느 쪽에서 이어도 같은 선이에요. A→B, B→C, B→A, C→A를 그리면 다른 선은 몇 개일까요?",["3개","4개","2개"],0,"시작과 끝을 뒤집어도 같은 선인지 살펴보세요.","A→B와 B→A를 한 번만 세어 세 선으로 마지막 삼각형을 되살렸어요."],
+   ["축제 신호를 한 번만 보내라","매초 조건을 검사해요. 별 6개가 모두 켜진 뒤 항구로 개막 신호를 딱 한 번 보낼 조건은요?",["6개 점등 또는 전송 전","6개 점등 그리고 전송 전","6개 점등 그리고 전송 완료"],1,"모두 켜졌는지와 이미 보냈는지를 함께 확인하세요.","첫 전송 뒤에는 조건이 거짓이 돼 항구 축제가 한 번만 시작됐어요."]
+  ],
+  [
+   ["망원경의 한계를 시험하라","30배부터 60배까지 확대할 수 있어요. 최대 배율을 넘었는데도 작동하는 오류는 어떤 두 값으로 찾을까요?",["59배와 60배","60배와 61배","29배와 30배"],1,"허용되는 마지막 값과 그 바로 다음 값을 짝지어 보세요.","60배는 허용하고 61배는 막는지 확인해 망원경의 한계를 점검했어요."],
+   ["사라진 선을 추적하라","빈 하늘에 A–B, B–C를 차례로 긋고 한 번 취소했어요. 마지막 동작만 취소됐다면 남는 선은요?",["B–C만 남음","두 선 모두 사라짐","A–B만 남음"],2,"마지막으로 그린 선부터 되짚어 보세요.","먼저 그린 A–B가 남는지 확인하고 B–C를 다시 이어 별자리를 완성했어요."],
+   ["두 번 터진 폭죽을 잡아라","별빛 송출을 연달아 두 번 누르면 개막 폭죽이 두 번 터졌어요. 수정 후 어떤 시험을 통과해야 할까요?",["두 번 연타해 한 번 발사","한 번 눌러 한 번 발사","두 번 연타해 두 번 발사"],0,"오류를 일으킨 행동은 그대로 두고 결과만 비교하세요.","같은 연타에도 폭죽이 한 번만 터져 항구 축제가 제대로 열렸어요."]
+  ],
+  [
+   ["흔들리는 조준점을 고쳐라","별을 누르면 설명창이 손가락과 조준점을 가려요. 누른 채 조준하고 설명도 읽으려면요?",["설명창을 조준점 옆에 배치","설명창을 조준점에 겹치기","손을 뗀 뒤에만 설명 표시"],0,"조준점과 설명을 동시에 볼 수 있어야 해요.","설명창을 옆으로 옮겨 별을 가리지 않고 망원경을 맞췄어요."],
+   ["흑백 별지도를 되살려라","흑백 화면에서도 연결한 선과 남은 선을 구별하고 선의 굵기는 같게 유지하려면요?",["다른 색의 실선 두 종류","실선과 점선으로 구별","굵은 실선과 가는 실선"],1,"색과 굵기 외에 선을 다르게 그릴 방법을 찾아보세요.","남은 선만 점선으로 표시해 마지막 빈 구간을 찾아 이었어요."],
+   ["개막 버튼을 구별하라","별빛 공연의 미리보기와 실제 송출 버튼이 나란히 있어요. 실제 개막 버튼에 장소와 동작을 모두 담으려면요?",["별빛 공연 시작","항구 공연 미리보기","항구에 별빛 송출"],2,"눌렀을 때 어디에 어떤 일이 일어날지 읽어 보세요.","항구로 보낸다는 뜻을 명확히 밝혀 진행자가 개막 신호를 제대로 보냈어요."]
+  ],
+  [
+   ["작아진 망원경을 맞춰라","너비 800px인 별 사진에서 별이 왼쪽에서 600px에 있어요. 사진을 360px로 줄이면 별의 위치는요?",["180px","240px","270px"],2,"원래 위치가 사진 너비의 몇 분의 몇인지 구해 보세요.","별이 너비의 4분의 3 지점에 있어 조준점을 왼쪽에서 270px에 놓았어요."],
+   ["별자리 화면을 되돌려라","화면에 연결선 5개와 ‘5/5 완료’가 보여요. 마지막 선을 취소할 때 어느 화면이 맞을까요?",["선 4개 · 5/5 완료","선 4개 · 4/5 진행 중","선 5개 · 4/5 진행 중"],1,"선의 개수와 진행 문구를 한 기록에서 읽어야 해요.","화면과 진행 표시를 함께 갱신해 빈 곳을 찾고 마지막 선을 다시 그었어요."],
+   ["별빛 송출 버튼을 고쳐라","송출 요청 후 응답이 오기 전까지 재클릭을 막고, 실패하면 다시 누르게 할 방법은요?",["대기 중 잠금, 실패 시 해제","클릭 1초 뒤 무조건 해제","실패한 뒤에만 잠금"],0,"통신에 걸리는 시간은 매번 다를 수 있어요.","응답을 기다리는 동안만 중복 클릭을 막아 항구로 별빛을 보냈어요."]
+  ],
+  [
+   ["망원경 열쇠를 맡겨라","보조원이 오늘 밤에만 망원경 방향을 조절해요. 필요한 권한만 주려면 어떤 열쇠를 건넬까요?",["방향 조절을 항상 허용","오늘 밤만 방향 조절 허용","오늘 밤 모든 설정 변경 허용"],1,"허용할 기능과 허용할 시간을 모두 살펴보세요.","방향 조절 권한을 오늘 밤으로 한정해 보조원이 별을 찾았어요."],
+   ["공동 별지도를 지켜라","복원팀만 선을 고치고 관람객은 완성 과정을 봐야 해요. 알맞은 별지도 권한은요?",["복원팀 편집 · 관람객 열람","복원팀 열람 · 관람객 편집","복원팀 편집 · 관람객 편집"],0,"별지도를 볼 사람과 직접 바꿀 사람을 구분하세요.","관람객에게는 열람만 허용해 복원팀이 마지막 별을 안전하게 이었어요."],
+   ["축제 화면을 점검하라","항구로 보낼 별빛 영상에 참가자 실명과 연락처가 떠요. 공개에 동의한 별명만 남기려면요?",["연락처만 가리고 송출","실명만 가리고 송출","별명만 표시해 미리 확인"],2,"공개가 허용된 항목만 골라 화면에 띄워 보세요.","실명과 연락처를 제외한 화면을 확인하고 별빛 축제 중계를 시작했어요."]
+  ],
+  [
+   ["가장 맑은 렌즈를 골라라","세 망원경으로 별을 찍었어요. 전체 사진 중 선명한 사진의 비율이 가장 높은 망원경은요?",["20장 중 17장","30장 중 24장","40장 중 32장"],0,"선명한 사진 수를 각 망원경의 전체 사진 수로 나눠 보세요.","다른 두 대는 80%이고 첫 망원경은 85%라 가장 선명한 관측 자료를 얻었어요."],
+   ["겹쳐 찍힌 별을 세어라","동쪽 사진에 별 7개, 서쪽 사진에 6개가 찍혔고 3개는 양쪽에 보여요. 연결할 별은 모두 몇 개일까요?",["13개","7개","10개"],2,"양쪽에 보이는 별은 합계에서 한 번씩만 빼세요.","두 번 센 별 3개를 빼고 서로 다른 별 10개를 이어 별자리를 살렸어요."],
+   ["개막 시간을 지켜라","별빛 신호가 5초 안에 도착해야 해요. 시험 기록 중 5초를 넘긴 비율이 가장 낮은 항로는요?",["20번 중 2번","50번 중 3번","25번 중 2번"],1,"지연 횟수를 전체 시험 횟수로 나눠 비교하세요.","지연 비율이 10%, 6%, 8%라 가장 낮은 두 번째 항로로 개막 신호를 보냈어요."]
+  ],
+  [
+   ["별 찾는 AI를 시험하라","망원경 사진으로 AI를 훈련했어요. 처음 보는 밤하늘에서도 별을 찾는지 시험할 사진은요?",["학습 사진의 밝기를 바꾼 것","학습 사진의 순서를 섞은 것","학습에 쓰지 않은 다른 날 사진"],2,"같은 사진의 단서를 기억해서 맞히는 경우를 피하세요.","새 관측 사진으로 시험해 낯선 밤하늘에서도 별을 찾는지 확인했어요."],
+   ["가짜 별을 걸러라","AI가 80점 이상을 별로 봐요. 반딧불은 82점, 별은 86점과 92점이에요. 별만 모두 남길 기준은요?",["82점 이상","85점 이상","90점 이상"],1,"반딧불의 점수보다는 높고 가장 낮은 별의 점수 이하여야 해요.","85점 이상만 골라 반딧불을 빼고 두 별을 모두 이어 별자리를 살렸어요."],
+   ["AI 지휘자를 골라라","개막 신호 8개를 모두 감지한 AI 중 오경보가 가장 적은 AI를 골라 항구에 별빛을 보내세요.",["8개 감지 · 오경보 1번","7개 감지 · 오경보 0번","8개 감지 · 오경보 2번"],0,"진짜 신호를 하나도 놓치지 않는 후보끼리 오경보를 비교하세요.","8개를 모두 잡은 두 AI 중 오경보가 적은 쪽을 골라 별빛 공연을 열었어요."]
+  ],
+  [
+   ["관측 사진을 처리하라","망원경이 매초 사진 25장을 보내요. 서버 한 대가 매초 10장을 처리하면 밀리지 않을 최소 대수는요?",["2대","3대","4대"],1,"서버들의 초당 처리량을 더해 25장 이상인 첫 값을 찾으세요.","세 대가 초당 30장을 처리해 관측 사진이 밀리지 않았어요."],
+   ["별자리 조각을 지켜라","서버 한 대가 꺼져도 별자리 조각을 모두 복원해야 해요. 서버 두 대에 어떻게 보관할까요?",["두 서버에 전체를 한 벌씩","두 서버에 절반씩 나눠서","한 서버에 전체를 두 벌"],0,"어느 한 대만 남겨도 모든 조각을 꺼낼 수 있어야 해요.","서버마다 전체 복사본을 두어 한 대가 멈춰도 별자리를 완성했어요."],
+   ["항구 전체에 별빛을 보내라","서버 한 대가 배 50척에 별빛을 보내요. 한 대가 멈춰도 120척에 동시 송출하려면 최소 몇 대가 필요할까요?",["3대","5대","4대"],2,"120척을 감당할 대수를 구한 뒤 예비 한 대를 더하세요.","네 대 중 한 대가 멈춰도 150척까지 연결할 수 있어 항구 전체에 축제의 별빛이 닿았어요."]
+  ]
+ ]
+];
+const towns=['등대 언덕','안개 부두','구름 열차역','별빛 천문대','항구 축제'];
+const names=['등대의 빛을 되찾아라','안개 속 마지막 배를 찾아라','천문대행 막차를 출발시켜라','끊어진 별자리를 이어라','별빛이 항구로 돌아왔어요'];
+const plots=[
+ '폭풍이 지나간 뒤 등대가 꺼졌어요. 첫 세 가지 임무를 마치면 등대가 켜지고, 안개 너머에서 배 한 척이 신호를 보내요.',
+ '등대 불빛을 따라온 배가 안개 속에 멈췄어요. 배를 부두로 안내하고 승객들이 열차역에 무사히 닿도록 도와주세요.',
+ '천문대로 가는 마지막 열차가 기다려요. 승객을 태우고 출발 신호를 보내면 구름 위로 이어진 철길이 열려요.',
+ '폭풍에 흩어진 별들을 다시 이어요. 완성한 별빛을 등대로 보내면 항구의 모든 배에서 동시에 축제가 시작돼요.'
+];
+const honors=['시간의 마법사','전설의 게임 헌터','별빛 화가','별빛 화면 마법사','항구의 수호기사','별길 탐험가','별의 소환사','천공의 설계자'];
+const endings=[
+ '처음 고친 항구 시계가 자정을 알려요. 내가 만든 프로그램이 개막 신호를 단 한 번 보내자, 120척의 배가 한꺼번에 불을 밝혀요.',
+ '시험할 때 두 번씩 터지던 폭죽이 이번엔 딱 한 번, 하늘 가득 피어올라요. 내가 찾은 오류 덕분에 공연이 제시간에 시작됐어요.',
+ '내가 그린 별지도 앞에서 아이들이 손가락으로 별을 이어요. 길을 묻던 아이가 이번엔 친구에게 축제 가는 길을 알려 줘요.',
+ '부두와 배 위에서 사람들이 휴대폰을 들어요. 내가 만든 화면에 별빛이 퍼지고, 눈앞의 등대도 같은 순간에 빛나요.',
+ '축제 화면에 주민들이 직접 고른 별명만 별처럼 떠올라요. 내 손으로 지킨 항구에서 모두 안심하고 축제를 즐겨요.',
+ '내가 고른 항로를 타고 마지막 별빛이 5초 안에 도착했어요. 가장 먼 배에서도 첫 폭죽을 놓치지 않았어요.',
+ '안내 로봇이 진짜 별을 찾아 하나씩 이어요. 마지막 별이 켜지자 하늘에 항구의 모양이 나타나요.',
+ '서버 한 대가 멈췄지만, 남은 세 대가 배 120척에 별빛을 보냈어요. 처음 켠 등대가 대답하듯 빛나고 밤하늘에 불꽃이 피어요.'
+];
+const futureStories=[
+ '배가 출항할 때까지 남은 시간을 계산하고, 자정에도 정확히 작동하도록 프로그램을 만들어요.',
+ '게임을 여러 방식으로 플레이하고, 오류가 발생한 순간을 기록해 개발자에게 전달해요.',
+ '항구를 처음 찾은 사람도 날짜와 위치를 쉽게 찾도록 안내 화면을 디자인해요.',
+ '방문객이 스마트폰으로 지도를 열고 원하는 부두를 찾을 수 있도록 웹 화면을 만들어요.',
+ '축제 안내에 개인정보가 노출되지 않도록 확인하고 안전한 공개 방법을 정해요.',
+ '부두별 방문객 수를 비교해 사람들이 몰리는 시간에 안내원을 배치하도록 제안해요.',
+ '관광객의 질문을 분류하고 알맞은 안내를 찾아주는 로봇을 만들어요.',
+ '배가 몰리는 밤에도 등대 신호가 끊기지 않게 서버를 관리하고 예비 통신망을 준비해요.'
+];
+// 미리보기에서는 등대 풍경 앞에 나무 선착장을 그립니다.
+function drawPier(){
+ const canvas=$('.pier canvas'),ctx=canvas.getContext('2d');
+ drawWorld(canvas,0,false,3);
+ const ink='#142947',edge='#6c3832',gold='#ffcf69',wood='#c16a40',ivory='#fff2ce';
+ function box(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+ for(let y=83;y<112;y+=7){
+  box(0,y,180,7,ink);box(0,y+1,180,5,wood);box(0,y+1,180,1,gold);box(0,y+5,180,1,edge);
+  for(let x=(y%2)*16;x<180;x+=32){
+   box(x,y,1,7,edge);box(x+2,y+3,1,1,edge);box(x+29,y+3,1,1,edge);
+   box(x+5,y+4,7,1,'#a2523b');box(x+14,y+2,9,1,'#e58a53');
   }
  }
- update();
+ for(let x=0;x<180;x++){
+  const y=Math.round(17-0.003*(90-x)**2);
+  if(Math.abs(90-x)>20){
+   box(x,y-1,1,2,ink);box(x,y,1,1,gold);
+   const t=x%12;
+   if(t>0&&t<10)box(x,y+1,1,9-Math.abs(5-t)*2,['#fb6744',ivory,'#69b2ff',gold][Math.floor(x/12)%4]);
+  }
+  const rail=72+Math.round(6*Math.abs(Math.sin((x-50)*Math.PI/80)));
+  box(x,rail,1,2,ink);box(x,rail,1,1,gold);
+ }
+ for(const x of [10,49,131,170]){
+  box(x-4,68,9,24,ink);box(x-3,69,6,21,edge);box(x-2,69,3,20,wood);
+  box(x-5,67,11,4,ink);box(x-4,68,9,2,gold);
+  for(const y of [73,75])box(x-4,y,9,1,ivory);
+ }
+ box(66,95,50,2,edge);box(71,94,40,4,edge);box(75,94,32,2,ink);
 }
-picker.addEventListener('change',()=>choose(picker.selectedIndex));
-q('#kit-time').addEventListener('click',()=>{future=!future;opened=-1;update();save()});
-buttons.forEach((b,n)=>b.addEventListener('click',()=>{opened=opened===n?-1:n;update();save()}));
-q('#kit-action').addEventListener('click',()=>{if(opened>=0)opened=-1;else if(future)future=false;else done[index]=!done[index];update();save()});
-restore();
+const STORAGE_KEY='starlight-harbor:v3',LEGACY_KEY='starlight-harbor:v2';
+const choiceBox=$('.answers'),change=$('.career'),bag=$('#harbor-jobs'),art=$('.vista');
+let state={job:7,scores:jobs.map(()=>0),success:false,log:false};
+let preview=null,mistake=-1;
+function saveGame(){
+ try{
+  window.localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+  $('.save-warning').hidden=true;
+ }catch{$('.save-warning').hidden=false}
+}
+function readSaved(key,limit){
+ let saved;
+ try{saved=JSON.parse(window.localStorage.getItem(key))}catch{return null}
+ if(!saved||!Number.isInteger(saved.job)||!jobs[saved.job]||
+    !Array.isArray(saved.scores)||saved.scores.length!==jobs.length||
+    !saved.scores.every(n=>Number.isInteger(n)&&n>=0&&n<=limit))return null;
+ return {job:saved.job,scores:saved.scores.slice(),success:limit===12&&saved.success===true&&saved.scores[saved.job]>0,log:saved.log===true};
+}
+function restore(){
+ const current=readSaved(STORAGE_KEY,12);
+ if(current){state=current;return true}
+ const old=readSaved(LEGACY_KEY,3);
+ if(old){state=old;saveGame();return true}
+ return false
+}
+
+const guide=$('#guide'),help=$('.help-open');
+help.addEventListener('click',()=>{
+ if(!guide.open){guide.showModal();guide.scrollTop=0}
+});
+guide.addEventListener('close',()=>help.focus({preventScroll:true}));
+guide.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){e.preventDefault();guide.close()}
+});
+guide.addEventListener('click',e=>{
+ if(e.target!==guide)return;
+ const rect=guide.getBoundingClientRect();
+ if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)guide.close();
+});
+function gearLabel(j){return j.item.slice(j.item.indexOf(' ')+1)}
+function icon(n){
+ const svg=document.createElementNS(svgNS,'svg');
+ svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('class','icon24');svg.setAttribute('shape-rendering','crispEdges');svg.setAttribute('aria-hidden','true');addArt(svg,n);return svg;
+}
+function make(tag,t){const e=document.createElement(tag);if(t!=null)e.textContent=t;return e}
+const LOOK_KEY='starlight-harbor:look:v1';
+const baseLook={suit:0,hat:0,cut:0,hair:0,skin:1};
+const categories=[
+ ['suit','옷',['직업복','항해복','탐험복','기사복']],
+ ['hat','모자',['직업 모자','베레모','고양이 귀','없음']],
+ ['cut','머리 모양',['숏컷','단발','묶음 머리','양 갈래']],
+ ['hair','머리색',hairColors.map(c=>c[0]),hairColors],
+ ['skin','피부색',skinColors.map(c=>c[0]),skinColors]
+];
+function readLook(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(LOOK_KEY));
+  if(saved&&categories.every(([key,,names])=>Number.isInteger(saved[key])&&saved[key]>=0&&saved[key]<names.length)){
+   return Object.fromEntries(categories.map(([key])=>[key,saved[key]]));
+  }
+ }catch{}
+ return null;
+}
+const atelier=$('#atelier'),dresser=$('.wardrobe');
+const savedLook=readLook();
+let look=savedLook||baseLook,draft,draftJob,creating=false;
+function describeLook(v){
+ return categories.map(([key,title,names])=>title+' '+names[v[key]]).join(', ');
+}
+const options=categories.map(([key,title,names,colors])=>{
+ const row=make('div'),label=make('b',title),buttons=make('div');
+ row.className=colors?'swatches':'garments';
+ row.setAttribute('role','group');row.setAttribute('aria-label',title);
+ row.append(label,buttons);$('.look-options').append(row);
+ return names.map((name,i)=>{
+  const b=make('button');b.type='button';b.dataset.part=key;
+  b.setAttribute('aria-label',name);b.title=name;
+  let tile;
+  if(colors){
+   const chip=make('span');chip.style.background=colors[i][1];b.append(chip);
+  }else{
+   tile=document.createElementNS(svgNS,'svg');
+   tile.setAttribute('shape-rendering','crispEdges');tile.setAttribute('aria-hidden','true');
+   b.append(tile,make('span',name));
+  }
+  b.onclick=()=>{draft[key]=i;fit()};
+  buttons.append(b);
+  return {key,i,b,tile};
+ });
+}).flat();
+function fit(){
+ const stage=preview??(levelOf(state.scores[draftJob])-1);
+ draw(draftJob,stage,draft,$('#fitted'));
+ $('.pier svg').setAttribute('aria-label',describeLook(draft));
+ write('.fitting-job strong',jobs[draftJob].role);
+ write('.fitting-job span',jobs[draftJob].job);
+ for(const {key,i,b,tile} of options){
+  b.setAttribute('aria-pressed',String(i===draft[key]));
+  if(tile){
+   const views={cut:'-2 3 25 18',suit:'0 15 20 16',hat:draftJob===1&&i===0?'0 0 24 24':'0 -2 20 16'};
+   tile.setAttribute('viewBox',views[key]);
+   draw(draftJob,0,{...draft,[key]:i},tile,key);
+  }
+ }
+}
+function openWardrobe(first){
+ creating=first;
+ draft=first?{...baseLook,suit:1,hat:1,cut:1}:{...look};
+ draftJob=state.job;
+ write('#atelier-title span',first?'나의 캐릭터 꾸미기':'나의 옷장');
+ write('.look-cancel',first?'기본으로 시작':'취소');
+ write('.look-start',first?'이 모습으로 시작':'옷 갈아입기');
+ write('#atelier-tip',first?'화살표로 직업을 골라 보세요. 나중에 바꿔도 돼요.':'직업복과 직업 모자만 직업에 따라 바뀌어요.');
+ $('.previous-job').hidden=$('.next-job').hidden=!first;
+ drawPier();fit();atelier.showModal();$('.atelier-scroll').scrollTop=0;
+}
+$('.previous-job').onclick=()=>{draftJob=(draftJob+jobs.length-1)%jobs.length;fit()};
+$('.next-job').onclick=()=>{draftJob=(draftJob+1)%jobs.length;fit()};
+$('.shuffle-look').onclick=()=>{
+ for(const [key,,names] of categories){
+  if(key!=='skin')draft[key]=Math.floor(Math.random()*names.length);
+ }
+ fit();
+};
+function finishLook(apply){
+ if(apply||creating){
+  look=apply?draft:baseLook;
+  try{
+   localStorage.setItem(LOOK_KEY,JSON.stringify(look));
+   $('.look-warning').hidden=true;
+  }catch{$('.look-warning').hidden=false}
+  if(creating){
+   state.job=draftJob;
+   saveGame();updateGame();
+  }else{
+   draw(state.job,preview??(levelOf(state.scores[state.job])-1),look);
+   describeHero();
+  }
+ }
+ atelier.close();
+ (creating?change:dresser).focus({preventScroll:true});
+}
+$('.look-start').onclick=()=>finishLook(true);
+$('.look-cancel').onclick=()=>finishLook(false);
+atelier.addEventListener('cancel',e=>{e.preventDefault();finishLook(false)});
+dresser.onclick=()=>openWardrobe(false);
+function describeHero(){
+ const view=$('.view');
+ view.setAttribute('aria-label',view.dataset.scene+' · '+describeLook(look));
+}
+function toggleBag(isOpen,back=false){
+ bag.hidden=!isOpen;change.setAttribute('aria-expanded',String(isOpen));
+ if(isOpen)bag.querySelectorAll('.equipment button')[state.job].focus({preventScroll:true});
+ else if(back)change.focus({preventScroll:true});
+}
+const gearButtons=jobs.map((j,n)=>{
+ const b=make('button'),names=make('div');b.type='button';names.append(make('strong',gearLabel(j)),make('small',j.job));
+ b.append(icon(n),names);$('.equipment').append(b);
+ b.onclick=()=>{state.job=n;state.success=false;preview=null;state.log=false;mistake=-1;toggleBag(false,true);updateGame();saveGame()};
+ return b;
+});
+change.onclick=()=>toggleBag(bag.hidden);
+$('.dismiss').onclick=()=>toggleBag(false,true);
+el.addEventListener('keydown',e=>{
+ if(bag.hidden)return;
+ if(e.key==='Escape'){toggleBag(false,true);return}
+ const i=gearButtons.indexOf(e.target);
+ if(i===-1)return;
+ const step=getComputedStyle($('.equipment')).gridTemplateColumns.split(' ').length;
+ const at={ArrowRight:i+1,ArrowLeft:i-1,ArrowUp:i-step,ArrowDown:i+step,Home:0,End:7};
+ if(Object.hasOwn(at,e.key)){e.preventDefault();gearButtons[(at[e.key]+8)%8].focus()}
+});
+for(const key of ['focusin','pointerdown'])document.addEventListener(key,e=>{
+ if(!bag.hidden&&!bag.contains(e.target)&&!change.contains(e.target))toggleBag(false);
+});
+function chooseTime(future){preview=future?4:null;updateGame()}
+$('.now').onclick=()=>chooseTime(false);
+$('.later').onclick=()=>chooseTime(true);
+$('.log').ontoggle=()=>{
+ const isOpen=$('.log').open;write('.log-toggle',isOpen?'접기':'열기');
+ if(isOpen!==state.log){state.log=isOpen;saveGame()}
+};
+function server(i){
+ const s=document.createElementNS(svgNS,'svg');s.setAttribute('width','32');s.setAttribute('height','32');s.setAttribute('viewBox','0 0 28 28');s.setAttribute('shape-rendering','crispEdges');s.setAttribute('aria-hidden','true');
+ function rect(x,y,w,h,color){const r=document.createElementNS(svgNS,'rect');for(const [k,v] of Object.entries({x,y,width:w,height:h,fill:color}))r.setAttribute(k,v);s.append(r)}
+ const v=[1,3,2][i];
+ rect(3,24,22,2,'#95abc8');
+ for(let k=0;k<v;k++){
+  const y=16-k*7;rect(3,y,22,9,'#153353');rect(5,y+2,18,5,'#72a7df');rect(5,y+2,18,1,'#c8eaff');rect(7,y+4,8,2,'#215294');rect(19,y+3,3,3,'#ffd155');
+ }
+ return s;
+}
+const earnings=[30,30,40];
+function statsFor(count){
+ const first=Math.ceil(count/3);
+ return [first,count-first]
+}
+function xpFor(n){return 100*Math.floor(n/3)+[0,30,60][n%3]}
+function missionOf(j,n){return entries[Math.floor(n/3)][j][n%3]}
+function levelOf(n){return 1+Math.floor(n/3)}
+function lineOfStats(j,n){
+ return jobs[j].skills.map((s,i)=>{const v=make('span',s+' ');v.append(make('b',statsFor(n)[i]));return v});
+}
+const stops=towns.map((name,z)=>{
+ const button=make('button');button.type='button';button.className='stop';
+ const img=make('canvas');img.width=38;img.height=32;img.setAttribute('aria-hidden','true');drawWorld(img,z,true);
+ button.append(img,make('small'),make('span',name));
+ button.onclick=()=>{preview=z===levelOf(state.scores[state.job])-1?null:z;updateGame()};
+ $('.zones').append(button);return button;
+});
+function records(j,n,completedOnly){
+ const blocks=document.createDocumentFragment();
+ for(let z=0;z<4;z++){
+  const count=Math.min(3,Math.max(0,n-z*3));
+  const block=make('details');block.className='report';
+  if(completedOnly)block.open=true;
+  const title=make('summary',towns[z]);title.append(make('b',count+' / 3'));
+  const ol=make('ol');
+  entries[z][j].forEach((m,k)=>{
+   const idx=z*3+k,done=idx<n,li=make('li');
+   li.append(make('strong',m[0]));
+   if(!done)li.append(make('span',idx===n?' · 진행 중':' · 예정'));
+   if(done){
+    li.append(make('span',' · +'+earnings[k]+' XP'));
+    const detail=make('div',m[5]);
+    li.append(detail);
+    if(!completedOnly){
+     const review=make('details'),answers=make('ul');
+     review.className='review';
+     m[2].forEach((v,a)=>answers.append(make('li','ABC'[a]+'. '+v)));
+     review.append(make('summary','문제와 정답 다시 보기'),make('p',m[1]),answers,make('p','힌트 · '+m[4]),make('small','정답 · '+m[2][m[3]]));
+     li.append(review);
+    }
+   }
+   ol.append(li);
+  });
+  block.append(title,ol);blocks.append(block);
+ }
+ return blocks;
+}
+function renderLog(j,n){
+ write('.cert-info','목표 자격증 · '+jobs[j].cert);
+ $('.chapter-list').replaceChildren(records(j,n,false));
+ $('.log').open=state.log;write('.log-toggle',state.log?'접기':'열기');
+}
+const portfolio=$('#portfolio');
+function openPortfolio(){
+ const j=state.job,job=jobs[j];
+ if(preview!==null||state.scores[j]!==12)return;
+ const page=$('.portfolio-body'),hero=make('div');
+ hero.className='portrait';
+ const frame=art.cloneNode(true);
+ frame.querySelector('g[id]').removeAttribute('id');
+ drawWorld(frame.querySelector('canvas'),4);
+ const identity=make('section');
+ const title=make('b','Lv. 5 MAX · '+honors[j]);title.className='honor';
+ const gear=make('div');gear.className='gear-info';gear.append(icon(j),gearLabel(job));
+ const stats=make('div');stats.className='stats';stats.append(...lineOfStats(j,12));
+ identity.append(title,make('h2',job.role),make('p',job.job),gear,stats);
+ hero.append(frame,identity);
+ const total=make('p','400 XP · 4개 지역 · 퀘스트 12개 완료');total.className='ribbon';
+ page.replaceChildren(hero,total,make('h3','미래의 내가 하는 일'),make('p',futureStories[j]),
+   make('p','목표 자격증 · '+job.cert),make('h3','내가 해결한 퀘스트'),records(j,12,true));
+ portfolio.showModal();portfolio.scrollTop=0;
+}
+portfolio.addEventListener('close',()=>$('.advance').focus({preventScroll:true}));
+portfolio.addEventListener('click',e=>{
+ const rect=portfolio.getBoundingClientRect();
+ if(e.target===portfolio&&(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom))portfolio.close();
+});
+function showHint(m){
+ [...choiceBox.children].forEach((b,i)=>b.classList.toggle('wrong',i===mistake));
+ write('.resultline',mistake<0?'':'힌트 · '+m[4]);
+}
+function answer(i,m){
+ const j=state.job,n=state.scores[j];
+ if(preview!==null||state.success||n>=12||missionOf(j,n)!==m)return;
+ if(i!==m[3]){mistake=i;showHint(m);return}
+ state.scores[j]++;state.success=true;mistake=-1;
+ saveGame();updateGame();$('.advance').focus({preventScroll:true});
+}
+$('.advance').onclick=()=>{
+ if(preview!==null){chooseTime(false);($('.answers button')||$('.advance')).focus({preventScroll:true});return}
+ if(state.scores[state.job]===12){openPortfolio();return}
+ if(!state.success)return;
+ state.success=false;mistake=-1;updateGame();saveGame();
+ $('.answers button').focus({preventScroll:true});
+};
+function updateGame(){
+ const j=state.job,n=state.scores[j],job=jobs[j],peeking=preview!==null,max=n===12;
+ const realLevel=levelOf(n),post=state.success||max;
+ const current=Math.min(3,Math.floor((post?n-1:n)/3));
+ const scene=peeking?preview:max?4:current;
+ const displayN=peeking?scene*3:n;
+ const xp=xpFor(displayN),lvl=levelOf(displayN),rank=lvl===5;
+ const idx=post?n-1:n,step=idx%3,mission=missionOf(j,idx),skill=job.skills[step===0?0:1];
+ const gain='+'+earnings[step]+' XP · '+skill+' +1';
+ const onBoundary=post&&!max&&step===2;
+ write('.jobname',job.job);addArt($('.career svg'),j);change.setAttribute('aria-label','직업과 장비 변경 · '+job.job);
+ gearButtons.forEach((btn,i)=>{
+  btn.setAttribute('aria-pressed',String(j===i));
+  btn.querySelector('small').textContent=jobs[i].job+' · Lv. '+levelOf(state.scores[i])+(state.scores[i]===12?' MAX':'');
+ });
+ $('.sheet').classList.toggle('maxed',rank);
+ drawWorld($('.scenery'),scene,false,peeking?0:n);
+ draw(j,lvl-1,look);
+ $('.view').dataset.scene=job.role+' · '+towns[scene]+(peeking?' 미리보기':'');
+ describeHero();
+ $('.now').setAttribute('aria-pressed',String(!peeking));$('.later').setAttribute('aria-pressed',String(peeking&&scene===4));
+ write('.hero-name h2',job.role);write('.lvl','Lv. '+lvl+(rank?' MAX':''));
+ write('.exp-label',peeking?'목표 경험치':'누적 경험치');write('.value',xp+' / 400 XP');
+ $('.exp-track').setAttribute('aria-valuenow',xp);
+ $('.exp-track div').style.width=xp/4+'%';
+ $('.exp-track div').style.setProperty('--part',xp?400/xp:1);
+ $('.stats').replaceChildren(...lineOfStats(j,displayN));
+ $('.hero-gear').replaceChildren(icon(j),gearLabel(job));
+ stops.forEach((b,i)=>{
+  const locked=i>realLevel-1;
+  b.setAttribute('aria-pressed',String(scene===i));
+  b.classList.toggle('locked',locked);
+  b.setAttribute('aria-label','레벨 '+(i+1)+' '+towns[i]+(locked?' · 미리보기':i===realLevel-1?' · 현재 진행':' · 완료 지역 미리보기'));
+  b.querySelector('small').textContent='Lv. '+(i+1)+(i<realLevel-1?' ✓':'');
+ });
+ choiceBox.replaceChildren();write('.resultline','');$('.victory').hidden=!peeking&&!post;
+ const milestone=$('.milestone');milestone.hidden=true;milestone.textContent='';
+ if(peeking){
+  write('.chapter span',scene===4?'미래의 나 · 미리보기':'지역 미리보기 · 진행 기록 유지');
+  write('.gain',rank?honors[j]:towns[scene]);
+  write('.question',rank?job.job+'의 하루':names[scene]);
+  write('.story',rank?futureStories[j]:plots[scene]);
+  write('.earned',rank?'목표 자격증 · '+job.cert:'입장 조건 · '+scene*100+' XP');
+  write('.advance span','현재로 돌아가기');
+ }else if(max){
+  write('.chapter span','최종 칭호 · '+honors[j]);write('.gain','퀘스트 12개 완료');
+  write('.question',names[4]);write('.story',endings[j]);
+  write('.earned','만렙 달성 · 400 XP');write('.advance span','나의 전직 포트폴리오 보기');
+  if(state.success){milestone.hidden=false;milestone.textContent=mission[5]+' ('+gain+')'}
+ }else if(post){
+  write('.chapter span',towns[current]+' · '+(step+1)+' / 3 완료');write('.gain',gain);
+  write('.question',onBoundary?['등대가 켜졌어요!','마지막 배가 부두에 닿았어요!','천문대행 열차가 출발했어요!'][current]:'퀘스트를 해결했어요!');
+  write('.story',mission[5]);
+  if(onBoundary){milestone.hidden=false;milestone.textContent=plots[current+1]}
+  write('.earned',onBoundary?'Lv. '+realLevel+' 달성 · '+xp+' XP':towns[current]+' · '+(2-step)+'개 남음');
+  write('.advance span',onBoundary?towns[current+1]+(current===1?'으로':'로')+' 이동':'다음 퀘스트');
+ }else{
+  write('.chapter span',towns[current]+' '+(step+1)+' / 3');write('.gain',gain);
+  write('.question',mission[0]);write('.story',mission[1]);
+  choiceBox.classList.toggle('long',mission[2].some(a=>a.length>7));
+  mission[2].forEach((text,i)=>{
+   const b=make('button');b.type='button';b.className='option';
+   const mark=j===7&&n===0?server(i):make('span','ABC'[i]);
+   mark.setAttribute('aria-hidden','true');b.append(mark,make('span',text));b.onclick=()=>answer(i,mission);choiceBox.append(b);
+  });
+  showHint(mission);
+ }
+ $('.task').setAttribute('aria-label',$('.question').textContent);
+ write('.mobile-notice',$('.chapter span').textContent+' '+$('.question').textContent+' '+$('.story').textContent);
+ renderLog(j,n);
+}
+const hasProgress=restore();
+updateGame();
+if(!hasProgress&&!savedLook)openWardrobe(true);
 })();

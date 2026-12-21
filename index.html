@@ -1,85 +1,133 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>별빛 항구 전직 일지</title>
-  <link rel="stylesheet" href="./style.css">
-  <script src="./script.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>별빛 항구 전직 일지</title>
+<link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<div id="starport-equipment-plus" lang="ko">
-
-<section class="journal" aria-label="별빛 항구 직업 체험">
- <header>
-  <div class="brand"><svg width="25" height="25" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="var(--pop)" d="M8 0h4v4h2v2h5v5h-3v3h-2v5l-4-2-5 2v-5H3v-3H0V6h5V4h3Z"/><path fill="#ffcd58" d="M9 3h2v3h2v2h4v2h-3v2h-2v4h-2v-2H8v2H7v-4H5v-2H3V8h4V6h2Z"/></svg>별빛 항구 전직 일지</div>
-  <label class="jobpick"><span>희망 직업</span><select id="kit-job"></select></label>
- </header>
- <div class="profile">
-  <div class="scene">
-  <svg class="view" viewBox="0 0 150 104" preserveAspectRatio="xMidYMid slice" role="img" aria-label="별빛 항구에서 등대를 바라보는 캐릭터" shape-rendering="crispEdges">
-   <defs>
-    <linearGradient id="kit-sunset" x2="0" y2="1"><stop stop-color="var(--sky)"/><stop offset=".53" stop-color="#7499d0"/><stop offset="1" stop-color="#ffb08c"/></linearGradient>
-    <linearGradient id="kit-sea" x2="0" y2="1"><stop stop-color="#78a8d6"/><stop offset="1" stop-color="#264a79"/></linearGradient>
-    <radialGradient id="kit-aura"><stop stop-color="#fff7a9"/><stop offset="1" stop-color="#ffc449" stop-opacity="0"/></radialGradient>
-    <path id="kit-star" d="M0-2h1v2h2v1H1v2H0V1h-2V0h2z"/>
-    <g id="kit-house"><path fill="#254977" d="M0 4h2V2h2V0h4v2h2v2h2v9H0z"/><path fill="#4772a1" d="M2 6h8v7H2z"/><path fill="#ffca82" d="M4 7h2v3H4zM8 7h1v3H8z"/></g>
-   </defs>
-   <path fill="url(#kit-sunset)" d="M0 0h150v68H0z"/>
-   <g fill="#ffe9b0"><use href="#kit-star" x="79" y="19"/><use href="#kit-star" x="23" y="28"/><use href="#kit-star" x="136" y="10"/><path d="M40 20h1v1h-1zM57 12h1v1h-1zM69 31h1v1h-1zM92 8h1v1h-1zM125 25h1v1h-1zM101 18h1v1h-1zM28 37h1v1h-1zM12 22h1v1h-1zM87 39h1v1h-1z"/></g>
-   <path fill="#ffdbbc" d="M112 7h-4v3h-2v6h2v3h3v1h5v-2h3v-3h-4v-1h-3v-3h-1V9h1z"/>
-   <path fill="#f5d1c3" opacity=".64" d="M0 39h9v-3h7v-3h6v3h5v3h9v2H0zM63 44h10v-3h8v-3h11v3h7v3h8v1H63zM126 35h9v-3h5v-2h10v7h-24zM38 31h14v1H38z"/>
-   <path fill="#9d95ad" d="M0 53h11v-4h9v-4h9v5h6v4h9v4h21v4h15v-4h9v-4h6v-4h7v4h6v3h15v-6h9v-6h12v-4h6v28H0z"/>
-   <path fill="#536d91" d="M0 48h9v6h8v5h6v5h16v4h54v-4h12v-5h17v-4h21v-4h7v19H0z"/>
-   <path fill="url(#kit-sea)" d="M0 66h150v38H0z"/>
-   <path fill="#ffe4bf" d="M63 67h22v1H63zM75 70h19v1H75zM54 72h23v1H54zM76 75h8v1h-8zM67 79h13v1H67zM87 81h6v1h-6z"/>
-   <path fill="#a4c3eb" d="M84 89h17v1H84zM126 87h23v1h-23zM114 81h12v1h-12zM99 78h9v1h-9zM81 84h9v1h-9zM106 95h17v1h-17zM131 100h9v1h-9zM15 69h10v1H15z"/>
-   <path fill="#22375c" d="M94 71v-4h6v-3h6v-4h13v2h10v-5h21v17h-21v-2h-24v-1z"/>
-   <use href="#kit-house" x="123" y="52"/><use href="#kit-house" x="136" y="48"/><use href="#kit-house" x="98" y="54"/>
-   <g transform="translate(115 33)">
-    <path fill="#1e3556" d="M-1-8h2v4h2v2h2v2h2v2H5v6h2v2H5v10h1v7h1v7H-7v-7h1v-7h1V10h-2V8h2V2h-2V0h2v-2h2v-2h2z"/>
-    <path fill="#f6d5b9" d="M-4 11h8v9h1v7h1v6H-6v-6h1v-7h1z"/>
-    <path fill="#dd665e" d="M-4 0v-2h3v-2h2v2h3v2zM-4 14h8v5h-8zM-5 23H5v4H-5z"/>
-    <path fill="#465e7d" opacity=".6" d="M1 11h3v9h1v7h1v6H2V20H1z"/>
-    <path fill="#7e92c3" d="M-3 2h6v5h-6z"/><path fill="#243956" d="M-2 29h3v4h-3z"/>
-    <g class="lit"><path fill="#fff198" opacity=".48" d="M0 4l-80-18V17zM0 4l50-12v19z"/><circle cy="4" r="19" fill="url(#kit-aura)"/><path fill="#fffcdc" d="M-4 2h8v5h-8z"/></g>
-   </g>
-   <path fill="#2a3c56" d="M0 78h29v3h30v3h16v4h9v4h6v5h-5v7H0z"/>
-   <path fill="#9e6a47" d="M0 76h29v3h30v3h16v4h9v4h-9v2H36v-2H0z"/>
-   <path fill="#f0bc69" d="M0 76h29v3h30v3h16v3H52v-2H28v-2H0zM11 85h8v2h-8zM57 88h10v1H57z"/>
-   <path fill="#526284" d="M0 93h16v4H0zM23 91h9v4h-9zM14 99h14v5H14zM45 95h13v3H45zM64 94h9v7h-9zM77 91h5v4h-5z"/>
-   <path fill="#ffe697" d="M14 73h3v3h-3zM20 77h2v2h-2zM30 75h2v2h-2zM63 79h3v3h-3zM70 81h2v2h-2z"/>
-   <path fill="#5a453e" d="M31 84h33v3H31z"/>
-   <g id="kit-pixels" transform="translate(28 34) scale(1.8)"></g>
-   <g class="lit" fill="#fff6ad"><use href="#kit-star" x="29" y="50"/><use href="#kit-star" x="64" y="44"/><use href="#kit-star" x="86" y="54"/><use href="#kit-star" x="124" y="44"/><use href="#kit-star" x="19" y="60"/><use href="#kit-star" x="135" y="30"/></g>
-  </svg>
-  <div class="zone"><svg width="13" height="14" aria-hidden="true" viewBox="0 0 16 18"><path d="M14 7c0 4-6 10-6 10S2 11 2 7a6 6 0 1 1 12 0Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="7" r="2" fill="currentColor"/></svg>등대 언덕</div>
-   <button class="timeline" id="kit-time" type="button"><span id="kit-time-label">미래의 나</span><svg aria-hidden="true" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
-  </div>
-  <div class="character" aria-live="polite">
-   <div class="name"><span class="level" id="kit-lv"></span><h2 id="kit-role"></h2></div>
-   <div>
-    <div class="pair sub"><span id="kit-exp-label">경험치</span><span class="reward" id="kit-xp"></span></div>
-    <div class="bar" aria-hidden="true"><i></i></div>
+<div id="harbor-game" lang="ko" aria-label="별빛 항구 퀘스트">
+   <div class="sheet">
+    <header class="mast">
+     <div class="title-help">
+      <h1><svg width="25" height="25" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="var(--pop)" d="M8 0h4v4h2v2h5v5h-3v3h-2v5l-4-2-5 2v-5H3v-3H0V6h5V4h3Z"/><path fill="#ffcd58" d="M9 3h2v3h2v2h4v2h-3v2h-2v4h-2v-2H8v2H7v-4H5v-2H3V8h4V6h2Z"/></svg>별빛 항구 전직 일지</h1>
+      <button class="help-open" type="button" aria-haspopup="dialog" aria-controls="guide">
+       <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" shape-rendering="crispEdges">
+        <path fill="#244c8a" d="M3 0h12v2h2v2h1v10h-2v2h-2v2H4v-2H2v-2H0V4h1V2h2Z"/>
+        <path fill="#ffdb76" d="M5 3h8v2h1v3h-2v2h-2v1H8V8h2V7h1V5H7v2H4V5h1zm3 10h2v2H8z"/>
+       </svg>도움말
+      </button>
+     </div>
+     <div class="mast-tools">
+      <button class="wardrobe" type="button" aria-haspopup="dialog" aria-controls="atelier"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges"><path fill="#193866" d="M8 2h8v2h2v5h-3v2h3v2h3v2h2v6H1v-6h2v-2h3v-2h4V9h3V7h2V5H9v2H6V4h2Z"/><path fill="#ffd05c" d="M10 12h4v2h3v2h3v2H4v-2h3v-2h3Z"/></svg>옷장</button>
+      <button type="button" class="career" aria-expanded="false" aria-controls="harbor-jobs">
+      <svg class="icon24" viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges"></svg>
+      <span class="jobname"></span>
+      <svg class="down" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+     </div>
+    </header>
+    <dialog id="atelier" aria-labelledby="atelier-title" aria-describedby="atelier-tip">
+     <div class="atelier-head">
+      <h2 id="atelier-title" tabindex="-1" autofocus><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges"><path fill="#193866" d="M8 2h8v2h2v5h-3v2h3v2h3v2h2v6H1v-6h2v-2h3v-2h4V9h3V7h2V5H9v2H6V4h2Z"/><path fill="#ffd05c" d="M10 12h4v2h3v2h3v2H4v-2h3v-2h3Z"/></svg><span>나의 캐릭터 꾸미기</span></h2>
+      <button class="shuffle-look" type="button">
+       <svg width="21" height="21" viewBox="0 0 20 20" aria-hidden="true" shape-rendering="crispEdges">
+        <path fill="#163963" d="M3 0h14v2h2v2h1v12h-2v3h-2v1H4v-1H2v-2H0V3h3Z"/>
+        <path fill="#ef7153" d="M3 2h13v2h2v11h-2v2H3Z"/>
+        <path fill="#ffac82" d="M3 2h13v2H5v10H3Z"/>
+        <path fill="#fff9e3" d="M5 4h3v3H5zm4 4h3v3H9zm4 4h3v3h-3Z"/>
+       </svg>랜덤 코디
+      </button>
+     </div>
+     <div class="atelier-scroll">
+     <div class="atelier-body">
+      <div class="fitting">
+       <div class="pier">
+        <canvas width="180" height="112" aria-hidden="true"></canvas>
+        <svg viewBox="0 0 100 85" preserveAspectRatio="xMidYMax meet" shape-rendering="crispEdges" role="img" aria-label="착용 모습"><g id="fitted"></g></svg>
+       </div>
+       <div class="fitting-job">
+        <button class="previous-job" type="button" aria-label="이전 직업"><svg viewBox="0 0 12 16" width="12" height="16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M8 1h3v3H8v3H5v2h3v3h3v3H8v-2H5v-2H2V9H0V7h2V5h3V3h3Z"/></svg></button>
+        <div aria-live="polite" aria-atomic="true"><strong></strong><span></span></div>
+        <button class="next-job" type="button" aria-label="다음 직업"><svg viewBox="0 0 12 16" width="12" height="16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M8 1h3v3H8v3H5v2h3v3h3v3H8v-2H5v-2H2V9H0V7h2V5h3V3h3Z"/></svg></button>
+       </div>
+      </div>
+      <div class="look-options"></div>
+     </div>
+     <p id="atelier-tip">게임 중에도 옷장에서 자유롭게 갈아입을 수 있어요.</p>
+     </div>
+     <div class="atelier-foot">
+      <button class="look-cancel" type="button">취소</button>
+      <button class="look-start" type="button">이 모습으로 시작</button>
+     </div>
+    </dialog>
+    <dialog id="guide" aria-labelledby="guide-title" aria-describedby="guide-sub">
+     <h2 id="guide-title">어떻게 만렙이 되나요?</h2>
+     <p id="guide-sub">한 직업으로 네 지역의 퀘스트 12개를 완수하면 레벨 5가 돼요.</p>
+     <ol class="guide-steps">
+      <li><b>직업을 고르고 답을 눌러요</b><p>틀려도 괜찮아요. 힌트를 보고 다시 고르세요. 진행 기록은 직업마다 따로 남아요.</p></li>
+      <li><b>세 문제를 풀고 다음 지역으로 떠나요</b><p>30, 30, 40 XP를 모으면 레벨이 올라요. 새 지역 이름이 적힌 파란 버튼을 누르세요.</p></li>
+      <li><b>항구 축제에서 포트폴리오를 열어요</b><p>400 XP를 모으면 최종 칭호와 내가 해결한 12가지 임무가 한 장에 담겨요.</p></li>
+     </ol>
+     <p class="preview-tip">‘옷장’에서 옷과 머리 모양을 바꿔 보세요. 지역 그림이나 ‘미래의 나’를 눌러 미리 볼 때도 고른 모습이 유지돼요. ‘현재의 나’로 돌아오면 풀던 문제를 이어갈 수 있어요.</p>
+     <form method="dialog"><button type="submit" class="guide-close" autofocus>닫기</button></form>
+    </dialog>
+    <p class="look-warning" role="status" hidden>이 브라우저에서는 옷을 저장할 수 없어요. 지금 창에서는 계속 입을 수 있어요.</p>
+    <div id="harbor-jobs" hidden>
+     <div class="promptline"><b>장비를 골라 전직하기</b><button class="dismiss" type="button">닫기</button></div>
+     <div class="equipment"></div>
+    </div>
+    <div class="spread">
+     <div class="vista">
+      <canvas class="scenery" width="180" height="112" aria-hidden="true"></canvas>
+      <svg class="view" viewBox="0 0 180 112" role="img" aria-label="별빛 항구의 모험가" shape-rendering="crispEdges"><g id="harbor-pixels"></g></svg>
+     </div>
+     <div class="hero-info">
+      <div class="mode" role="group" aria-label="캐릭터 시점">
+       <button type="button" class="now" aria-pressed="true">현재의 나</button>
+       <button type="button" class="later" aria-pressed="false">미래의 나</button>
+      </div>
+      <div class="hero-name"><h2></h2><b class="lvl"></b></div>
+      <div class="exp-box">
+       <div class="exp-info"><span class="exp-label"></span><strong class="value"></strong></div>
+       <div class="exp-track" role="progressbar" aria-label="경험치" aria-valuemin="0" aria-valuemax="400"><div></div></div>
+      </div>
+      <div class="stats"></div>
+      <div class="gear-info hero-gear"></div>
+     </div>
+    </div>
+    <nav class="zones" aria-label="여행 경로와 지역 미리보기"></nav>
+    <div class="mobile-notice" aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+    <section class="task" aria-label="성장 퀘스트">
+     <div class="questline">
+      <div class="chapter"><svg viewBox="0 0 18 20" width="18" height="20" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h2v2h7v2h6v10h-7v-2H4v8H2Z" fill="#203f72"/><path d="M4 4h6v6H4zM10 6h5v6h-5z" fill="#ffbf44"/><path d="M4 4h5v2H4z" fill="#fff1a2"/></svg><span></span></div>
+      <div class="gain"></div>
+     </div>
+     <h2 class="question"></h2>
+     <div class="story"></div>
+     <div class="milestone" hidden></div>
+     <div class="answers" role="group" aria-label="답 선택"></div>
+     <div class="resultline" aria-live="polite" aria-atomic="true"></div>
+     <div class="victory" hidden>
+      <div class="earned"></div>
+      <button class="advance" type="button"><span></span><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+     </div>
+    </section>
+    <details class="log">
+     <summary><svg width="20" height="20" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#244572" d="M3 1h14v18H3zM1 4h5v2H1zm0 5h5v2H1zm0 5h5v2H1z"/><path fill="#f1b550" d="M5 3h10v14H5z"/><path fill="#fff2c0" d="M7 3h8v14H7z"/><path fill="#385d91" d="M9 6h4v2H9zm0 4h4v1H9z"/></svg>성장 기록과 자격증<span class="log-toggle">열기</span><svg class="down" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+     <div class="log-body"><div class="cert-info"></div><div class="chapter-list"></div></div>
+    </details>
+    <p hidden class="save-warning" role="status">이 브라우저에서 저장할 수 없어요. 이 창을 닫으면 진행 기록이 사라질 수 있어요.</p>
+    <dialog id="portfolio" aria-labelledby="portfolio-title">
+     <form method="dialog" class="portfolio-bar">
+      <h2 id="portfolio-title">나의 전직 포트폴리오</h2>
+      <button type="submit" autofocus>닫기</button>
+     </form>
+     <div class="portfolio-body"></div>
+    </dialog>
    </div>
-   <div><div class="sub" id="kit-slabel">능력치 · 완료한 퀘스트 수</div><div class="skills"><button type="button"></button><button type="button"></button></div></div>
-   <div class="gearline">
-    <div class="cert"><svg class="geo" viewBox="0 0 16 19" shape-rendering="crispEdges" aria-hidden="true"><path fill="#244b88" d="M3 8h10v10h-3v-2H6v2H3z"/><path fill="#5288d3" d="M4 9h2v6H4zm6 0h2v6h-2z"/><path fill="#9d5a25" d="M5 0h6v1h2v2h2v7h-2v2h-2v1H5v-1H3v-2H1V3h2V1h2z"/><path fill="#ffc552" d="M5 1h6v2h2v7h-2v2H5v-2H3V3h2z"/><path fill="#fff0ab" d="M7 2h2v2h3v2h-2v4H9V9H7v1H6V6H4V4h3z"/></svg><span id="kit-cert"></span><span class="sub" id="kit-status">준비 중</span></div>
-    <button id="kit-gear" type="button" class="equip" aria-expanded="false" aria-controls="kit-choices"><svg id="kit-icon" class="gearicon" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"></svg><span id="kit-gear-name"></span><svg aria-hidden="true" class="chevron" viewBox="0 0 14 14" fill="none"><path d="m3 5 4 4 4-4" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
-    <div class="inventory" id="kit-choices" role="group" aria-label="장비 선택" hidden></div>
-   </div>
   </div>
- </div>
- <section class="quest" aria-live="polite" aria-atomic="true">
-  <div class="pair"><span class="tag" id="kit-tag"></span><span class="reward" id="kit-reward"></span></div>
-  <h3 id="kit-title"></h3>
-  <div class="goal" id="kit-goal"></div>
-  <div class="pair actions">
-   <div class="proof"><strong id="kit-label"></strong><span id="kit-note"></span></div>
-   <button type="button" class="cta" id="kit-action"></button>
-  </div>
- </section>
-</section>
-</div>
+<script src="./script.js" defer></script>
 </body>
 </html>
