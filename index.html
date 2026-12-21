@@ -20,6 +20,7 @@
       </button>
      </div>
      <div class="mast-tools">
+      <button class="achievements-open" type="button" aria-haspopup="dialog" aria-controls="achievements">업적</button>
       <button class="wardrobe" type="button" aria-haspopup="dialog" aria-controls="atelier"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges"><path fill="#193866" d="M8 2h8v2h2v5h-3v2h3v2h3v2h2v6H1v-6h2v-2h3v-2h4V9h3V7h2V5H9v2H6V4h2Z"/><path fill="#ffd05c" d="M10 12h4v2h3v2h3v2H4v-2h3v-2h3Z"/></svg>옷장</button>
       <button type="button" class="career" aria-expanded="false" aria-controls="harbor-jobs">
       <svg class="icon24" viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges"></svg>
@@ -71,7 +72,44 @@
       <li><b>항구 축제에서 포트폴리오를 열어요</b><p>400 XP를 모으면 최종 칭호와 내가 해결한 12가지 임무가 한 장에 담겨요.</p></li>
      </ol>
      <p class="preview-tip">‘옷장’에서 옷과 머리 모양을 바꿔 보세요. 지역 그림이나 ‘미래의 나’를 눌러 미리 볼 때도 고른 모습이 유지돼요. ‘현재의 나’로 돌아오면 풀던 문제를 이어갈 수 있어요.</p>
+     <p class="preview-tip">퀘스트의 선택형 이야기는 정답이 없어요. 선택에 따라 역량이 기록되고, 업적과 칭호는 ‘업적’ 도감에서 확인할 수 있어요. 레벨이 오르면 항구가 성장하며, 만렙 포트폴리오는 PNG 이미지로 저장할 수 있어요.</p>
      <form method="dialog"><button type="submit" class="guide-close" autofocus>닫기</button></form>
+    </dialog>
+    <dialog id="story-dialog" aria-labelledby="story-title">
+     <div class="story-dialog-head">
+      <h2 id="story-title"></h2>
+      <button class="story-dialog-close" type="button">닫기</button>
+     </div>
+     <div class="story-dialog-body">
+      <p class="story-situation"></p>
+      <div class="story-choices" role="group" aria-label="상황에 대한 선택"></div>
+      <section class="story-outcome" aria-live="polite" hidden>
+       <p class="story-result"></p>
+       <p class="story-npc"></p>
+       <strong class="story-competency"></strong>
+       <button class="story-confirm" type="button" disabled>이 선택으로 이야기 마치기</button>
+      </section>
+     </div>
+    </dialog>
+    <dialog id="achievements" aria-labelledby="achievements-title">
+     <div class="achievements-head">
+      <div><h2 id="achievements-title">업적 도감</h2><p class="achievement-progress"></p></div>
+      <button class="achievements-close" type="button">닫기</button>
+     </div>
+     <div class="achievements-body">
+      <section aria-labelledby="career-achievements-title">
+       <h3 id="career-achievements-title">직업별 업적</h3>
+       <div class="career-achievements"></div>
+      </section>
+      <section aria-labelledby="shared-achievements-title">
+       <h3 id="shared-achievements-title">모든 직업 공통 업적</h3>
+       <div class="shared-achievements"></div>
+      </section>
+      <label class="title-equipment">장착할 칭호
+       <select class="title-select" aria-label="장착할 칭호"></select>
+      </label>
+      <p class="achievement-status" role="status" aria-live="polite"></p>
+     </div>
     </dialog>
     <p class="look-warning" role="status" hidden>이 브라우저에서는 옷을 저장할 수 없어요. 지금 창에서는 계속 입을 수 있어요.</p>
     <div id="harbor-jobs" hidden>
@@ -88,7 +126,7 @@
        <button type="button" class="now" aria-pressed="true">현재의 나</button>
        <button type="button" class="later" aria-pressed="false">미래의 나</button>
       </div>
-      <div class="hero-name"><h2></h2><b class="lvl"></b></div>
+      <div class="hero-name"><h2></h2><b class="lvl"></b><span class="equipped-title" hidden></span></div>
       <div class="exp-box">
        <div class="exp-info"><span class="exp-label"></span><strong class="value"></strong></div>
        <div class="exp-track" role="progressbar" aria-label="경험치" aria-valuemin="0" aria-valuemax="400"><div></div></div>
@@ -109,6 +147,7 @@
      <div class="milestone" hidden></div>
      <div class="answers" role="group" aria-label="답 선택"></div>
      <div class="resultline" aria-live="polite" aria-atomic="true"></div>
+     <button class="story-resume" type="button" hidden>선택 이야기를 이어서 보기</button>
      <div class="victory" hidden>
       <div class="earned"></div>
       <button class="advance" type="button"><span></span><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
@@ -116,14 +155,26 @@
     </section>
     <details class="log">
      <summary><svg width="20" height="20" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#244572" d="M3 1h14v18H3zM1 4h5v2H1zm0 5h5v2H1zm0 5h5v2H1z"/><path fill="#f1b550" d="M5 3h10v14H5z"/><path fill="#fff2c0" d="M7 3h8v14H7z"/><path fill="#385d91" d="M9 6h4v2H9zm0 4h4v1H9z"/></svg>성장 기록과 자격증<span class="log-toggle">열기</span><svg class="down" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
-     <div class="log-body"><div class="cert-info"></div><div class="chapter-list"></div></div>
+     <div class="log-body">
+      <div class="cert-info"></div>
+      <button class="cert-set" type="button">이 자격증을 목표로 설정</button>
+      <label class="reflection-label" for="growth-reflection">나의 성장 기록</label>
+      <textarea id="growth-reflection" class="growth-reflection" maxlength="300" rows="3" placeholder="퀘스트에서 배운 점이나 다음에 해 보고 싶은 일을 적어 보세요."></textarea>
+      <button class="reflection-save" type="button">성장 기록 저장</button>
+      <p class="reflection-status" role="status" aria-live="polite"></p>
+      <div class="competency-report"></div>
+      <div class="chapter-list"></div>
+     </div>
     </details>
     <p hidden class="save-warning" role="status">이 브라우저에서 저장할 수 없어요. 이 창을 닫으면 진행 기록이 사라질 수 있어요.</p>
+    <p class="achievement-toast" role="status" aria-live="polite" hidden></p>
     <dialog id="portfolio" aria-labelledby="portfolio-title">
      <form method="dialog" class="portfolio-bar">
       <h2 id="portfolio-title">나의 전직 포트폴리오</h2>
+      <button type="button" class="portfolio-save">이미지로 저장</button>
       <button type="submit" autofocus>닫기</button>
      </form>
+     <p class="portfolio-status" role="status" aria-live="polite"></p>
      <div class="portfolio-body"></div>
     </dialog>
    </div>
