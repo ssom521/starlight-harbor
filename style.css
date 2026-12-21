@@ -248,7 +248,7 @@ body{margin:0;background:#fffdf8}
 #harbor-game .stop.locked:not([aria-pressed=true]) canvas{filter:saturate(.5)}
 #harbor-game .stop:hover{border-color:#79a2cf}
 #harbor-game .milestone{background:#eaf1ff;border-radius:9px;padding:9px 12px;margin-top:10px;color:#234c7a;font-size:15px}
-#harbor-game .save-warning{color:#863d13;padding:10px 15px}
+#harbor-game .save-warning{position:sticky;bottom:0;z-index:2;margin:0;color:#863d13;background:#ffedcf;padding:10px 15px}
 #harbor-game .report{border-top:1px solid #d8d9d9}
 #harbor-game .report summary{padding:9px 0;line-height:1.45;min-height:44px;font-size:15px}
 #harbor-game .report summary b{margin-left:auto;color:var(--blue,#285ea2)}
@@ -406,4 +406,86 @@ body:has(#atelier[open]){overflow:hidden}
 @media(max-height:470px){
  #harbor-game #atelier[open]{display:block;overflow:auto}
  #harbor-game .atelier-scroll{overflow:visible}
+}
+
+/* 성장 기능 */
+#harbor-game .achievements-open,#harbor-game .cert-set,#harbor-game .reflection-save,#harbor-game .story-dialog-close,#harbor-game .achievements-close,#harbor-game .portfolio-save{
+ min-height:44px;padding:5px 10px;border:1px solid #c2ccdb;border-radius:9px;background:#fff;color:#234678;font-weight:700;white-space:nowrap
+}
+#harbor-game .achievements-open{background:#f3f7ff}
+#harbor-game .equipped-title{max-width:100%;padding:2px 7px;border-radius:6px;background:#ffedc2;color:#68430e;font-size:13px;font-weight:750;overflow-wrap:anywhere}
+#harbor-game .story-resume{margin-top:10px;padding:8px 12px;border:1px solid #8eacd4;border-radius:8px;background:#edf4ff;color:#214f91;font-weight:700}
+#harbor-game .cert-set,#harbor-game .reflection-save{margin:3px 0 8px}
+#harbor-game .cert-set[disabled]{color:#496d9e;background:#eaf1ff}
+#harbor-game .reflection-label{display:block;margin:10px 0 4px;font-weight:750;color:#234678}
+#harbor-game .growth-reflection{display:block;width:100%;resize:vertical;padding:9px 10px;border:1px solid #b8c6da;border-radius:8px;background:#fffdf8;color:var(--ink);font:inherit;line-height:1.5}
+#harbor-game .reflection-status{min-height:1.5em;margin:0 0 8px;color:#315694}
+#harbor-game .competency-report{margin:15px 0;padding:14px;border:1px solid #d5d9de;border-radius:10px;background:#fffdf8}
+#harbor-game .competency-report h3{margin:0 0 5px;color:#214b83;font-size:18px}
+#harbor-game .competency-intro,#harbor-game .competency-summary{margin:4px 0 10px;color:#3e5471}
+#harbor-game .competency-row{display:grid;grid-template-columns:minmax(105px,155px) minmax(70px,1fr) 42px;align-items:center;gap:8px;margin:9px 0}
+#harbor-game .competency-label{font-weight:700}
+#harbor-game .competency-track{height:14px;overflow:hidden;border:1px solid #c3cedc;border-radius:5px;background:#eef0f2}
+#harbor-game .competency-fill{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#3269bf 0 calc(10% - 2px),#84a9df calc(10% - 2px) 10%);transform-origin:left}
+#harbor-game .competency-value{text-align:right;font-weight:750;color:#204e95}
+#harbor-game .competency-note{margin:10px 0 0!important;font-size:14px!important}
+#harbor-game .story-result-entry{margin:6px 0;color:#315694}
+#harbor-game #story-dialog,#harbor-game #achievements{
+ box-sizing:border-box;width:min(560px,calc(100vw - 24px));max-width:none;max-height:min(90vh,760px);max-height:min(90dvh,760px);overflow:auto;overscroll-behavior:contain;margin:auto;padding:0;border:1px solid #d5d9de;border-radius:14px;background:var(--paper);color:var(--ink);box-shadow:0 12px 45px #09224244
+}
+#harbor-game #story-dialog::backdrop,#harbor-game #achievements::backdrop{background:#0e274c80}
+#harbor-game .story-dialog-head,#harbor-game .achievements-head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--edge);background:var(--paper)}
+#harbor-game .story-dialog-head h2,#harbor-game .achievements-head h2{font-size:20px}
+#harbor-game .story-dialog-body,#harbor-game .achievements-body{padding:16px}
+#harbor-game .story-situation{margin:0 0 14px;padding:12px;border-left:4px solid #4e7dbb;border-radius:6px;background:#edf4ff;line-height:1.6}
+#harbor-game .story-choices{display:grid;gap:8px}
+#harbor-game .story-choice{min-height:48px;padding:9px 12px!important;border:1px solid #93acd0!important;border-radius:8px!important;background:#fff!important;color:#234678!important;text-align:left;font-weight:700}
+#harbor-game .story-choice[aria-pressed=true]{border:2px solid #285eaa!important;background:#eaf1ff!important;padding:8px 11px!important}
+#harbor-game .story-outcome{margin-top:14px;padding:13px;border:1px solid #d8c99e;border-radius:9px;background:#fff6dd}
+#harbor-game .story-outcome p{margin:4px 0 8px;line-height:1.55}
+#harbor-game .story-npc{color:#405775}
+#harbor-game .story-competency{display:block;color:#214f91}
+#harbor-game .story-confirm{display:block;width:100%;margin-top:12px;padding:8px 12px!important;border-radius:8px!important;background:#285eaa!important;color:white!important;font-weight:750}
+#harbor-game .story-confirm:disabled{opacity:.55;cursor:not-allowed}
+#harbor-game .achievement-progress{margin:4px 0 0;color:#435a77}
+#harbor-game .achievements-body section+section{margin-top:16px}
+#harbor-game .achievements-body h3{margin:0 0 8px;font-size:17px}
+#harbor-game .career-achievements,#harbor-game .shared-achievements{display:grid;gap:7px}
+#harbor-game .career-achievement-group{padding:9px;border:1px solid #d5dbe3;border-radius:8px;background:#fffdf8}
+#harbor-game .career-achievement-group.active{border-color:#9bb9df;background:#f2f7ff}
+#harbor-game .career-achievement-group h4{margin:0 0 7px;font-size:15px}
+#harbor-game .achievement-list{display:grid;gap:7px}
+#harbor-game .achievement-card{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:9px;padding:9px;border:1px solid #d4d9df;border-radius:8px;background:#f8f6f0}
+#harbor-game .achievement-card.earned{border-color:#9bb9df;background:#edf4ff}
+#harbor-game .achievement-card.earned .achievement-badge{background:#ffdf8c;color:#694313}
+#harbor-game .achievement-badge{display:grid;place-items:center;width:38px;height:38px;border:1px solid #b6c1cf;border-radius:8px;background:#e9ebee;color:#66758a}
+#harbor-game .achievement-badge svg{width:24px;height:24px}
+#harbor-game .achievement-card strong{display:block}
+#harbor-game .achievement-card p{margin:2px 0 0;color:#455b76;font-size:14px;line-height:1.45}
+#harbor-game .title-equipment{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;margin-top:16px;font-weight:750;color:#234678}
+#harbor-game .title-select{min-width:0;width:100%;min-height:44px;padding:7px;border:1px solid #b8c6da;border-radius:8px;background:#fff;color:var(--ink);font:inherit;text-overflow:ellipsis}
+#harbor-game .achievement-status{min-height:1.5em;margin:6px 0 0;color:#315694}
+#harbor-game .achievement-toast{position:fixed;z-index:100;left:50%;bottom:18px;transform:translateX(-50%);max-width:calc(100vw - 28px);margin:0;padding:11px 16px;border:1px solid #8eacd4;border-radius:9px;background:#fff7df;color:#193e70;box-shadow:0 5px 20px #142b4940;font-weight:750;text-align:center;pointer-events:none}
+#harbor-game .portfolio-status{min-height:1.5em;margin:4px 16px;color:#315694}
+#harbor-game .portfolio-save[disabled]{opacity:.65;cursor:progress}
+#harbor-game .portfolio-name{display:grid;gap:4px;margin:10px 0;color:#234678;font-weight:750}
+#harbor-game .portfolio-name input{min-height:44px;padding:7px 10px;border:1px solid #b8c6da;border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+#harbor-game .portfolio-growth{margin-top:12px;padding:12px;border:1px solid #d4d9df;border-radius:9px;background:#fffdf8}
+#harbor-game .portfolio-badges{display:flex;flex-wrap:wrap;gap:6px}
+#harbor-game .portfolio-badges span{padding:4px 8px;border:1px solid #d4bb79;border-radius:6px;background:#fff0c4;color:#68430e;font-weight:700}
+#harbor-game .portfolio-bar .portfolio-save{color:white;background:#285eaa;border-color:#285eaa}
+#harbor-game :is(.story-choice,.achievements-open,.cert-set,.reflection-save,.story-dialog-close,.achievements-close,.portfolio-save):hover{background:#e5efff}
+#harbor-game .portfolio-bar .portfolio-save:hover{background:#1d4f93}
+#harbor-game :is(.story-choice,.achievements-open,.cert-set,.reflection-save,.story-dialog-close,.achievements-close,.portfolio-save,.story-confirm):focus-visible{outline:3px solid #244e91;outline-offset:2px}
+@media(max-width:560px){
+ #harbor-game .story-dialog-head,#harbor-game .achievements-head{padding:10px 12px}
+ #harbor-game .story-dialog-body,#harbor-game .achievements-body{padding:12px}
+ #harbor-game .competency-row{grid-template-columns:minmax(90px,120px) minmax(55px,1fr) 38px;gap:6px;font-size:14px}
+ #harbor-game .portfolio-bar{flex-wrap:wrap}
+ #harbor-game .portfolio-bar h2{flex:1 1 100%}
+ #harbor-game .portfolio-save{margin-left:auto}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes harbor-competency{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ #harbor-game .competency-fill{animation:harbor-competency .45s ease}
 }

@@ -279,7 +279,7 @@ function draw(i,stage,look,group=q('#harbor-pixels'),part=''){
 }
 const {jobs,addArt,draw,svgNS,hairColors,skinColors}=resources(el);
 
-function drawWorld(canvas,stage,thumb=false,step=0){
+function drawWorld(canvas,stage,thumb=false,step=0,harborLevel=1){
  const ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
  ctx.clearRect(0,0,W,H);
  const dark='#102445',navy='#233f6b',blue='#3974b6',sky='#92c6f3',milk='#fff2cc',gold='#ffbe50',red='#e15c49',light='#fff5a7',copper='#bc663a',cream='#fffbea';
@@ -435,6 +435,26 @@ function drawWorld(canvas,stage,thumb=false,step=0){
   r(x+8,y+13,14,5,navy);r(x,y+8,9,3,navy);r(x+23,y+19,9,4,navy);
  }
  r(31,90,45,3,'#112544');r(38,89,30,2,navy);
+ if(harborLevel>=2){
+  for(const x of [8,164]){
+   r(x,78,10,7,dark);r(x+1,79,8,4,copper);r(x+2,77,2,2,red);r(x+5,75,2,4,light);r(x+7,77,2,2,'#6fb579');
+  }
+  r(158,58,16,11,dark);r(160,60,12,7,'#f4dfae');r(162,61,8,4,blue);r(161,68,2,8,navy);r(170,68,2,8,navy);
+ }
+ if(harborLevel>=3){
+  r(6,61,21,3,dark);r(8,58,17,3,red);r(10,58,3,3,gold);r(16,58,3,3,milk);r(22,58,3,3,blue);
+  r(8,64,17,9,dark);r(10,66,13,5,'#c88348');r(13,65,2,7,navy);r(20,65,2,7,navy);
+  r(13,54,1,4,dark);r(12,53,3,2,cream);
+ }
+ if(harborLevel>=4){
+  r(4,17,54,1,navy);r(8,18,1,9,gold);r(25,18,1,9,gold);r(42,18,1,9,gold);r(58,18,1,9,gold);
+  r(9,19,7,5,red);r(26,19,7,5,blue);r(43,19,7,5,'#d58b39');r(59,19,7,5,milk);
+  glint(20,35,3,gold);glint(153,35,3,light);
+ }
+ if(harborLevel>=5){
+  spark(18,44,10,gold);spark(164,43,9,'#ff9874');
+  glint(89,18,4,cream);glint(111,38,3,light);
+ }
  if(stage===4){
   for(const [x,y,d] of [[12,74,3],[75,66,2],[81,89,2],[28,38,2],[67,24,2],[43,17,2],[11,55,2],[91,45,3]])glint(x,y,d,light);
   for(let i=0;i<16;i++){const x=2+rand(100),y=rand(19)+91;r(x,y,2,1,[gold,milk,red,sky][rand(4)])}
@@ -611,6 +631,175 @@ const entries=[
   ]
  ]
 ];
+const competencyTypes=[
+ {id:'creativity',name:'창의력',description:'새로운 아이디어를 생각하고 표현하는 능력',message:'새로운 아이디어로 세상을 바꾸는 힘이 있어요!'},
+ {id:'problemSolving',name:'문제 해결력',description:'문제의 원인을 분석하고 해결책을 찾는 능력',message:'복잡한 상황에서도 해결책을 찾아가는 능력이 돋보여요!'},
+ {id:'communication',name:'의사소통 능력',description:'생각을 전달하고 다른 사람을 이해하는 능력',message:'사람들의 마음을 이해하고 생각을 전달하는 힘이 있어요!'},
+ {id:'teamwork',name:'협동심',description:'다른 사람과 함께 목표를 달성하는 능력',message:'함께할 때 더 큰 성장을 만들어 내는 사람이에요!'},
+ {id:'challenge',name:'도전 정신',description:'새로운 일에 도전하고 어려움을 극복하는 능력',message:'새로운 가능성을 향해 나아가는 용기가 돋보여요!'}
+];
+const competencyAssignments=[
+ ['challenge','problemSolving','communication','challenge','problemSolving','teamwork','creativity','communication','problemSolving','problemSolving','teamwork','challenge'],
+ ['challenge','problemSolving','teamwork','challenge','problemSolving','communication','creativity','communication','problemSolving','problemSolving','teamwork','challenge'],
+ ['creativity','problemSolving','communication','challenge','problemSolving','teamwork','creativity','communication','problemSolving','creativity','teamwork','challenge'],
+ ['challenge','problemSolving','communication','challenge','problemSolving','teamwork','creativity','communication','problemSolving','problemSolving','teamwork','challenge'],
+ ['challenge','problemSolving','communication','challenge','problemSolving','teamwork','creativity','communication','problemSolving','problemSolving','teamwork','challenge'],
+ ['problemSolving','problemSolving','communication','challenge','problemSolving','teamwork','creativity','communication','problemSolving','problemSolving','teamwork','challenge'],
+ ['creativity','problemSolving','communication','challenge','problemSolving','teamwork','creativity','communication','problemSolving','creativity','teamwork','challenge'],
+ ['challenge','problemSolving','communication','challenge','problemSolving','teamwork','creativity','communication','problemSolving','problemSolving','teamwork','challenge']
+];
+const storyScenes=[
+ [
+  {index:2,situation:'축제 전광판이 출항 알림을 두 번씩 보내고 있어요. 출항 시간을 기다리는 사람들을 어떻게 도울까요?',choices:[
+   ['알림이 필요한 시각을 다시 설계한다','creativity','새 알림표가 완성되자 출항 시각이 한눈에 들어와요.','선장이 “이제 헷갈리지 않겠어요!”라며 고마워해요.'],
+   ['시계와 알림 기록을 대조해 원인을 찾는다','problemSolving','중복된 예약을 찾아 하나만 남기자 알림이 정확해져요.','기관사가 “문제의 원인을 찾아 줘서 다행이에요.”라고 말해요.'],
+   ['선원들과 역할을 나눠 승객에게 안내한다','communication','안내를 들은 승객들이 차례로 출항 준비를 마쳐요.','안내원들이 “함께 설명하니 모두 안심했어요.”라고 답해요.']
+  ]},
+  {index:5,situation:'부두의 승객이 한꺼번에 몰려 안내가 늦어지고 있어요. 어떤 해결 방법을 제안할까요?',choices:[
+   ['대기 현황을 보여 주는 간단한 안내 화면을 만든다','creativity','대기 화면 덕분에 승객들이 덜 붐비는 곳을 찾아가요.','승객이 “기다릴 곳을 스스로 고를 수 있네요!”라고 웃어요.'],
+   ['시간대별 인원과 안내 인력을 비교한다','problemSolving','가장 붐비는 시간에 지원 인력을 배치해 대기 줄이 줄어요.','부두장이 “숫자를 살펴본 덕분에 제때 도왔어요.”라고 말해요.'],
+   ['안내원과 승객의 의견을 모아 동선을 조정한다','teamwork','현장 의견을 반영한 동선으로 이동이 한결 편해져요.','안내원들이 “같이 정한 길이라 모두 잘 따라와요.”라고 해요.']
+  ]},
+  {index:8,situation:'휴대폰 화면에서 등대 지도가 잘 보이지 않는다는 의견이 들어왔어요. 무엇부터 해 볼까요?',choices:[
+   ['작은 화면에 맞는 접이식 지도를 구상한다','creativity','새 지도는 좁은 화면에서도 필요한 길을 펼쳐 보여 줘요.','관광객이 “휴대폰으로도 길을 쉽게 찾았어요!”라고 말해요.'],
+   ['여러 기기에서 잘리는 위치를 재현해 확인한다','challenge','화면 크기별로 문제를 찾아 고치자 지도가 모두에게 맞아요.','개발 동료가 “끝까지 확인해 줘서 고마워요.”라고 해요.'],
+   ['방문객에게 어려웠던 지점을 물어 안내를 다듬는다','communication','방문객의 말에 맞춰 길 이름과 버튼을 고쳤어요.','방문객이 “제가 찾던 곳이 바로 보이네요.”라고 답해요.']
+  ]}
+ ],
+ [
+  {index:2,situation:'수정한 게임에서 폭죽이 여전히 두 번 터진다는 제보가 왔어요. 다음 시험은 어떻게 할까요?',choices:[
+   ['같은 조건을 다시 만들고 동료와 결과를 기록한다','teamwork','함께 반복 시험을 하며 두 번째 발사가 사라진 걸 확인했어요.','개발자가 “재현 기록 덕분에 수정할 수 있었어요.”라고 해요.'],
+   ['버튼을 빠르게 여러 번 누르며 경계 상황을 확인한다','challenge','연속 입력에서도 폭죽이 한 번만 터져 축제가 안전해졌어요.','테스터가 “끝까지 시험해 보길 잘했어요.”라고 말해요.'],
+   ['새로운 시험 순서표로 놓친 경우를 찾아본다','creativity','새 시험 순서표가 예상하지 못한 입력 조합을 찾아냈어요.','팀장이 “좋은 시험 아이디어예요!”라며 칭찬해요.']
+  ]},
+  {index:5,situation:'시험 참가자마다 다른 조작 습관이 있어요. 게임의 불편한 점을 어떻게 모을까요?',choices:[
+   ['참가자와 직접 대화하며 막힌 순간을 듣는다','communication','참가자들의 설명으로 가장 헷갈리는 조작을 알아냈어요.','참가자가 “제 의견을 들어 줘서 고마워요.”라고 해요.'],
+   ['서로 다른 기기와 조작법으로 함께 시험한다','teamwork','여러 사람이 나눠 시험해 기기별 문제를 함께 발견했어요.','팀원이 “역할을 나누니 더 많이 살폈어요.”라고 해요.'],
+   ['익숙하지 않은 조작법도 직접 시도해 본다','challenge','낯선 조작을 끝까지 시험해 숨은 불편을 찾아냈어요.','기획자가 “새로운 방식까지 확인해 줬군요.”라고 말해요.']
+  ]},
+  {index:8,situation:'새 업데이트를 기다리는 플레이어가 많지만 아직 확인하지 않은 오류가 있어요. 어떻게 할까요?',choices:[
+   ['남은 오류를 재현하고 우선순위를 정해 공유한다','problemSolving','중요한 오류부터 정리해 안전하게 고칠 수 있게 됐어요.','개발자가 “정확한 우선순위 덕분에 집중할 수 있어요.”라고 해요.'],
+   ['팀과 역할을 나눠 핵심 기능을 빠르게 확인한다','teamwork','팀이 나눠 확인한 덕분에 업데이트를 믿고 공개할 수 있어요.','동료들이 “함께 확인해서 든든했어요.”라고 답해요.'],
+   ['평소와 다른 입력으로 마지막 점검을 이어 간다','challenge','예상 밖의 입력에서도 게임이 안정적으로 작동해요.','플레이어가 “마음 놓고 새 게임을 즐길 수 있겠어요.”라고 해요.']
+  ]}
+ ],
+ [
+  {index:2,situation:'관광객들이 축제 길을 찾지 못해 안내판 앞에 모였어요. 어떤 디자인으로 안내할까요?',choices:[
+   ['누구나 이해하기 쉬운 그림 안내를 만든다','creativity','새 그림 안내를 따라 관광객들이 축제장에 도착했어요.','아이들이 “그림만 봐도 길을 찾았어요!”라고 해요.'],
+   ['관광객에게 필요한 정보를 물어 순서를 정한다','communication','관광객의 의견을 반영해 안내 순서를 다듬었어요.','방문객이 “찾던 정보가 먼저 나와 편해요.”라고 말해요.'],
+   ['동료 디자이너와 색과 문구를 함께 점검한다','teamwork','서로의 아이디어를 모아 더 또렷한 안내판을 완성했어요.','동료가 “함께 보니 놓친 부분을 찾았어요.”라고 해요.']
+  ]},
+  {index:5,situation:'배에서 내린 승객들이 서로 다른 방향으로 걸어가고 있어요. 어디를 먼저 살펴볼까요?',choices:[
+   ['사람들이 멈춰 서는 지점을 관찰한다','problemSolving','갈림길의 표지가 헷갈린다는 원인을 찾아 개선했어요.','안내원이 “문제가 생기는 지점을 잘 찾아냈네요.”라고 해요.'],
+   ['길 찾기 그림을 새롭게 구성해 시험한다','creativity','새 그림 지도가 길을 처음 보는 사람에게도 잘 통했어요.','승객이 “한 번에 이해돼서 좋았어요.”라고 말해요.'],
+   ['현장 안내원과 함께 실제 이동 경로를 확인한다','teamwork','현장을 함께 걸으며 표지 위치를 알맞게 바꿨어요.','안내원이 “같이 확인하니 답이 보였어요.”라고 해요.']
+  ]},
+  {index:8,situation:'밤에 항구를 찾는 사람도 지도를 쉽게 읽을 수 있도록 바꾸려 해요. 어떤 방법이 좋을까요?',choices:[
+   ['밝기와 글자 크기를 달리한 시안을 만들어 본다','challenge','여러 시안을 시험해 밤에도 잘 읽히는 화면을 골랐어요.','관광객이 “늦은 시간에도 길을 찾았어요.”라고 해요.'],
+   ['색뿐 아니라 기호와 글자로 길을 구분한다','problemSolving','색을 구별하기 어려워도 목적지를 알아볼 수 있게 됐어요.','동료가 “누구나 쓸 수 있는 안내가 되었어요.”라고 말해요.'],
+   ['방문객에게 화면을 보여 주고 의견을 듣는다','communication','방문객의 반응을 반영해 지도를 더 편하게 만들었어요.','방문객이 “제 의견이 화면에 반영됐네요!”라고 해요.']
+  ]}
+ ],
+ [
+  {index:2,situation:'축제 안내 페이지에서 날짜를 찾기 어렵다는 연락이 왔어요. 화면을 어떻게 개선할까요?',choices:[
+   ['날짜가 먼저 보이는 새 화면 구성을 제안한다','creativity','새 화면에서 축제 날짜가 첫눈에 들어와요.','방문객이 “찾던 날짜가 바로 보여요.”라고 답해요.'],
+   ['작은 화면과 키보드 조작을 함께 점검한다','problemSolving','화면과 입력 흐름을 고쳐 누구나 안내를 확인할 수 있어요.','동료가 “두 문제를 한 번에 해결했네요.”라고 해요.'],
+   ['안내 담당자와 실제 문의 내용을 검토한다','communication','자주 묻는 정보를 앞에 배치해 문의가 줄었어요.','안내 담당자가 “방문객 목소리를 잘 반영했어요.”라고 해요.']
+  ]},
+  {index:5,situation:'축제 길 안내를 처음 방문한 사람도 따라갈 수 있게 바꾸려 해요. 어떻게 확인할까요?',choices:[
+   ['방문객과 함께 버튼 문구를 읽어 본다','teamwork','함께 확인한 쉬운 문구 덕분에 방문객이 길을 찾았어요.','방문객이 “이름만 보고도 눌러야 할 곳을 알겠어요.”라고 해요.'],
+   ['낯선 기기와 키보드로 안내 흐름을 시험한다','challenge','다양한 환경에서 안내가 끝까지 작동하는 걸 확인했어요.','동료가 “꼼꼼한 시험 덕분에 안심돼요.”라고 말해요.'],
+   ['한눈에 이해되는 아이콘과 설명을 조합한다','creativity','아이콘과 짧은 설명이 어울려 길 안내가 쉬워졌어요.','아이들이 “표시를 따라가니 축제에 도착했어요!”라고 해요.']
+  ]},
+  {index:8,situation:'항구 지도를 키보드로 사용하는 방문객이 버튼을 찾기 어렵대요. 무엇을 바꿀까요?',choices:[
+   ['키보드 사용자와 함께 이동 순서를 살펴본다','communication','사용자의 설명을 듣고 버튼 순서를 알맞게 정리했어요.','방문객이 “이제 원하는 버튼을 찾기 쉬워요.”라고 해요.'],
+   ['기본 버튼과 포커스 표시를 추가해 다시 시험한다','problemSolving','키보드로 선택할 곳이 또렷해져 지도를 끝까지 사용할 수 있어요.','개발자가 “원인을 정확히 짚어 줬어요.”라고 해요.'],
+   ['새로운 키보드 조작 흐름을 만들어 실험한다','creativity','새 흐름이 길 찾기를 빠르고 명확하게 만들었어요.','팀장이 “좋은 개선 방향을 발견했어요.”라고 해요.']
+  ]}
+ ],
+ [
+  {index:2,situation:'축제 참가자 명단이 안내 화면에 그대로 보여요. 정보를 안전하게 다루려면 어떻게 할까요?',choices:[
+   ['공개에 꼭 필요한 정보만 남긴다','problemSolving','필요한 안내만 남겨 개인 정보 노출을 막았어요.','주민이 “안심하고 축제 안내를 볼 수 있겠어요.”라고 해요.'],
+   ['운영팀과 공개 범위를 함께 확인한다','teamwork','운영팀이 함께 검토해 안전한 공개 기준을 정했어요.','운영자가 “같이 확인해 줘서 든든해요.”라고 답해요.'],
+   ['참가자에게 어떤 정보가 필요한지 설명한다','communication','참가자들이 공개 범위를 이해하고 안심했어요.','참가자가 “왜 필요한지 알게 되어 안심돼요.”라고 해요.']
+  ]},
+  {index:5,situation:'임시 지원 인력이 축제가 끝난 뒤에도 안내 자료를 열 수 있어요. 어떻게 조치할까요?',choices:[
+   ['임시 권한이 끝나는 시점을 정해 적용한다','problemSolving','작업이 끝나자 임시 권한이 만료되어 자료가 안전해졌어요.','관리자가 “필요한 기간만 열어 둬서 좋아요.”라고 해요.'],
+   ['지원팀과 권한을 함께 점검하고 만료를 확인한다','teamwork','팀이 역할을 나눠 남은 권한을 모두 확인했어요.','동료가 “함께 확인해 빠뜨리지 않았어요.”라고 말해요.'],
+   ['당사자에게 권한 변경 이유를 안내한다','communication','지원 인력이 변경 내용을 알고 안전하게 업무를 마쳤어요.','지원자가 “미리 설명해 줘서 고마워요.”라고 해요.']
+  ]},
+  {index:8,situation:'축제 화면에서 개인정보가 보일 수 있다는 제보가 왔어요. 공개 전에 무엇을 할까요?',choices:[
+   ['화면과 기록을 다시 살펴 민감한 항목을 찾는다','challenge','공개 직전 점검으로 숨은 연락처까지 찾아냈어요.','주민이 “세심하게 확인해 줘서 안전해요.”라고 해요.'],
+   ['동료와 공개용 화면을 함께 검토한다','teamwork','두 번의 검토로 공개 가능한 별명만 남겼어요.','동료가 “함께 확인하니 놓치는 게 없네요.”라고 해요.'],
+   ['화면에 어떤 정보가 보이는지 운영팀에 설명한다','communication','운영팀이 공개 범위를 이해하고 안전한 화면을 골랐어요.','운영자가 “명확히 알려 줘서 바로 조치했어요.”라고 해요.']
+  ]}
+ ],
+ [
+  {index:2,situation:'배가 늦어지는 일이 잦아졌어요. 어떤 자료를 모아 원인을 알아볼까요?',choices:[
+   ['시간대와 항로별 지연 기록을 비교한다','problemSolving','지연이 몰리는 시간대를 찾아 안내원을 미리 배치했어요.','선장이 “자료가 대응할 시간을 만들어 줬어요.”라고 해요.'],
+   ['승객과 선원에게 불편한 순간을 물어본다','communication','현장의 의견으로 통계에 담기지 않던 원인을 찾았어요.','선원이 “우리 이야기를 들어 줘서 고마워요.”라고 해요.'],
+   ['다른 항구와 기록 기준을 맞춰 함께 살펴본다','teamwork','기준을 맞춘 자료로 항로별 차이를 정확히 확인했어요.','분석 동료가 “함께 맞춘 기준이 큰 도움이 됐어요.”라고 해요.']
+  ]},
+  {index:5,situation:'안내 인력을 더 배치할 부두를 골라야 해요. 어떤 기준으로 판단할까요?',choices:[
+   ['승객 수와 대기 시간을 함께 계산한다','problemSolving','대기 시간이 긴 부두에 인력을 보내 혼잡을 줄였어요.','부두장이 “필요한 곳을 제대로 찾아 줬네요.”라고 해요.'],
+   ['현장 안내원과 수치가 다른 이유를 확인한다','teamwork','숫자와 현장 경험을 함께 살펴 더 알맞게 배치했어요.','안내원이 “우리 경험도 반영해 줘서 고마워요.”라고 해요.'],
+   ['승객에게 기다린 시간과 불편을 물어본다','communication','승객의 목소리가 지원이 필요한 부두를 알려 줬어요.','승객이 “상황을 물어봐 줘서 안심했어요.”라고 답해요.']
+  ]},
+  {index:8,situation:'방문객 수가 평소와 크게 달라졌어요. 숫자를 발표하기 전에 어떻게 확인할까요?',choices:[
+   ['중복 기록과 집계 기준을 다시 확인한다','problemSolving','중복을 바로잡아 정확한 방문객 수를 공유했어요.','운영자가 “믿을 수 있는 숫자를 얻었어요.”라고 해요.'],
+   ['기록 담당자들과 누락된 상황을 함께 대조한다','teamwork','담당자들이 각 기록을 대조해 누락을 찾았어요.','동료가 “함께 검토하니 안심하고 발표할 수 있어요.”라고 해요.'],
+   ['결과와 한계를 이해하기 쉽게 설명한다','communication','숫자가 뜻하는 바를 주민들이 쉽게 이해했어요.','주민이 “자료를 어떻게 읽어야 할지 알겠어요.”라고 답해요.']
+  ]}
+ ],
+ [
+  {index:2,situation:'관광객이 “마지막 배는 언제 떠나요?”라고 물었는데 안내 로봇이 축제 장소를 알려 줬어요. 어떻게 고칠까요?',choices:[
+   ['비슷한 질문 표현을 모아 학습 자료를 보완한다','creativity','새로운 표현을 익힌 로봇이 출항 시간을 정확히 알려 줘요.','관광객이 “이번엔 원하는 답을 들었어요.”라고 해요.'],
+   ['질문과 답변의 연결을 하나씩 점검한다','problemSolving','잘못 연결된 예시를 고쳐 로봇의 안내가 정확해졌어요.','운영자가 “원인을 찾아 바로잡아 줬네요.”라고 말해요.'],
+   ['안내 담당자와 실제 질문 사례를 함께 모은다','teamwork','담당자들이 모은 사례로 로봇이 자주 쓰는 말을 배웠어요.','동료가 “현장 경험을 모으니 더 잘 가르칠 수 있어요.”라고 해요.']
+  ]},
+  {index:5,situation:'로봇이 특정 표현을 잘 알아듣지 못한다는 의견이 들어왔어요. 어떤 자료를 더 살펴볼까요?',choices:[
+   ['다양한 말투와 상황을 담은 새 예시를 만든다','creativity','여러 표현을 배운 로봇이 더 많은 관광객을 도와요.','방문객이 “제 말투도 알아들었어요!”라고 기뻐해요.'],
+   ['누구의 질문이 자주 누락되는지 자료를 비교한다','problemSolving','놓치던 유형을 찾아 학습 예시에 골고루 반영했어요.','동료가 “편향을 확인해 줘서 고마워요.”라고 말해요.'],
+   ['안내 담당자와 어려웠던 질문을 함께 기록한다','communication','현장 담당자의 설명으로 질문의 뜻을 더 잘 담았어요.','안내원이 “실제 대화를 반영해 줘서 좋아요.”라고 해요.']
+  ]},
+  {index:8,situation:'로봇이 확신이 낮은 질문에도 답하려 해요. 관광객이 잘못 안내받지 않도록 무엇을 할까요?',choices:[
+   ['확신이 낮으면 직원에게 연결하도록 설계한다','problemSolving','모르는 질문은 직원에게 연결되어 잘못된 안내가 줄었어요.','관광객이 “필요한 도움을 제대로 받았어요.”라고 해요.'],
+   ['새로운 질문 유형을 추가해 다시 시험한다','challenge','낯선 질문까지 시험해 안내가 부족한 곳을 보완했어요.','개발자가 “계속 확인해 줘서 더 믿을 수 있어요.”라고 해요.'],
+   ['직원들과 로봇이 답할 수 있는 범위를 정한다','teamwork','직원과 로봇의 역할을 나눠 안내가 더 정확해졌어요.','안내팀이 “서로 맡을 일을 정하니 편해졌어요.”라고 해요.']
+  ]}
+ ],
+ [
+  {index:2,situation:'축제 시작 직전 접속자가 늘어 안내 화면이 느려져요. 어떤 준비를 할까요?',choices:[
+   ['접속량을 살펴 필요한 서버를 미리 늘린다','problemSolving','접속량에 맞춰 서버를 준비해 화면이 계속 열려 있어요.','운영자가 “혼잡 전에 준비해 줘서 든든해요.”라고 해요.'],
+   ['예비 서버 전환을 실제로 점검한다','challenge','예비 경로까지 확인해 갑작스러운 장애에도 대비했어요.','동료가 “미리 시험해 보길 잘했어요.”라고 말해요.'],
+   ['안내팀과 장애 때 역할을 나누어 정한다','teamwork','누가 무엇을 할지 정해 장애 상황에 빠르게 대응했어요.','안내팀이 “역할이 분명해 안심돼요.”라고 해요.']
+  ]},
+  {index:5,situation:'예비 통신망으로 바꾸는 동안 일부 선원이 상황을 몰라요. 어떻게 협력할까요?',choices:[
+   ['전환 상태를 누구나 볼 수 있게 알린다','communication','상태 안내 덕분에 선원들이 같은 정보를 확인해요.','선원이 “이제 상황을 알고 움직일 수 있어요.”라고 해요.'],
+   ['서버와 통신 상태를 하나씩 비교해 전환한다','problemSolving','점검 순서에 따라 안전하게 예비 통신망으로 옮겼어요.','기술자가 “차근차근 확인해 줘서 고마워요.”라고 해요.'],
+   ['팀원과 역할을 나눠 신호가 돌아왔는지 확인한다','teamwork','각자 맡은 장비를 점검해 모든 배에 신호가 닿았어요.','팀원이 “함께 확인해서 빠르게 복구했어요.”라고 말해요.']
+  ]},
+  {index:8,situation:'자동 배포 뒤 안내 페이지가 열리지 않는다는 소식이 왔어요. 무엇부터 할까요?',choices:[
+   ['최근 변경과 배포 상태를 살펴 원인을 찾는다','problemSolving','문제가 생긴 변경을 찾아 페이지를 안전하게 복구했어요.','개발자가 “차분히 원인을 확인해 줘서 다행이에요.”라고 해요.'],
+   ['점검 절차를 보완하고 다시 배포해 확인한다','challenge','수정 후 끝까지 검증해 안내 페이지가 다시 열려요.','운영자가 “다시 확인해 줘서 믿고 안내할 수 있어요.”라고 말해요.'],
+   ['개발팀과 운영팀에 상태와 조치를 공유한다','communication','두 팀이 같은 상황을 알고 방문객에게 안내했어요.','동료가 “빠르게 알려 줘서 함께 대응했어요.”라고 해요.']
+  ]}
+ ]
+];
+const careerAchievements=[
+ {id:'first',title:'새내기 모험가',name:'첫걸음',condition:'이 직업의 퀘스트 1개 완료',threshold:1},
+ {id:'steady',title:'성실한 도전자',name:'꾸준한 노력',condition:'이 직업의 퀘스트 3개 완료',threshold:3},
+ {id:'halfway',title:'숙련된 모험가',name:'절반의 여정',condition:'이 직업의 퀘스트 6개 완료',threshold:6},
+ {id:'dream',title:'꿈을 좇는 자',name:'꿈을 향하여',condition:'이 직업의 퀘스트 9개 완료',threshold:9},
+ {id:'master',title:'직업 마스터',name:'끝까지 해내는 힘',condition:'이 직업의 퀘스트 12개 완료',threshold:12}
+];
+const sharedAchievements=[
+ {id:'planner',title:'미래 설계자',name:'나만의 미래 설계',condition:'목표 자격증을 설정'},
+ {id:'style',title:'별빛 패셔니스타',name:'나만의 스타일',condition:'옷장에서 꾸미기 아이템을 장착'},
+ {id:'story',title:'운명의 개척자',name:'선택의 순간',condition:'선택형 이야기의 첫 결과를 저장'},
+ {id:'reflection',title:'성장 기록가',name:'성장의 기록',condition:'성장 기록을 작성하고 저장'},
+ {id:'hero',title:'별빛의 주인공',name:'별빛 항구의 영웅',condition:'어느 직업이든 레벨 5 달성'}
+];
 const towns=['등대 언덕','안개 부두','구름 열차역','별빛 천문대','항구 축제'];
 const names=['등대의 빛을 되찾아라','안개 속 마지막 배를 찾아라','천문대행 막차를 출발시켜라','끊어진 별자리를 이어라','별빛이 항구로 돌아왔어요'];
 const plots=[
@@ -672,28 +861,101 @@ function drawPier(){
 }
 const STORAGE_KEY='starlight-harbor:v3',LEGACY_KEY='starlight-harbor:v2';
 const choiceBox=$('.answers'),change=$('.career'),bag=$('#harbor-jobs'),art=$('.vista');
-let state={job:7,scores:jobs.map(()=>0),success:false,log:false};
-let preview=null,mistake=-1;
-function saveGame(){
- try{
-  window.localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
-  $('.save-warning').hidden=true;
- }catch{$('.save-warning').hidden=false}
+const emptyAchievements=()=>({careers:jobs.map(()=>[]),shared:[]});
+function freshState(){
+ return {
+  job:7,scores:jobs.map(()=>0),success:false,log:false,
+  storyChoices:jobs.map(()=>Array(12).fill(null)),pendingStory:null,
+  achievements:emptyAchievements(),equippedTitle:'',
+  targetCerts:jobs.map(()=>null),reflections:jobs.map(()=>''),
+  customized:false,nickname:''
+ };
 }
-function readSaved(key,limit){
+let state=freshState();
+let preview=null,mistake=-1,levelNotice='';
+const reflectionDrafts=new Map(),logKey=STORAGE_KEY+':log';
+const saveWarning=$('.save-warning'),storageError=saveWarning.textContent;
+const conflictMessage='다른 탭에 더 최근 기록이 있어요. 이 탭에서는 저장되지 않으니 작성 중인 글을 복사한 뒤 새로고침해 주세요.';
+let lastSaved=null,saving=0;
+function warnSave(message){
+ saveWarning.textContent=message;saveWarning.hidden=false;
+ return false;
+}
+async function saveGame(){
+ const data=JSON.stringify(state);
+ // 이전 탭의 오래된 기록이 새 진도나 이미 확정된 선택을 덮어쓰지 않게 합니다.
+ function commit(){
+  if(localStorage.getItem(STORAGE_KEY)!==lastSaved)return warnSave(conflictMessage);
+  if(lastSaved!==data)localStorage.setItem(STORAGE_KEY,data);
+  lastSaved=data;saveWarning.hidden=true;
+  return true;
+ }
+ saving++;
+ try{
+  return navigator.locks?await navigator.locks.request(STORAGE_KEY,commit):commit();
+ }catch{return warnSave(storageError)}
+ finally{saving--}
+}
+function readSaved(raw,limit){
  let saved;
- try{saved=JSON.parse(window.localStorage.getItem(key))}catch{return null}
+ try{saved=JSON.parse(raw)}catch{return null}
  if(!saved||!Number.isInteger(saved.job)||!jobs[saved.job]||
     !Array.isArray(saved.scores)||saved.scores.length!==jobs.length||
     !saved.scores.every(n=>Number.isInteger(n)&&n>=0&&n<=limit))return null;
- return {job:saved.job,scores:saved.scores.slice(),success:limit===12&&saved.success===true&&saved.scores[saved.job]>0,log:saved.log===true};
+ const next=freshState();
+ next.job=saved.job;next.scores=saved.scores.slice();
+ next.success=limit===12&&saved.success===true&&saved.scores[saved.job]>0;
+ next.log=saved.log===true;
+ if(limit!==12)return next;
+ if(Array.isArray(saved.storyChoices)&&saved.storyChoices.length===jobs.length){
+  next.storyChoices=jobs.map((_,j)=>Array.from({length:12},(_,n)=>{
+   const choice=saved.storyChoices[j]&&saved.storyChoices[j][n];
+   const isStory=storyScenes[j].some(scene=>scene.index===n);
+   return isStory&&n<next.scores[j]&&Number.isInteger(choice)&&choice>=0&&choice<3?choice:null;
+  }));
+ }
+ const validCareerIds=new Set(careerAchievements.map(item=>item.id));
+ const validSharedIds=new Set(sharedAchievements.map(item=>item.id));
+ if(saved.achievements&&Array.isArray(saved.achievements.careers)){
+  next.achievements.careers=jobs.map((_,j)=>Array.isArray(saved.achievements.careers[j])
+   ?[...new Set(saved.achievements.careers[j].filter(id=>validCareerIds.has(id)))]:[]);
+ }
+ if(saved.achievements&&Array.isArray(saved.achievements.shared)){
+  next.achievements.shared=[...new Set(saved.achievements.shared.filter(id=>validSharedIds.has(id)))];
+ }
+ if(Array.isArray(saved.targetCerts)){
+  next.targetCerts=jobs.map((job,j)=>saved.targetCerts[j]===job.cert?job.cert:null);
+ }
+ if(Array.isArray(saved.reflections)){
+  next.reflections=jobs.map((_,j)=>typeof saved.reflections[j]==='string'?saved.reflections[j].slice(0,300):'');
+ }
+ next.customized=saved.customized===true;
+ next.nickname=typeof saved.nickname==='string'?saved.nickname.slice(0,24):'';
+ const pending=saved.pendingStory;
+ if(pending&&Number.isInteger(pending.job)&&Number.isInteger(pending.index)&&
+    pending.job===next.job&&pending.index===next.scores[next.job]&&
+    storyScenes[pending.job].some(scene=>scene.index===pending.index)&&
+    next.storyChoices[pending.job][pending.index]===null){
+  next.pendingStory={job:pending.job,index:pending.index};
+  next.success=false;
+ }
+ const equipped=saved.equippedTitle;
+ if(typeof equipped==='string'&&(
+  (equipped.startsWith('shared:')&&next.achievements.shared.includes(equipped.slice(7)))||
+  (equipped.startsWith('career:')&&(()=>{
+   const [,rawJob,id]=equipped.split(':'),j=Number(rawJob);
+   return Number.isInteger(j)&&next.achievements.careers[j]&&next.achievements.careers[j].includes(id)
+  })())
+ ))next.equippedTitle=equipped;
+ return next;
 }
 function restore(){
- const current=readSaved(STORAGE_KEY,12);
- if(current){state=current;return true}
- const old=readSaved(LEGACY_KEY,3);
- if(old){state=old;saveGame();return true}
- return false
+ try{
+  lastSaved=localStorage.getItem(STORAGE_KEY);
+  const saved=readSaved(lastSaved,12)||readSaved(localStorage.getItem(LEGACY_KEY),3);
+  if(!saved)return false;
+  state=saved;return true;
+ }catch{return false}
 }
 
 const guide=$('#guide'),help=$('.help-open');
@@ -715,6 +977,202 @@ function icon(n){
  svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('class','icon24');svg.setAttribute('shape-rendering','crispEdges');svg.setAttribute('aria-hidden','true');addArt(svg,n);return svg;
 }
 function make(tag,t){const e=document.createElement(tag);if(t!=null)e.textContent=t;return e}
+function storyFor(j,n){return storyScenes[j].find(scene=>scene.index===n)||null}
+function competencyFor(id){return competencyTypes.find(item=>item.id===id)}
+function competencyScores(j,count){
+ const scores=Object.fromEntries(competencyTypes.map(item=>[item.id,0]));
+ for(let n=0;n<count;n++)scores[competencyAssignments[j][n]]++;
+ for(const scene of storyScenes[j]){
+  const choice=state.storyChoices[j][scene.index];
+  if(scene.index<count&&Number.isInteger(choice))scores[scene.choices[choice][1]]++;
+ }
+ return competencyTypes.map(item=>({
+  ...item,
+  score:scores[item.id],
+  maximum:competencyAssignments[j].filter(id=>id===item.id).length+
+   storyScenes[j].filter(scene=>scene.choices.some(choice=>choice[1]===item.id)).length
+ })).map(item=>({...item,percent:item.maximum?Math.round(item.score/item.maximum*100):0}));
+}
+function competencyReport(j,count){
+ const report=make('section');report.className='competency-report';
+ report.append(make('h3','나의 성장 리포트'));
+ const intro=make('p','퀘스트와 선택으로 활용한 다섯 가지 역량을 확인해 보세요.');intro.className='competency-intro';
+ report.append(intro);
+ const scores=competencyScores(j,count),top=Math.max(...scores.map(item=>item.score));
+ for(const item of scores){
+  const row=make('div');row.className='competency-row';
+  const label=make('span',item.name);label.className='competency-label';
+  const track=make('span');track.className='competency-track';track.setAttribute('role','progressbar');
+  track.setAttribute('aria-label',item.name+' 달성률');track.setAttribute('aria-valuemin','0');
+  track.setAttribute('aria-valuemax','100');track.setAttribute('aria-valuenow',String(item.percent));
+  const fill=make('span');fill.className='competency-fill';fill.style.width=item.percent+'%';track.append(fill);
+  const value=make('span',item.percent+'%');value.className='competency-value';
+  row.append(label,track,value);report.append(row);
+ }
+ const leaders=top?scores.filter(item=>item.score===top):[];
+ const names=leaders.map(item=>item.name).join(' · ');
+ const summary=make('p',top?'가장 많이 활용한 역량 · '+names:'가장 많이 활용한 역량 · 아직 기록이 없습니다.');
+ summary.className='competency-summary';report.append(summary);
+ if(leaders.length){const message=make('p',leaders.map(item=>item.message).join(' '));message.className='competency-intro';report.append(message)}
+ const note=make('p','게임 속 활동과 선택을 바탕으로 작성된 성장 리포트입니다.');note.className='competency-note';
+ report.append(note);
+ return report;
+}
+const achievementQueue=[];
+let achievementTimer=0;
+function notifyAchievement(title){
+ achievementQueue.push(title);
+ if(achievementTimer)return;
+ const showNext=()=>{
+  const toast=$('.achievement-toast'),next=achievementQueue.shift();
+  if(!next){toast.hidden=true;achievementTimer=0;return}
+  toast.textContent='업적 달성 · '+next;toast.hidden=false;
+  achievementTimer=setTimeout(()=>{toast.hidden=true;achievementTimer=setTimeout(showNext,250)},2600);
+ };
+ showNext();
+}
+function unlockCareer(j,id,announce){
+ const earned=state.achievements.careers[j];
+ if(earned.includes(id))return;
+ earned.push(id);
+ if(announce)notifyAchievement(careerAchievements.find(item=>item.id===id).title);
+}
+function unlockShared(id,announce){
+ if(state.achievements.shared.includes(id))return;
+ state.achievements.shared.push(id);
+ if(announce)notifyAchievement(sharedAchievements.find(item=>item.id===id).title);
+}
+function syncAchievements(announce=false){
+ jobs.forEach((_,j)=>careerAchievements.forEach(item=>{
+  if(state.scores[j]>=item.threshold)unlockCareer(j,item.id,announce);
+ }));
+ if(state.targetCerts.some(Boolean))unlockShared('planner',announce);
+ if(state.customized)unlockShared('style',announce);
+ if(state.storyChoices.some(choices=>choices.some(choice=>choice!==null)))unlockShared('story',announce);
+ if(state.reflections.some(text=>text.trim()))unlockShared('reflection',announce);
+ if(state.scores.some(score=>score===12))unlockShared('hero',announce);
+}
+function pixelBadge(earned){
+ const svg=document.createElementNS(svgNS,'svg');
+ svg.setAttribute('viewBox','0 0 20 20');svg.setAttribute('shape-rendering','crispEdges');svg.setAttribute('aria-hidden','true');
+ const path=document.createElementNS(svgNS,'path');
+ path.setAttribute('fill',earned?'currentColor':'#66758a');
+ path.setAttribute('d',earned?'M8 0h4v3h3v3h3v4h-3v4h-3v3H8v-3H5v-3H2V6h3V3h3zm1 4v3H6v3h3v3h2v-3h3V7h-3V4z':'M6 8V5a4 4 0 0 1 8 0v3h2v10H4V8zm2 0h4V5a2 2 0 0 0-4 0zm1 4v3h2v-3z');
+ svg.append(path);return svg;
+}
+function achievementCard(item,earned,scope){
+ const card=make('article');card.className='achievement-card'+(earned?' earned':'');
+ const badge=make('span');badge.className='achievement-badge';badge.append(pixelBadge(earned));
+ const copy=make('div');copy.append(make('strong',(earned?'':'잠김 · ')+item.name));
+ copy.append(make('p',earned?item.title+' · '+scope:item.condition));
+ card.append(badge,copy);return card;
+}
+function equippedTitleName(){
+ const value=state.equippedTitle;
+ if(value.startsWith('shared:')){
+  const item=sharedAchievements.find(award=>award.id===value.slice(7));return item?item.title:'';
+ }
+ if(value.startsWith('career:')){
+  const [,rawJob,id]=value.split(':');
+  const item=careerAchievements.find(award=>award.id===id);
+  return item&&jobs[Number(rawJob)]?item.title:'';
+ }
+ return '';
+}
+function renderAchievements(){
+ const total=jobs.length*careerAchievements.length+sharedAchievements.length;
+ const earnedCount=state.achievements.careers.reduce((sum,earned)=>sum+earned.length,0)+state.achievements.shared.length;
+ $('.achievement-progress').textContent='전체 달성률 · '+earnedCount+' / '+total+' ('+Math.round(earnedCount/total*100)+'%)';
+ const careerGroups=jobs.map((job,jobIndex)=>{
+  const group=document.createElement('section');
+  const active=jobIndex===state.job;
+  group.className='career-achievement-group'+(active?' active':'');
+  group.append(make('h4',job.job+(active?' · 현재':'')));
+  const cards=make('div');cards.className='achievement-list';
+  careerAchievements.forEach(item=>cards.appendChild(achievementCard(item,state.achievements.careers[jobIndex].includes(item.id),job.job)));
+  group.append(cards);return group;
+ });
+ $('.career-achievements').replaceChildren(...careerGroups);
+ $('.shared-achievements').replaceChildren(...sharedAchievements.map(item=>
+  achievementCard(item,state.achievements.shared.includes(item.id),'공통 업적')));
+ const select=$('.title-select'),options=[make('option','칭호 없음')];
+ options[0].value='';
+ state.achievements.careers.forEach((earned,j)=>earned.forEach(id=>{
+  const item=careerAchievements.find(award=>award.id===id);
+  if(item){const option=make('option',item.title+' · '+jobs[j].job);option.value='career:'+j+':'+id;options.push(option)}
+ }));
+ state.achievements.shared.forEach(id=>{
+  const item=sharedAchievements.find(award=>award.id===id);
+  if(item){const option=make('option',item.title+' · 공통');option.value='shared:'+id;options.push(option)}
+ });
+ select.replaceChildren(...options);select.value=state.equippedTitle;
+ write('.achievement-status',select.value?'장착 중 · '+select.selectedOptions[0].textContent:'');
+}
+const achievementsDialog=$('#achievements');
+$('.achievements-open').onclick=()=>{renderAchievements();achievementsDialog.showModal()};
+$('.achievements-close').onclick=()=>achievementsDialog.close();
+achievementsDialog.addEventListener('close',()=>$('.achievements-open').focus({preventScroll:true}));
+$('.title-select').onchange=()=>{
+ const value=$('.title-select').value;
+ state.equippedTitle=value;saveGame();updateGame();
+ if(!value)write('.achievement-status','칭호를 해제했어요.');
+};
+const storyDialog=$('#story-dialog');
+let storySession=null;
+function renderStorySession(){
+ if(!storySession)return;
+ const {job,index,choice,readOnly}=storySession,scene=storyFor(job,index),mission=missionOf(job,index);
+ write('#story-title',mission[0]);write('.story-situation',scene.situation);
+ $('.story-dialog-close').hidden=!storySession.replay;
+ const choices=$('.story-choices');choices.replaceChildren();
+ scene.choices.forEach(([text],i)=>{
+  const button=make('button',text);button.type='button';button.className='story-choice';
+  button.setAttribute('aria-pressed',String(choice===i));button.disabled=readOnly;
+  button.onclick=()=>{storySession.choice=i;renderStorySession()};
+  choices.append(button);
+ });
+ const outcome=$('.story-outcome'),selected=Number.isInteger(choice)?scene.choices[choice]:null;
+ outcome.hidden=!selected;
+ if(selected){
+  write('.story-result',selected[2]);write('.story-npc',selected[3]);
+  write('.story-competency','획득 역량 · '+competencyFor(selected[1]).name+' +1');
+ }
+ const confirm=$('.story-confirm');
+ confirm.disabled=!selected;confirm.textContent=readOnly?'닫기':storySession.replay?'이 결과를 성장 기록에 저장':'이 선택으로 이야기를 마치기';
+}
+function openStorySession(job,index,replay=false){
+ const savedChoice=state.storyChoices[job][index];
+ storySession={job,index,replay,choice:Number.isInteger(savedChoice)?savedChoice:null,readOnly:Number.isInteger(savedChoice)};
+ renderStorySession();
+ if(!storyDialog.open)storyDialog.showModal();
+}
+function startStoryReplay(job,index){openStorySession(job,index,true)}
+$('.story-dialog-close').onclick=()=>storyDialog.close();
+storyDialog.addEventListener('cancel',event=>{
+ if(storySession&&!storySession.replay)event.preventDefault();
+});
+storyDialog.addEventListener('close',()=>{
+ storySession=null;
+});
+$('.story-confirm').onclick=()=>{
+ if(!storySession)return;
+ const {job,index,replay,readOnly,choice}=storySession;
+ if(readOnly){storyDialog.close();return}
+ if(!Number.isInteger(choice))return;
+ if(state.storyChoices[job][index]===null){
+  state.storyChoices[job][index]=choice;
+  if(!replay&&state.pendingStory&&state.pendingStory.job===job&&state.pendingStory.index===index){
+   state.pendingStory=null;completeMission(job);
+  }
+  syncAchievements(true);saveGame();
+ }
+ storyDialog.close();
+ if(!replay){updateGame();$('.advance').focus({preventScroll:true})}
+ else if($('.log').open)renderLog(state.job,state.scores[state.job]);
+};
+$('.story-resume').onclick=()=>{
+ if(state.pendingStory)openStorySession(state.pendingStory.job,state.pendingStory.index);
+};
 const LOOK_KEY='starlight-harbor:look:v1';
 const baseLook={suit:0,hat:0,cut:0,hair:0,skin:1};
 const categories=[
@@ -797,6 +1255,7 @@ $('.shuffle-look').onclick=()=>{
 function finishLook(apply){
  if(apply||creating){
   look=apply?draft:baseLook;
+  if(apply){state.customized=true;syncAchievements(true)}
   try{
    localStorage.setItem(LOOK_KEY,JSON.stringify(look));
    $('.look-warning').hidden=true;
@@ -807,6 +1266,7 @@ function finishLook(apply){
   }else{
    draw(state.job,preview??(levelOf(state.scores[state.job])-1),look);
    describeHero();
+   saveGame();renderAchievements();
   }
  }
  atelier.close();
@@ -828,7 +1288,7 @@ function toggleBag(isOpen,back=false){
 const gearButtons=jobs.map((j,n)=>{
  const b=make('button'),names=make('div');b.type='button';names.append(make('strong',gearLabel(j)),make('small',j.job));
  b.append(icon(n),names);$('.equipment').append(b);
- b.onclick=()=>{state.job=n;state.success=false;preview=null;state.log=false;mistake=-1;toggleBag(false,true);updateGame();saveGame()};
+ b.onclick=()=>{state.job=n;state.success=false;preview=null;state.log=false;mistake=-1;levelNotice='';toggleBag(false,true);updateGame();saveGame()};
  return b;
 });
 change.onclick=()=>toggleBag(bag.hidden);
@@ -850,7 +1310,10 @@ $('.now').onclick=()=>chooseTime(false);
 $('.later').onclick=()=>chooseTime(true);
 $('.log').ontoggle=()=>{
  const isOpen=$('.log').open;write('.log-toggle',isOpen?'접기':'열기');
- if(isOpen!==state.log){state.log=isOpen;saveGame()}
+ if(isOpen===state.log)return;
+ state.log=isOpen;
+ // 기록창 열림 여부는 이 탭에서만 기억합니다.
+ try{sessionStorage.setItem(logKey,String(isOpen))}catch{}
 };
 function server(i){
  const s=document.createElementNS(svgNS,'svg');s.setAttribute('width','32');s.setAttribute('height','32');s.setAttribute('viewBox','0 0 28 28');s.setAttribute('shape-rendering','crispEdges');s.setAttribute('aria-hidden','true');
@@ -896,6 +1359,16 @@ function records(j,n,completedOnly){
     li.append(make('span',' · +'+earnings[k]+' XP'));
     const detail=make('div',m[5]);
     li.append(detail);
+    const story=storyFor(j,idx),selected=state.storyChoices[j][idx];
+    if(story&&Number.isInteger(selected)){
+     const [text,skill,result,npc]=story.choices[selected],resultLine=make('div');
+     resultLine.className='story-result-entry';
+     resultLine.textContent='이야기 선택 · '+text+' · '+competencyFor(skill).name+' +1. '+result+' '+npc;
+     li.append(resultLine);
+    }else if(story&&!completedOnly){
+     const replay=make('button','이야기 체험하기');replay.type='button';replay.className='story-resume';
+     replay.onclick=()=>startStoryReplay(j,idx);li.append(replay);
+    }
     if(!completedOnly){
      const review=make('details'),answers=make('ul');
      review.className='review';
@@ -912,9 +1385,36 @@ function records(j,n,completedOnly){
 }
 function renderLog(j,n){
  write('.cert-info','목표 자격증 · '+jobs[j].cert);
+ const certSet=$('.cert-set');
+ certSet.disabled=state.targetCerts[j]===jobs[j].cert;
+ certSet.textContent=certSet.disabled?'목표 자격증으로 설정됨':'이 자격증을 목표로 설정';
+ const field=$('#growth-reflection'),text=reflectionDrafts.get(j)??state.reflections[j];
+ if(field.value!==text)field.value=text;
+ write('.reflection-status','');
+ $('.competency-report').replaceChildren(competencyReport(j,n));
  $('.chapter-list').replaceChildren(records(j,n,false));
  $('.log').open=state.log;write('.log-toggle',state.log?'접기':'열기');
 }
+$('.cert-set').onclick=()=>{
+ const j=state.job;state.targetCerts[j]=jobs[j].cert;
+ syncAchievements(true);saveGame();renderLog(j,state.scores[j]);renderAchievements();
+};
+$('#growth-reflection').oninput=event=>{
+ const text=event.target.value;
+ if(text===state.reflections[state.job])reflectionDrafts.delete(state.job);
+ else reflectionDrafts.set(state.job,text);
+ write('.reflection-status','');
+};
+$('.reflection-save').onclick=async()=>{
+ const j=state.job,text=$('#growth-reflection').value;
+ state.reflections[j]=text.trim().slice(0,300);
+ syncAchievements(true);
+ const saved=await saveGame();
+ if(saved&&reflectionDrafts.get(j)===text)reflectionDrafts.delete(j);
+ if(j!==state.job||$('#growth-reflection').value!==text)return;
+ renderLog(j,state.scores[j]);renderAchievements();
+ write('.reflection-status',saved?(state.reflections[j]?'성장 기록을 저장했어요.':'빈 기록을 저장했어요.'):'성장 기록을 저장하지 못했어요. 입력한 글을 복사해 두세요.');
+};
 const portfolio=$('#portfolio');
 function openPortfolio(){
  const j=state.job,job=jobs[j];
@@ -923,18 +1423,185 @@ function openPortfolio(){
  hero.className='portrait';
  const frame=art.cloneNode(true);
  frame.querySelector('g[id]').removeAttribute('id');
- drawWorld(frame.querySelector('canvas'),4);
+ drawWorld(frame.querySelector('canvas'),4,false,12,5);
  const identity=make('section');
- const title=make('b','Lv. 5 MAX · '+honors[j]);title.className='honor';
+ const title=make('b','Lv. 5 MAX · '+honors[j]+' · 400 XP');title.className='honor';
  const gear=make('div');gear.className='gear-info';gear.append(icon(j),gearLabel(job));
  const stats=make('div');stats.className='stats';stats.append(...lineOfStats(j,12));
- identity.append(title,make('h2',job.role),make('p',job.job),gear,stats);
+ const outfit=make('p','옷 · '+categories.find(([key])=>key==='suit')[2][look.suit]+' · 모자 · '+categories.find(([key])=>key==='hat')[2][look.hat]);
+ const equipped=equippedTitleName();
+ identity.append(title,make('h2',job.role),make('p',job.job),gear,outfit,stats);
+ if(equipped)identity.append(make('p','장착 칭호 · '+equipped));
  hero.append(frame,identity);
  const total=make('p','400 XP · 4개 지역 · 퀘스트 12개 완료');total.className='ribbon';
- page.replaceChildren(hero,total,make('h3','미래의 내가 하는 일'),make('p',futureStories[j]),
-   make('p','목표 자격증 · '+job.cert),make('h3','내가 해결한 퀘스트'),records(j,12,true));
+ const nameLabel=make('label','이름 또는 별명 (선택)');
+ nameLabel.className='portfolio-name';
+ const nameInput=make('input');nameInput.type='text';nameInput.maxLength=24;nameInput.autocomplete='nickname';
+ nameInput.value=state.nickname;nameInput.placeholder='이름을 적지 않아도 괜찮아요.';
+ nameInput.addEventListener('input',()=>{
+  state.nickname=nameInput.value.slice(0,24);saveGame();
+ });
+ nameLabel.append(nameInput);
+ const badges=make('div');badges.className='portfolio-badges';
+ const badgeNames=[
+  ...state.achievements.careers[j].map(id=>careerAchievements.find(item=>item.id===id)).filter(Boolean),
+  ...state.achievements.shared.map(id=>sharedAchievements.find(item=>item.id===id)).filter(Boolean)
+ ];
+ if(badgeNames.length)badgeNames.forEach(item=>badges.append(make('span',item.title)));
+ else badges.append(make('p','아직 획득한 업적이 없습니다.'));
+ const badgeHeading=make('h3','획득한 업적과 칭호');
+ const certificate=state.targetCerts[j]||job.cert;
+ const reflection=state.reflections[j]||'아직 작성한 성장 기록이 없습니다.';
+ page.replaceChildren(
+  nameLabel,hero,total,
+  make('h3','미래의 내가 하는 일'),make('p',futureStories[j]),
+  make('p','목표 자격증 · '+certificate),
+  competencyReport(j,12),
+  make('h3','나의 성장 기록'),make('p',reflection),
+  badgeHeading,badges,make('h3','내가 해결한 퀘스트'),records(j,12,true)
+ );
  portfolio.showModal();portfolio.scrollTop=0;
 }
+function loadImageFromSvg(svg){
+ const blob=new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml;charset=utf-8'});
+ const url=URL.createObjectURL(blob);
+ return new Promise((resolve,reject)=>{
+  const image=new Image();
+  image.onload=()=>{URL.revokeObjectURL(url);resolve(image)};
+  image.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('캐릭터 그림을 이미지로 변환하지 못했어요.'))};
+  image.src=url;
+ });
+}
+function wrapCanvasText(ctx,text,x,y,width,lineHeight,font,color){
+ ctx.font=font;ctx.fillStyle=color;
+ const lines=[];let line='';
+ for(const char of String(text)){
+  if(char==='\n'){lines.push(line);line='';continue}
+  if(line&&ctx.measureText(line+char).width>width){lines.push(line);line=char.trimStart()}
+  else line+=char;
+ }
+ if(line||!lines.length)lines.push(line);
+ lines.forEach(value=>{ctx.fillText(value,x,y);y+=lineHeight});
+ return y;
+}
+async function drawPortfolioCard(){
+ const j=state.job,scene=document.createElement('canvas');
+ scene.width=180;scene.height=112;
+ drawWorld(scene,4,false,12,5);
+ const sprite=document.createElementNS(svgNS,'svg');
+ sprite.setAttribute('xmlns',svgNS);sprite.setAttribute('viewBox','0 0 180 112');
+ sprite.setAttribute('width','180');sprite.setAttribute('height','112');
+ const group=document.createElementNS(svgNS,'g');group.id='harbor-pixels';sprite.append(group);
+ draw(j,4,look,group);
+ const character=await loadImageFromSvg(sprite);
+ // 같은 글꼴과 줄바꿈 규칙으로 전체 높이를 먼저 계산한 뒤 실제 크기로 그립니다.
+ const work=document.createElement('canvas');
+ work.width=1200;work.height=1;
+ work.height=paintPortfolio(work,j,scene,character);
+ paintPortfolio(work,j,scene,character);
+ return work;
+}
+function paintPortfolio(work,j,scene,character){
+ const width=work.width;
+ const ctx=work.getContext('2d');
+ if(!ctx)throw new Error('이 브라우저에서는 포트폴리오 이미지를 만들 수 없어요.');
+ const job=jobs[j],padding=72,ink='#192d4c',blue='#255aa6',mild='#455b76';
+ ctx.fillStyle='#fffcf5';ctx.fillRect(0,0,width,work.height);
+ ctx.strokeStyle='#c9d4e4';ctx.lineWidth=4;ctx.strokeRect(24,24,width-48,work.height-48);
+ ctx.fillStyle='#ffcd57';ctx.fillRect(width-114,50,12,36);ctx.fillRect(width-126,62,36,12);
+ ctx.font='800 44px "Pretendard Variable", Pretendard, sans-serif';ctx.fillStyle=ink;
+ ctx.fillText('별빛 항구 전직 일지',padding,106);
+ let y=wrapCanvasText(ctx,state.nickname.trim()||'별명 미설정',padding,151,width-padding*2,34,'600 23px "Pretendard Variable", Pretendard, sans-serif',mild);
+ ctx.fillStyle='#d9e5f4';ctx.fillRect(padding,y+4,width-padding*2,2);
+ const imageY=y+24,imageWidth=430,imageHeight=Math.round(imageWidth*112/180);
+ ctx.fillStyle='#2d5085';ctx.fillRect(padding,imageY,imageWidth,imageHeight);
+ ctx.imageSmoothingEnabled=false;ctx.drawImage(scene,padding,imageY,imageWidth,imageHeight);
+ ctx.drawImage(character,padding,imageY,imageWidth,imageHeight);
+ const textX=padding+imageWidth+42,textWidth=width-textX-padding;
+ y=wrapCanvasText(ctx,job.role,textX,imageY+42,textWidth,44,'800 34px "Pretendard Variable", Pretendard, sans-serif',ink);
+ y=wrapCanvasText(ctx,job.job,textX,y+6,textWidth,31,'650 24px "Pretendard Variable", Pretendard, sans-serif',blue);
+ const title=equippedTitleName();
+ if(title)y=wrapCanvasText(ctx,'장착 칭호 · '+title,textX,y+12,textWidth,29,'700 20px "Pretendard Variable", Pretendard, sans-serif','#68430e');
+ const suit=categories.find(([key])=>key==='suit')[2][look.suit];
+ const hat=categories.find(([key])=>key==='hat')[2][look.hat];
+ y=wrapCanvasText(ctx,'옷 · '+suit+' / 모자 · '+hat,textX,y+12,textWidth,28,'550 19px "Pretendard Variable", Pretendard, sans-serif',mild);
+ y=wrapCanvasText(ctx,'Lv. 5 MAX · 400 / 400 XP · 퀘스트 12 / 12',textX,y+18,textWidth,30,'750 21px "Pretendard Variable", Pretendard, sans-serif',blue);
+ y=Math.max(imageY+imageHeight,y)+36;
+ const section=(label)=>{
+  ctx.fillStyle='#eaf1ff';ctx.fillRect(padding,y,width-padding*2,42);
+  ctx.fillStyle=blue;ctx.font='800 23px "Pretendard Variable", Pretendard, sans-serif';ctx.fillText(label,padding+12,y+29);
+  y+=60;
+ };
+ section('나의 역량 분석');
+ const competency=competencyScores(j,12);
+ for(const item of competency){
+  ctx.font='700 18px "Pretendard Variable", Pretendard, sans-serif';ctx.fillStyle=ink;
+  ctx.fillText(item.name,padding+6,y+16);
+  const trackX=padding+190,trackWidth=width-padding*2-270;
+  ctx.fillStyle='#e5e8ec';ctx.fillRect(trackX,y,trackWidth,18);
+  ctx.fillStyle='#3269bf';ctx.fillRect(trackX,y,trackWidth*item.percent/100,18);
+  ctx.fillStyle=blue;ctx.font='750 18px "Pretendard Variable", Pretendard, sans-serif';
+  ctx.fillText(item.percent+'%',trackX+trackWidth+14,y+16);
+  y+=34;
+ }
+ const top=Math.max(...competency.map(item=>item.score));
+ const leaders=top?competency.filter(item=>item.score===top):[];
+ y=wrapCanvasText(ctx,leaders.length
+  ?'가장 많이 활용한 역량 · '+leaders.map(item=>item.name).join(' · ')
+  :'가장 많이 활용한 역량 · 아직 기록이 없습니다.',
+  padding+6,y+4,width-padding*2-12,30,'700 19px "Pretendard Variable", Pretendard, sans-serif',blue);
+ if(leaders.length)y=wrapCanvasText(ctx,leaders.map(item=>item.message).join(' '),padding+6,y+2,width-padding*2-12,28,'500 18px "Pretendard Variable", Pretendard, sans-serif',mild);
+ y+=18;
+ section('성장 기록');
+ y=wrapCanvasText(ctx,state.reflections[j]||'아직 작성한 성장 기록이 없습니다.',padding+6,y,width-padding*2-12,30,'500 19px "Pretendard Variable", Pretendard, sans-serif',ink)+12;
+ section('목표 자격증과 획득한 업적');
+ y=wrapCanvasText(ctx,'목표 자격증 · '+(state.targetCerts[j]||job.cert),padding+6,y,width-padding*2-12,30,'700 20px "Pretendard Variable", Pretendard, sans-serif',blue)+6;
+ const awards=[
+  ...state.achievements.careers[j].map(id=>careerAchievements.find(item=>item.id===id)).filter(Boolean),
+  ...state.achievements.shared.map(id=>sharedAchievements.find(item=>item.id===id)).filter(Boolean)
+ ];
+ y=wrapCanvasText(ctx,awards.length?awards.map(item=>item.title).join(' · '):'아직 획득한 업적이 없습니다.',
+  padding+6,y,width-padding*2-12,30,'550 19px "Pretendard Variable", Pretendard, sans-serif',ink)+14;
+ section('내가 해결한 퀘스트');
+ for(let n=0;n<12;n++){
+  const mission=missionOf(j,n);
+  ctx.fillStyle=n%2?'#fffcf5':'#f5f2e9';ctx.fillRect(padding,y-4,width-padding*2,34);
+  y=wrapCanvasText(ctx,(n+1)+'. '+mission[0]+' · +'+[30,30,40][n%3]+' XP',
+   padding+8,y+18,width-padding*2-16,28,'700 18px "Pretendard Variable", Pretendard, sans-serif',ink);
+  const story=storyFor(j,n),choice=story&&state.storyChoices[j][n];
+  if(Number.isInteger(choice)){
+   const outcome=story.choices[choice];
+   y=wrapCanvasText(ctx,'선택 · '+outcome[0]+' / '+competencyFor(outcome[1]).name+' +1. '+outcome[2]+' '+outcome[3],
+    padding+26,y+1,width-padding*2-34,27,'500 16px "Pretendard Variable", Pretendard, sans-serif',mild);
+  }
+  y+=7;
+ }
+ y=wrapCanvasText(ctx,'게임 속 활동과 선택을 바탕으로 작성된 성장 리포트입니다.',
+  padding,y+8,width-padding*2,28,'500 16px "Pretendard Variable", Pretendard, sans-serif',mild);
+ return Math.ceil(y+padding);
+}
+async function savePortfolioImage(){
+ const button=$('.portfolio-save'),status=$('.portfolio-status');
+ button.disabled=true;button.textContent='이미지 만드는 중…';status.textContent='포트폴리오 이미지를 준비하고 있어요.';
+ try{
+  await document.fonts.ready;
+  const image=await drawPortfolioCard();
+  const blob=await new Promise((resolve,reject)=>image.toBlob(value=>{
+   if(value)resolve(value);else reject(new Error('PNG 파일을 생성하지 못했어요.'));
+  },'image/png'));
+  const url=URL.createObjectURL(blob),link=make('a');
+  const filename='별빛항구_'+jobs[state.job].job.replace(/[<>:"/\\|?*]/g,'-')+'_포트폴리오.png';
+  link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  status.textContent='PNG 파일을 저장했어요.';
+ }catch(error){
+  console.error('포트폴리오 이미지 저장 실패:',error);
+  status.textContent=error instanceof Error?error.message:'포트폴리오 이미지를 저장하지 못했어요. 다시 시도해 주세요.';
+ }finally{
+  button.disabled=false;button.textContent='이미지로 저장';
+ }
+}
+$('.portfolio-save').onclick=savePortfolioImage;
 portfolio.addEventListener('close',()=>$('.advance').focus({preventScroll:true}));
 portfolio.addEventListener('click',e=>{
  const rect=portfolio.getBoundingClientRect();
@@ -944,18 +1611,29 @@ function showHint(m){
  [...choiceBox.children].forEach((b,i)=>b.classList.toggle('wrong',i===mistake));
  write('.resultline',mistake<0?'':'힌트 · '+m[4]);
 }
+function completeMission(j){
+ const before=state.scores[j];
+ state.scores[j]++;state.success=true;mistake=-1;
+ levelNotice=levelOf(state.scores[j])>levelOf(before)
+  ?'당신의 성장으로 별빛 항구에 새로운 변화가 생겼어요!':'';
+ syncAchievements(true);
+}
 function answer(i,m){
  const j=state.job,n=state.scores[j];
- if(preview!==null||state.success||n>=12||missionOf(j,n)!==m)return;
+ if(preview!==null||state.pendingStory||state.success||n>=12||missionOf(j,n)!==m)return;
  if(i!==m[3]){mistake=i;showHint(m);return}
- state.scores[j]++;state.success=true;mistake=-1;
+ if(storyFor(j,n)&&state.storyChoices[j][n]===null){
+  state.pendingStory={job:j,index:n};state.success=false;mistake=-1;
+  saveGame();updateGame();openStorySession(j,n);return;
+ }
+ completeMission(j);
  saveGame();updateGame();$('.advance').focus({preventScroll:true});
 }
 $('.advance').onclick=()=>{
  if(preview!==null){chooseTime(false);($('.answers button')||$('.advance')).focus({preventScroll:true});return}
  if(state.scores[state.job]===12){openPortfolio();return}
  if(!state.success)return;
- state.success=false;mistake=-1;updateGame();saveGame();
+ state.success=false;mistake=-1;levelNotice='';updateGame();saveGame();
  $('.answers button').focus({preventScroll:true});
 };
 function updateGame(){
@@ -974,12 +1652,14 @@ function updateGame(){
   btn.querySelector('small').textContent=jobs[i].job+' · Lv. '+levelOf(state.scores[i])+(state.scores[i]===12?' MAX':'');
  });
  $('.sheet').classList.toggle('maxed',rank);
- drawWorld($('.scenery'),scene,false,peeking?0:n);
+ drawWorld($('.scenery'),scene,false,peeking?0:n,lvl);
  draw(j,lvl-1,look);
  $('.view').dataset.scene=job.role+' · '+towns[scene]+(peeking?' 미리보기':'');
  describeHero();
  $('.now').setAttribute('aria-pressed',String(!peeking));$('.later').setAttribute('aria-pressed',String(peeking&&scene===4));
  write('.hero-name h2',job.role);write('.lvl','Lv. '+lvl+(rank?' MAX':''));
+ const title=equippedTitleName(),titleBadge=$('.equipped-title');
+ titleBadge.textContent=title;titleBadge.hidden=!title;
  write('.exp-label',peeking?'목표 경험치':'누적 경험치');write('.value',xp+' / 400 XP');
  $('.exp-track').setAttribute('aria-valuenow',xp);
  $('.exp-track div').style.width=xp/4+'%';
@@ -994,6 +1674,8 @@ function updateGame(){
   b.querySelector('small').textContent='Lv. '+(i+1)+(i<realLevel-1?' ✓':'');
  });
  choiceBox.replaceChildren();write('.resultline','');$('.victory').hidden=!peeking&&!post;
+ const pendingStory=state.pendingStory&&state.pendingStory.job===j&&state.pendingStory.index===n;
+ $('.story-resume').hidden=!pendingStory;
  const milestone=$('.milestone');milestone.hidden=true;milestone.textContent='';
  if(peeking){
   write('.chapter span',scene===4?'미래의 나 · 미리보기':'지역 미리보기 · 진행 기록 유지');
@@ -1011,25 +1693,55 @@ function updateGame(){
   write('.chapter span',towns[current]+' · '+(step+1)+' / 3 완료');write('.gain',gain);
   write('.question',onBoundary?['등대가 켜졌어요!','마지막 배가 부두에 닿았어요!','천문대행 열차가 출발했어요!'][current]:'퀘스트를 해결했어요!');
   write('.story',mission[5]);
-  if(onBoundary){milestone.hidden=false;milestone.textContent=plots[current+1]}
+  if(onBoundary){milestone.hidden=false;milestone.textContent=plots[current+1]+(levelNotice?' '+levelNotice:'')}
   write('.earned',onBoundary?'Lv. '+realLevel+' 달성 · '+xp+' XP':towns[current]+' · '+(2-step)+'개 남음');
   write('.advance span',onBoundary?towns[current+1]+(current===1?'으로':'로')+' 이동':'다음 퀘스트');
  }else{
   write('.chapter span',towns[current]+' '+(step+1)+' / 3');write('.gain',gain);
   write('.question',mission[0]);write('.story',mission[1]);
-  choiceBox.classList.toggle('long',mission[2].some(a=>a.length>7));
-  mission[2].forEach((text,i)=>{
-   const b=make('button');b.type='button';b.className='option';
-   const mark=j===7&&n===0?server(i):make('span','ABC'[i]);
-   mark.setAttribute('aria-hidden','true');b.append(mark,make('span',text));b.onclick=()=>answer(i,mission);choiceBox.append(b);
-  });
-  showHint(mission);
+  if(pendingStory){
+   write('.resultline','문제를 해결했어요. 선택 이야기를 마치면 경험치가 기록돼요.');
+  }else{
+   choiceBox.classList.toggle('long',mission[2].some(a=>a.length>7));
+   mission[2].forEach((text,i)=>{
+    const b=make('button');b.type='button';b.className='option';
+    const mark=j===7&&n===0?server(i):make('span','ABC'[i]);
+    mark.setAttribute('aria-hidden','true');b.append(mark,make('span',text));b.onclick=()=>answer(i,mission);choiceBox.append(b);
+   });
+   showHint(mission);
+  }
  }
  $('.task').setAttribute('aria-label',$('.question').textContent);
  write('.mobile-notice',$('.chapter span').textContent+' '+$('.question').textContent+' '+$('.story').textContent);
  renderLog(j,n);
+ if(achievementsDialog.open)renderAchievements();
 }
 const hasProgress=restore();
+if(savedLook&&Object.keys(baseLook).some(key=>savedLook[key]!==baseLook[key]))state.customized=true;
+syncAchievements(false);
+if(hasProgress&&lastSaved!==JSON.stringify(state))saveGame();
+try{
+ const open=sessionStorage.getItem(logKey);
+ if(open!==null)state.log=open==='true';
+}catch{}
+window.addEventListener('storage',event=>{
+ if(event.key!==STORAGE_KEY&&event.key!==null)return;
+ let raw;
+ try{raw=localStorage.getItem(STORAGE_KEY)}catch{warnSave(storageError);return}
+ if(raw===lastSaved)return;
+ const next=readSaved(raw,12);
+ // 편집 중이거나 저장되지 않은 내용이 있으면 화면을 그대로 두고 충돌을 알립니다.
+ const idleStory=storySession&&!storySession.replay&&storySession.choice===null;
+ if(!next||saving||reflectionDrafts.size||!saveWarning.hidden||($('dialog[open]')&&!idleStory)){
+  warnSave(conflictMessage);return;
+ }
+ if(idleStory&&!next.pendingStory)storyDialog.close();
+ next.log=state.log;state=next;lastSaved=raw;
+ preview=null;mistake=-1;levelNotice='';
+ syncAchievements(false);updateGame();
+ if(state.pendingStory)openStorySession(state.pendingStory.job,state.pendingStory.index);
+});
 updateGame();
+if(state.pendingStory)openStorySession(state.pendingStory.job,state.pendingStory.index);
 if(!hasProgress&&!savedLook)openWardrobe(true);
 })();
