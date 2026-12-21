@@ -226,9 +226,9 @@ function draw(i,stage,look,group=q('#harbor-pixels'),part=''){
   if(look.cut===1)stamp(['khbbk','khbbk','khbbk','kbbbk','kbbbk','kbbbk','.kkk'],3,11);
  }
  function hat(){
-  if(look.hat===0&&job.hat!==1)stamp(hats[job.hat],0,0);
-  if(look.hat===1)stamp(beret,0,0);
-  if(look.hat===2)stamp(catEars,0,2);
+  if(look.hat===0&&job.hat!==1)stamp(hats[job.hat],1,0);
+  if(look.hat===1)stamp(beret,1,0);
+  if(look.hat===2)stamp(catEars,1,2);
  }
  function suit(){
   palette.b='#603936';
