@@ -1,0 +1,198 @@
+body { margin: 0; background: #fffdf8; }
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Thin.woff2') format('woff2');
+    font-weight: 100;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraLight.woff2') format('woff2');
+    font-weight: 200;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Light.woff2') format('woff2');
+    font-weight: 300;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraBold.woff2') format('woff2');
+    font-weight: 800;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Black.woff2') format('woff2');
+    font-weight: 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'PretendardVariable';
+    src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030106@font-variable-694/variable-694/PretendardVariable.woff2') format('woff2');
+    font-weight: 45 930;
+    font-display: swap;
+}
+
+#starport-equipment-plus{padding:10px 6px;container-type:inline-size}
+#starport-equipment-plus .journal{color-scheme:light;--paper:#fffcf5;--ink:#1d2b47;--soft:#5d6575;--line:#e5dece;--pop:#345fae;--onpop:#fff;--sky:#304f8b;--tint:#eaf1ff;--r:17px;margin:0 auto;max-width:738px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);color:var(--ink);overflow:hidden;box-shadow:0 4px 12px #21314b0c;font:14px/1.5 "PretendardVariable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.02em}
+#starport-equipment-plus .journal *{box-sizing:border-box}
+#starport-equipment-plus .journal [hidden]{display:none}
+#starport-equipment-plus :is(button,select){font:inherit;letter-spacing:inherit;cursor:pointer;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:8px 12px;min-height:40px}
+#starport-equipment-plus :is(button,select):hover{border-color:var(--pop)}
+#starport-equipment-plus header,#starport-equipment-plus .pair{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#starport-equipment-plus header{padding:14px 19px;border-bottom:1px solid var(--line)}
+#starport-equipment-plus .brand{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:800}
+#starport-equipment-plus .jobpick{display:flex;gap:8px;align-items:center;font-size:13px}
+#starport-equipment-plus .jobpick span,#starport-equipment-plus .sub{color:var(--soft);font-size:12px;font-weight:550}
+#starport-equipment-plus .profile{display:grid;grid-template-columns:46% 1fr;gap:20px;align-items:center;padding:18px 20px}
+#starport-equipment-plus .scene{position:relative;isolation:isolate;background:var(--sky);overflow:hidden;border-radius:calc(var(--r)*.65);align-self:stretch;min-height:205px}
+#starport-equipment-plus .view{position:absolute;inset:0;width:100%;height:100%;display:block}
+#starport-equipment-plus .zone{position:absolute;top:10px;left:11px;color:#fff6d9;font-size:12px;font-weight:700;display:flex;align-items:center;gap:5px;text-shadow:0 1px 2px #1c1955}
+#starport-equipment-plus .character{display:flex;flex-direction:column;gap:13px}
+#starport-equipment-plus .name{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+#starport-equipment-plus h2,#starport-equipment-plus h3{color:inherit;font:inherit;font-weight:800;line-height:1.35;margin:0;letter-spacing:-.045em}
+#starport-equipment-plus h2{font-size:22px}
+#starport-equipment-plus h3{font-size:19px}
+#starport-equipment-plus .level,#starport-equipment-plus .reward{color:var(--pop);font:750 13px/1.5 ui-monospace,monospace;letter-spacing:0}
+#starport-equipment-plus .level{background:var(--tint);padding:3px 7px;border-radius:6px}
+#starport-equipment-plus .bar{background:var(--line);height:9px;border-radius:3px;overflow:hidden;margin-top:5px}
+#starport-equipment-plus .bar i{display:block;width:80%;background:var(--pop);height:100%;transition:width .45s ease}
+#starport-equipment-plus .skills{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+#starport-equipment-plus .skills button{padding:6px 7px;flex:1;white-space:nowrap;display:flex;justify-content:center;align-items:center;gap:6px;font-size:13px;font-weight:600}
+#starport-equipment-plus .skills button[aria-pressed=true]{border-color:var(--pop);background:var(--tint)}
+#starport-equipment-plus .skills b{color:var(--pop);font:700 15px monospace}
+#starport-equipment-plus .cert{display:flex;align-items:center;gap:6px;font-size:13px;flex-wrap:wrap}
+#starport-equipment-plus .cert svg{color:var(--pop)}
+#starport-equipment-plus .quest{border-top:1px dashed var(--line);padding:16px 20px 19px}
+#starport-equipment-plus .tag{font-size:12px;font-weight:750;color:var(--pop);margin-bottom:5px;letter-spacing:.025em}
+#starport-equipment-plus .goal{color:var(--soft);font-size:14px;margin:5px 0 14px}
+#starport-equipment-plus .proof{background:var(--tint);padding:11px 13px;border-radius:10px;line-height:1.6;flex:1;min-width:min(100%,230px);font-size:13px}
+#starport-equipment-plus .proof strong{font-size:12px;color:var(--pop);display:block;margin-bottom:2px}
+#starport-equipment-plus .cta{background:var(--pop);color:var(--onpop);border:1px solid transparent;padding:10px 16px;font-weight:700;min-height:44px}
+#starport-equipment-plus .cta:hover{filter:brightness(1.09)}
+#starport-equipment-plus .actions{gap:14px}
+#starport-equipment-plus .lit{opacity:0;transition:opacity .55s ease}
+#starport-equipment-plus .done .lit{opacity:1}
+#starport-equipment-plus .jobpick select{max-width:100%;min-width:0;field-sizing:content;padding-right:11px}
+#starport-equipment-plus .gearline{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px 8px;flex-wrap:wrap}
+#starport-equipment-plus .cert{flex:1 1 114px;min-width:0;display:grid;grid-template-columns:19px minmax(0,max-content) auto;gap:5px;line-height:1.35;justify-content:start;align-items:center}
+#starport-equipment-plus .cert .sub{white-space:nowrap}
+#starport-equipment-plus .gearline .cert.extended{grid-template-columns:18px 1fr;gap:1px 5px;font-size:12px}
+#starport-equipment-plus .gearline .cert.extended .geo{grid-row:1/3}
+#starport-equipment-plus .gearline .cert.extended .sub{grid-column:2}
+#starport-equipment-plus .gearline .cert.extended #kit-cert{overflow-wrap:normal}
+#starport-equipment-plus .equip{display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:4px 9px 4px 7px;font-size:13px;line-height:1.3;font-weight:650;background:#fffdf8;border-color:#d8d7ce;box-shadow:0 1px 2px #2339550c}
+#starport-equipment-plus .equip[aria-expanded=true]{background:var(--tint);border-color:var(--pop)}
+#starport-equipment-plus .gearicon{display:block;width:26px;height:26px;flex:none}
+#starport-equipment-plus .chevron{width:13px;height:13px;flex:none;color:#485971;transition:transform .16s}
+#starport-equipment-plus .equip[aria-expanded=true] .chevron{transform:rotate(180deg)}
+#starport-equipment-plus .inventory{position:absolute;bottom:calc(100% + 7px);right:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:7px;background:#fffdf8;border:1px solid #d7d4c5;border-radius:14px;width:min(348px,calc(100cqi - 39px));box-shadow:0 10px 26px #17274729,0 2px 6px #1727470a;z-index:4}
+#starport-equipment-plus .inventory button{position:relative;display:flex;align-items:center;gap:8px;padding:6px 8px;min-height:45px;text-align:left;line-height:1.32;font-size:13px;font-weight:600;border:1px solid transparent;background:transparent}
+#starport-equipment-plus .inventory button:hover{background:#f4f5f7}
+#starport-equipment-plus .inventory button[aria-pressed=true]{background:var(--tint);border-color:#a4bbe1;color:#204782}
+#starport-equipment-plus .inventory .gearicon{width:29px;height:29px}
+#starport-equipment-plus .inventory button[aria-pressed=true]:after{content:"";width:8px;height:4px;position:absolute;top:7px;right:5px;border-left:2px solid var(--pop);border-bottom:2px solid var(--pop);transform:rotate(-45deg)}
+#starport-equipment-plus .journal :is(button,select):focus-visible{outline:2px solid var(--pop);outline-offset:2px}
+#starport-equipment-plus .skills button{background:#fffdf8;gap:9px}
+#starport-equipment-plus .skills button:hover{background:#f3f7ff}
+#starport-equipment-plus .bar i{box-shadow:inset 0 2px #ffffff29}
+#starport-equipment-plus .jobpick select{background:#fffdf8}
+#starport-equipment-plus .cta{box-shadow:0 2px 3px #2549971c}
+#starport-equipment-plus .view .gearart{filter:drop-shadow(0 1px .1px #12224147)}
+#starport-equipment-plus .geo{flex:none;width:18px;height:21px}
+#starport-equipment-plus .scene .timeline{position:absolute;right:9px;bottom:9px;display:flex;align-items:center;gap:5px;min-height:29px;padding:4px 9px;font-size:12px;font-weight:650;color:var(--ink);background:#fffcf5f2;border:1px solid #ffffffb0;box-shadow:0 1px 5px #11234133;border-radius:8px}
+#starport-equipment-plus .scene .timeline:hover{background:var(--paper);border-color:var(--pop)}
+#starport-equipment-plus .scene .timeline svg{width:12px;height:12px}
+#starport-equipment-plus .future .timeline svg{transform:rotate(180deg);order:-1}
+#starport-equipment-plus .skills button{min-width:0}
+#starport-equipment-plus .skills button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--pop)}
+#starport-equipment-plus .zone{text-shadow:0 1px 2px #142d58}
+#starport-equipment-plus .cert{gap:5px}
+#starport-equipment-plus .character{gap:11px}
+@container(max-width:655px){
+ #starport-equipment-plus .name h2{font-size:20px}
+ #starport-equipment-plus .gearline{gap:4px}
+ #starport-equipment-plus .gearline .equip{gap:4px;font-size:12px;padding-inline:6px}
+ #starport-equipment-plus .gearline .cert{grid-template-columns:18px 1fr;gap:1px 5px}
+ #starport-equipment-plus .gearline .cert .geo{grid-row:1/3}
+ #starport-equipment-plus .gearline .cert .sub{grid-column:2}
+ #starport-equipment-plus .profile{gap:14px}
+ #starport-equipment-plus .skills button{padding-inline:3px}
+}
+@container(max-width:580px){
+ #starport-equipment-plus .jobpick{max-width:100%}
+ #starport-equipment-plus .scene{aspect-ratio:1.75}
+}
+@container(max-width:506px){
+ #starport-equipment-plus .jobpick{width:100%;justify-content:space-between;flex-wrap:wrap}
+ #starport-equipment-plus .jobpick select{flex:1;max-width:80%;padding-inline:7px}
+}
+@container(max-width:390px){
+ #starport-equipment-plus .jobpick select{font-size:12px;padding-inline:4px}
+ #starport-equipment-plus .gearline .cert{font-size:12px}
+ #starport-equipment-plus .equip{gap:4px;font-size:12px;padding:5px 6px}
+ #starport-equipment-plus .inventory{padding:5px;gap:3px;width:calc(100cqi - 32px)}
+ #starport-equipment-plus .inventory button{gap:5px;font-size:12px;padding:5px 4px;min-height:45px}
+ #starport-equipment-plus .inventory .gearicon{width:24px;height:24px}
+ #starport-equipment-plus .inventory button[aria-pressed=true]:after{top:5px;right:4px;width:6px;height:3px}
+ #starport-equipment-plus .gearline .cert{grid-template-columns:18px auto;gap:2px 5px}
+ #starport-equipment-plus .gearline .cert .geo{grid-row:1/3}
+ #starport-equipment-plus .gearline .cert .sub{grid-column:2}
+ #starport-equipment-plus .gearline .cert .sub{font-size:11px}
+ #starport-equipment-plus .scene .timeline{bottom:7px;right:7px}
+ #starport-equipment-plus .quest .reward{font-size:12px}
+ #starport-equipment-plus .quest .tag{font-size:11.5px;margin-bottom:0}
+ #starport-equipment-plus .quest h3{margin-top:5px}
+}
+@media(pointer:coarse){#starport-equipment-plus .scene .timeline:after{content:"";position:absolute;inset:-8px -4px}#starport-equipment-plus .gearline .equip{min-height:44px}}
+@media(prefers-reduced-motion:reduce){#starport-equipment-plus .journal *{transition:none!important}}
+@media(pointer:coarse){#starport-equipment-plus :is(button,select){min-height:44px}}
+@container(max-width:580px){
+ #starport-equipment-plus .profile{grid-template-columns:1fr;gap:14px;padding:14px}
+ #starport-equipment-plus .scene{min-height:auto;aspect-ratio:1.95}
+ #starport-equipment-plus .character{gap:10px}
+ #starport-equipment-plus header,#starport-equipment-plus .quest{padding:14px}
+ #starport-equipment-plus .actions button{flex:auto}
+ #starport-equipment-plus .brand{font-size:16px}
+}
+@container(max-width:420px){
+ #starport-equipment-plus .jobpick{width:100%;justify-content:space-between}
+ #starport-equipment-plus .jobpick select{flex:1;max-width:80%}
+ #starport-equipment-plus .scene{aspect-ratio:1.65}
+}
