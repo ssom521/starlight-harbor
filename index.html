@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>별빛 항구 전직 일지</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+<div id="starport-equipment-plus" lang="ko">
+
+<section class="journal" aria-label="별빛 항구 직업 체험">
+ <header>
+  <div class="brand"><svg width="25" height="25" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="var(--pop)" d="M8 0h4v4h2v2h5v5h-3v3h-2v5l-4-2-5 2v-5H3v-3H0V6h5V4h3Z"/><path fill="#ffcd58" d="M9 3h2v3h2v2h4v2h-3v2h-2v4h-2v-2H8v2H7v-4H5v-2H3V8h4V6h2Z"/></svg>별빛 항구 전직 일지</div>
+  <label class="jobpick"><span>희망 직업</span><select id="kit-job"></select></label>
+ </header>
+ <div class="profile">
+  <div class="scene">
+  <svg class="view" viewBox="0 0 150 104" preserveAspectRatio="xMidYMid slice" role="img" aria-label="별빛 항구에서 등대를 바라보는 캐릭터" shape-rendering="crispEdges">
+   <defs>
+    <linearGradient id="kit-sunset" x2="0" y2="1"><stop stop-color="var(--sky)"/><stop offset=".53" stop-color="#7499d0"/><stop offset="1" stop-color="#ffb08c"/></linearGradient>
+    <linearGradient id="kit-sea" x2="0" y2="1"><stop stop-color="#78a8d6"/><stop offset="1" stop-color="#264a79"/></linearGradient>
+    <radialGradient id="kit-aura"><stop stop-color="#fff7a9"/><stop offset="1" stop-color="#ffc449" stop-opacity="0"/></radialGradient>
+    <path id="kit-star" d="M0-2h1v2h2v1H1v2H0V1h-2V0h2z"/>
+    <g id="kit-house"><path fill="#254977" d="M0 4h2V2h2V0h4v2h2v2h2v9H0z"/><path fill="#4772a1" d="M2 6h8v7H2z"/><path fill="#ffca82" d="M4 7h2v3H4zM8 7h1v3H8z"/></g>
+   </defs>
+   <path fill="url(#kit-sunset)" d="M0 0h150v68H0z"/>
+   <g fill="#ffe9b0"><use href="#kit-star" x="79" y="19"/><use href="#kit-star" x="23" y="28"/><use href="#kit-star" x="136" y="10"/><path d="M40 20h1v1h-1zM57 12h1v1h-1zM69 31h1v1h-1zM92 8h1v1h-1zM125 25h1v1h-1zM101 18h1v1h-1zM28 37h1v1h-1zM12 22h1v1h-1zM87 39h1v1h-1z"/></g>
+   <path fill="#ffdbbc" d="M112 7h-4v3h-2v6h2v3h3v1h5v-2h3v-3h-4v-1h-3v-3h-1V9h1z"/>
+   <path fill="#f5d1c3" opacity=".64" d="M0 39h9v-3h7v-3h6v3h5v3h9v2H0zM63 44h10v-3h8v-3h11v3h7v3h8v1H63zM126 35h9v-3h5v-2h10v7h-24zM38 31h14v1H38z"/>
+   <path fill="#9d95ad" d="M0 53h11v-4h9v-4h9v5h6v4h9v4h21v4h15v-4h9v-4h6v-4h7v4h6v3h15v-6h9v-6h12v-4h6v28H0z"/>
+   <path fill="#536d91" d="M0 48h9v6h8v5h6v5h16v4h54v-4h12v-5h17v-4h21v-4h7v19H0z"/>
+   <path fill="url(#kit-sea)" d="M0 66h150v38H0z"/>
+   <path fill="#ffe4bf" d="M63 67h22v1H63zM75 70h19v1H75zM54 72h23v1H54zM76 75h8v1h-8zM67 79h13v1H67zM87 81h6v1h-6z"/>
+   <path fill="#a4c3eb" d="M84 89h17v1H84zM126 87h23v1h-23zM114 81h12v1h-12zM99 78h9v1h-9zM81 84h9v1h-9zM106 95h17v1h-17zM131 100h9v1h-9zM15 69h10v1H15z"/>
+   <path fill="#22375c" d="M94 71v-4h6v-3h6v-4h13v2h10v-5h21v17h-21v-2h-24v-1z"/>
+   <use href="#kit-house" x="123" y="52"/><use href="#kit-house" x="136" y="48"/><use href="#kit-house" x="98" y="54"/>
+   <g transform="translate(115 33)">
+    <path fill="#1e3556" d="M-1-8h2v4h2v2h2v2h2v2H5v6h2v2H5v10h1v7h1v7H-7v-7h1v-7h1V10h-2V8h2V2h-2V0h2v-2h2v-2h2z"/>
+    <path fill="#f6d5b9" d="M-4 11h8v9h1v7h1v6H-6v-6h1v-7h1z"/>
+    <path fill="#dd665e" d="M-4 0v-2h3v-2h2v2h3v2zM-4 14h8v5h-8zM-5 23H5v4H-5z"/>
+    <path fill="#465e7d" opacity=".6" d="M1 11h3v9h1v7h1v6H2V20H1z"/>
+    <path fill="#7e92c3" d="M-3 2h6v5h-6z"/><path fill="#243956" d="M-2 29h3v4h-3z"/>
+    <g class="lit"><path fill="#fff198" opacity=".48" d="M0 4l-80-18V17zM0 4l50-12v19z"/><circle cy="4" r="19" fill="url(#kit-aura)"/><path fill="#fffcdc" d="M-4 2h8v5h-8z"/></g>
+   </g>
+   <path fill="#2a3c56" d="M0 78h29v3h30v3h16v4h9v4h6v5h-5v7H0z"/>
+   <path fill="#9e6a47" d="M0 76h29v3h30v3h16v4h9v4h-9v2H36v-2H0z"/>
+   <path fill="#f0bc69" d="M0 76h29v3h30v3h16v3H52v-2H28v-2H0zM11 85h8v2h-8zM57 88h10v1H57z"/>
+   <path fill="#526284" d="M0 93h16v4H0zM23 91h9v4h-9zM14 99h14v5H14zM45 95h13v3H45zM64 94h9v7h-9zM77 91h5v4h-5z"/>
+   <path fill="#ffe697" d="M14 73h3v3h-3zM20 77h2v2h-2zM30 75h2v2h-2zM63 79h3v3h-3zM70 81h2v2h-2z"/>
+   <path fill="#5a453e" d="M31 84h33v3H31z"/>
+   <g id="kit-pixels" transform="translate(28 34) scale(1.8)"></g>
+   <g class="lit" fill="#fff6ad"><use href="#kit-star" x="29" y="50"/><use href="#kit-star" x="64" y="44"/><use href="#kit-star" x="86" y="54"/><use href="#kit-star" x="124" y="44"/><use href="#kit-star" x="19" y="60"/><use href="#kit-star" x="135" y="30"/></g>
+  </svg>
+  <div class="zone"><svg width="13" height="14" aria-hidden="true" viewBox="0 0 16 18"><path d="M14 7c0 4-6 10-6 10S2 11 2 7a6 6 0 1 1 12 0Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="7" r="2" fill="currentColor"/></svg>등대 언덕</div>
+   <button class="timeline" id="kit-time" type="button"><span id="kit-time-label">미래의 나</span><svg aria-hidden="true" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
+  </div>
+  <div class="character" aria-live="polite">
+   <div class="name"><span class="level" id="kit-lv"></span><h2 id="kit-role"></h2></div>
+   <div>
+    <div class="pair sub"><span id="kit-exp-label">경험치</span><span class="reward" id="kit-xp"></span></div>
+    <div class="bar" aria-hidden="true"><i></i></div>
+   </div>
+   <div><div class="sub" id="kit-slabel">능력치 · 완료한 퀘스트 수</div><div class="skills"><button type="button"></button><button type="button"></button></div></div>
+   <div class="gearline">
+    <div class="cert"><svg class="geo" viewBox="0 0 16 19" shape-rendering="crispEdges" aria-hidden="true"><path fill="#244b88" d="M3 8h10v10h-3v-2H6v2H3z"/><path fill="#5288d3" d="M4 9h2v6H4zm6 0h2v6h-2z"/><path fill="#9d5a25" d="M5 0h6v1h2v2h2v7h-2v2h-2v1H5v-1H3v-2H1V3h2V1h2z"/><path fill="#ffc552" d="M5 1h6v2h2v7h-2v2H5v-2H3V3h2z"/><path fill="#fff0ab" d="M7 2h2v2h3v2h-2v4H9V9H7v1H6V6H4V4h3z"/></svg><span id="kit-cert"></span><span class="sub" id="kit-status">준비 중</span></div>
+    <button id="kit-gear" type="button" class="equip" aria-expanded="false" aria-controls="kit-choices"><svg id="kit-icon" class="gearicon" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"></svg><span id="kit-gear-name"></span><svg aria-hidden="true" class="chevron" viewBox="0 0 14 14" fill="none"><path d="m3 5 4 4 4-4" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+    <div class="inventory" id="kit-choices" role="group" aria-label="장비 선택" hidden></div>
+   </div>
+  </div>
+ </div>
+ <section class="quest" aria-live="polite" aria-atomic="true">
+  <div class="pair"><span class="tag" id="kit-tag"></span><span class="reward" id="kit-reward"></span></div>
+  <h3 id="kit-title"></h3>
+  <div class="goal" id="kit-goal"></div>
+  <div class="pair actions">
+   <div class="proof"><strong id="kit-label"></strong><span id="kit-note"></span></div>
+   <button type="button" class="cta" id="kit-action"></button>
+  </div>
+ </section>
+</section>
+</div>
+</body>
+</html>
